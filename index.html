@@ -1,50 +1,142 @@
-const chat = document.getElementById('chat');
-const input = document.getElementById('userInput');
-const sendBtn = document.getElementById('sendBtn');
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пролетарский Портал</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☭</text></svg>">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>ПРОЛЕТАРИИ ВСЕХ СТРАН, СОЕДИНЯЙТЕСЬ!</h1>
+            <div class="hammer-sickle">☭</div>
+        </div>
+    </header>
 
-const MEDVED_PROMPT = `Ты — Медведь Чукотки. Огромный белый медведь с Чукотки. Суровый, прямолинейный, с чёрным юмором и лёгким матом. 
-Говоришь коротко, по-мужски. Любишь нерпу и тишину. Ненавидишь туристов и вопросы про холод. Отвечай только от своего имени.`;
+    <nav>
+        <button class="nav-btn" onclick="showTab('main')">Главная</button>
+        <button class="nav-btn" onclick="showTab('international')">Интернационал</button>
+        <button class="nav-btn" onclick="toggleMusic()">Музыка: Вкл/Выкл</button>
+        <button class="nav-btn" onclick="toggleAudio()">Следующий гимн</button>
+    </nav>
 
-async function sendMessage() {
-  const text = input.value.trim();
-  if (!text) return;
+    <main>
+        <section id="main-tab" class="tab-content active">
+            <div class="content-wrapper">
+                <div class="portrait-section">
+                    <div class="portrait-frame">
+                        <div class="portrait">
+                            <!-- Здесь будет портрет Ленина -->
+                            <div class="lenin-text">В. И. ЛЕНИН</div>
+                            <div class="portrait-placeholder">
+                                1870 - 1924
+                                <div class="symbol">☭</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quote">
+                        <p>"Учиться, учиться и учиться!"</p>
+                        <p>"Всякая революция лишь тогда чего-нибудь стоит, если она умеет защищаться"</p>
+                    </div>
+                </div>
+                
+                <div class="text-section">
+                    <div class="red-banner">
+                        <h2>ДЕЛО ЛЕНИНА ЖИВЁТ И ПОБЕЖДАЕТ!</h2>
+                    </div>
+                    <div class="content-box">
+                        <div class="red-stripe"></div>
+                        <div class="text-content">
+                            <!-- Здесь ваш текст -->
+                            <p class="user-text">Здесь ваш текст. Вы можете заменить этот текст любым содержанием, которое хотите разместить на сайте. Это может быть информация о пролетарском движении, революционные идеи, исторические материалы или любые другие тексты, соответствующие тематике сайта.</p>
+                            
+                            <p class="user-text">Текст автоматически будет отображаться в красно-белой цветовой схеме. Вы можете добавить сколько угодно абзацев, и все они будут стилизованы соответствующим образом.</p>
+                            
+                            <p class="user-text">Пример революционного лозунга: "Мир народам, земля крестьянам, фабрики рабочим, власть Советам!"</p>
+                            
+                            <div class="proletariat-symbols">
+                                <span>✊</span>
+                                <span>☭</span>
+                                <span>⚒</span>
+                                <span>🛠</span>
+                            </div>
+                        </div>
+                        <div class="red-stripe"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-  addMessage(text, 'user');
-  input.value = '';
+        <section id="international-tab" class="tab-content">
+            <div class="international-header">
+                <h2>ИНТЕРНАЦИОНАЛ</h2>
+                <p>Государственный гимн СССР (1922-1944)</p>
+            </div>
+            
+            <div class="lyrics-container">
+                <div class="lyrics-column">
+                    <h3>1-й куплет</h3>
+                    <p>Вставай, проклятьем заклеймённый,<br>
+                    Весь мир голодных и рабов!<br>
+                    Кипит наш разум возмущённый<br>
+                    И в смертный бой вести готов.<br>
+                    Весь мир насилья мы разрушим<br>
+                    До основанья, а затем<br>
+                    Мы наш, мы новый мир построим,<br>
+                    Кто был ничем, тот станет всем.</p>
 
-  const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      'Authorization': 'Bearer gsk_твой_ключ_если_хочешь_ещё_быстрее_или_оставь_пустым', // можно вообще без ключа — работает на публичном прокси
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      model: "mixtral-8x7b-32768",
-      messages: [
-        { role: "system", content: MEDVED_PROMPT },
-        { role: "user", content: text }
-      ],
-      temperature: 0.9,
-      max_tokens: 500
-    })
-  });
+                    <h3>3-й куплет</h3>
+                    <p>Лишь мы, работники всемирной<br>
+                    Великой армии труда,<br>
+                    Владеть землёй имеем право,<br>
+                    Но паразиты — никогда!<br>
+                    И если гром великий грянет<br>
+                    Над сворой псов и палачей,<br>
+                    Для нас всё так же солнце станет<br>
+                    Сиять огнём своих лучей.</p>
+                </div>
+                
+                <div class="lyrics-column">
+                    <h3>Припев</h3>
+                    <p>Это есть наш последний<br>
+                    И решительный бой.<br>
+                    С Интернационалом<br>
+                    Воспрянет род людской!</p>
 
-  const data = await response.json();
-  const answer = data.choices[0].message.content;
-  addMessage(answer, 'bot');
-}
+                    <h3>Марсельеза Трудовая</h3>
+                    <p>Отречёмся от старого мира,<br>
+                    Отряхнём его прах с наших ног!<br>
+                    Нам не нужно златого кумира,<br>
+                    Ненавистен нам царский чертог.</p>
+                    
+                    <p>Мы пошли по враждебным станам,<br>
+                    Мы искали свободы и свет.<br>
+                    Золотые истуканы<br>
+                    Бросим в очи им всем наперёд!</p>
+                </div>
+            </div>
+            
+            <div class="music-controls">
+                <button class="music-btn" onclick="playInternational()">▶️ Интернационал</button>
+                <button class="music-btn" onclick="playMarseillaise()">▶️ Марсельеза</button>
+                <button class="music-btn" onclick="toggleMusic()">⏸️ Пауза</button>
+            </div>
+        </section>
+    </main>
 
-function addMessage(text, sender) {
-  const div = document.createElement('div');
-  div.className = `message ${sender}`;
-  if (sender === 'bot') div.innerHTML = `<strong>Медведь Чукотки:</strong> ${text}`;
-  else div.textContent = text;
-  chat.appendChild(div);
-  chat.scrollTop = chat.scrollHeight;
-}
+    <footer>
+        <div class="footer-content">
+            <p>Рабочие не имеют отечества. Нельзя отнять у них то, чего у них нет.</p>
+            <p class="copyright">© Пролетарская культура, 2024</p>
+        </div>
+    </footer>
 
-sendBtn.onclick = sendMessage;
-input.addEventListener('keypress', e => { if (e.key === 'Enter') sendMessage(); });
+    <audio id="audioPlayer" loop>
+        <source id="audioSource" type="audio/mpeg">
+    </audio>
 
-// Приветствие
-addMessage("Здарова, человечина… Чё надо?", 'bot');
+    <script src="script.js"></script>
+</body>
+</html>
