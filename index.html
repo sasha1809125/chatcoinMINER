@@ -1,2081 +1,2110 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>The Дурка</title>
+<!-- THE ДУРКА REMASTERED 0.2 -->
+
 <style>
-*{
- box-sizing:border-box;
- -webkit-tap-highlight-color:transparent;
- user-select:none;
+#game {
+ image-rendering:auto !important;
 }
-html,body{
- margin:0;
- width:100%;
- height:100%;
- overflow:hidden;
- background:#050908;
- color:#dce9dc;
- font-family:monospace;
- touch-action:none;
-}
-button{
- font:inherit;
- color:inherit;
- cursor:pointer;
- border:1px solid #799989;
- background:#14261fee;
- border-radius:6px;
- padding:12px;
-}
-button:active{background:#456b58}
-button:hover{border-color:#c5f9d2}
-#game{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- image-rendering:pixelated;
-}
-#vignette{
- position:fixed;
- inset:0;
- pointer-events:none;
- background:radial-gradient(ellipse,transparent 38%,#0005 78%,#000b 110%);
-}
-#hud{
- position:fixed;
- inset:0;
- pointer-events:none;
- display:none;
- text-shadow:1px 2px 3px black;
-}
-#stats{
- position:absolute;
- top:14px;
- left:14px;
- padding:12px;
- background:#071611ba;
- border-left:3px solid #80c99a;
- min-width:170px;
- font-size:13px;
- line-height:1.7;
-}
-.bar{
- height:6px;
- background:#34423b;
- margin:3px 0 7px;
-}
-.bar div{
- height:100%;
- transition:width .25s;
-}
-#mind{background:#79e2ac}
-#energy{background:#ddbf79}
-#clock{
- position:absolute;
- top:15px;
- right:15px;
- text-align:right;
- font-size:17px;
- line-height:1.5;
-}
-#quest{
- position:absolute;
- top:170px;
- left:14px;
- max-width:260px;
- color:#eddca8;
- font-size:13px;
-}
-#cross{
- position:absolute;
- left:50%;
- top:50%;
- transform:translate(-50%,-50%);
- font-size:22px;
- color:#ffffffbb;
-}
-#prompt{
- position:absolute;
- left:50%;
- bottom:24%;
- transform:translateX(-50%);
- text-align:center;
- padding:9px 14px;
- background:#07130edb;
- border:1px solid #8db69b;
- border-radius:5px;
- display:none;
- width:max-content;
- max-width:88%;
-}
-#message{
- position:absolute;
- bottom:13%;
- left:50%;
- width:min(600px,85%);
- transform:translateX(-50%);
- text-align:center;
- white-space:pre-line;
- color:#f1f1d9;
- font-size:16px;
- line-height:1.5;
-}
-#effect{
- color:#b2d6ff;
- font-size:12px;
-}
-#map{
- position:absolute;
- top:50%;
- left:50%;
- width:min(84vw,740px);
- height:auto;
- transform:translate(-50%,-50%);
- display:none;
- border:2px solid #8fac96;
- background:#091712f5;
-}
-#menu{
- position:fixed;
- inset:0;
- z-index:20;
- overflow:auto;
- touch-action:pan-y;
- background:
- repeating-linear-gradient(0deg,#0002 0px,#0002 1px,transparent 2px,transparent 4px),
- radial-gradient(ellipse at 50% 20%,#26483b,#0a1713 55%,#030706);
-}
-.panel{
- width:min(680px,92%);
- margin:5vh auto;
- padding:22px;
- background:#07120ed9;
- border:1px solid #557a67;
- box-shadow:0 0 90px #000a;
-}
-h1{
- font-family:Georgia,serif;
- font-size:clamp(43px,10vw,82px);
- margin:12px 0;
- text-align:center;
- letter-spacing:3px;
- color:#e5e8d4;
- text-shadow:4px 3px #41604e;
-}
-.sub{
- color:#90ad9e;
- text-align:center;
- letter-spacing:4px;
- font-size:12px;
-}
-.file{
- border-top:1px dashed #668373;
- border-bottom:1px dashed #668373;
- padding:15px 0;
- margin:22px 0;
- line-height:1.6;
-}
-.choice{
- display:block;
- width:100%;
- text-align:left;
- margin:9px 0;
- padding:14px;
-}
-.choice b{
- display:block;
- font-size:16px;
- color:#d9efce;
- margin-bottom:6px;
-}
-.choice small{
- color:#a9bcb1;
- line-height:1.5;
-}
-.choice.selected{
- border-color:#a9efb7;
- background:#294d3a;
- box-shadow:inset 4px 0 #a9efb7;
-}
-#start{
- display:block;
- width:100%;
- margin-top:20px;
- background:#91bc97;
- color:#0c2419;
- font-weight:bold;
- font-size:18px;
-}
-.note{
- font-size:12px;
- color:#8ca295;
- line-height:1.6;
-}
-#touch{
- position:fixed;
- inset:0;
- pointer-events:none;
- display:none;
-}
-#stick{
- position:absolute;
- left:26px;
- bottom:32px;
- width:125px;
- height:125px;
- border-radius:50%;
- border:2px solid #ffffff50;
- background:#ffffff10;
- pointer-events:auto;
-}
-#knob{
- position:absolute;
- width:49px;
- height:49px;
- border-radius:50%;
- background:#c0dfc175;
- left:36px;
- top:36px;
- border:1px solid #ffffff70;
-}
-.mobileBtn{
- position:absolute;
- border-radius:50%;
- width:68px;
- height:68px;
- pointer-events:auto;
- padding:3px;
- background:#193025ac;
- border:1px solid #add3b78c;
- font-size:13px;
-}
-#use{
- right:25px;
- bottom:42px;
- width:88px;
- height:88px;
- font-size:27px;
-}
-#run{right:124px;bottom:25px}
-#mapBtn{right:27px;bottom:143px}
-#tools{
+
+#quality{
  position:fixed;
  right:12px;
- top:94px;
- z-index:5;
- display:none;
-}
-#tools button{
+ top:145px;
+ z-index:8;
+ color:#dcebdc;
+ background:#13251de0;
+ border:1px solid #698778;
+ border-radius:7px;
  padding:8px;
- background:#091811a0;
- font-size:14px;
-}
-#dialog{
- position:fixed;
- z-index:30;
+ font:12px monospace;
  display:none;
- top:50%;
- left:50%;
- transform:translate(-50%,-50%);
- width:min(450px,90%);
- max-height:85vh;
- overflow:auto;
- touch-action:pan-y;
- background:#0a1814f7;
- border:1px solid #85b190;
- padding:25px;
- box-shadow:0 0 0 100vmax #0009;
 }
-#dialog h2{color:#b5debb;margin-top:0}
-#dialog p{line-height:1.7;white-space:pre-line}
-#dialog button{display:block;width:100%;margin-top:10px}
-@media(max-width:650px){
- #stats{font-size:11px;min-width:140px;padding:8px}
- #clock{font-size:13px}
- #quest{top:148px;font-size:11px;max-width:200px}
- #message{bottom:30%;font-size:13px}
- #prompt{bottom:39%;font-size:12px}
- .panel{padding:15px;margin:2vh auto}
+
+#version3d{
+ text-align:center;
+ color:#c6a775;
+ letter-spacing:5px;
+ font-size:13px;
+ margin:12px;
 }
+
+#vignette{
+ background:
+ radial-gradient(ellipse at center,
+ transparent 42%,
+ rgba(0,0,0,.13) 72%,
+ rgba(0,0,0,.55) 110%);
+}
+
+#stats{
+ backdrop-filter:blur(10px);
+ border-radius:6px;
+ background:#101923aa;
+}
+
+#prompt{
+ backdrop-filter:blur(12px);
+ box-shadow:0 4px 30px #0008;
+}
+
+#webgl3d{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+}
+
 @media(max-height:500px){
- #stats{font-size:10px;padding:6px;line-height:1.3}
- #quest{top:120px;font-size:10px}
- #message{bottom:8%;width:50%;font-size:12px}
- #prompt{bottom:24%;font-size:12px}
- #stick{transform:scale(.75);transform-origin:bottom left}
- .mobileBtn{transform:scale(.8)}
- #tools{top:65px}
+ #quality{
+  top:108px;
+  padding:5px;
+ }
 }
 </style>
-</head>
 
-<body>
-<canvas id="game"></canvas>
-<div id="vignette"></div>
+<select id="quality">
+ <option value="0">LOW</option>
+ <option value="1">MEDIUM</option>
+ <option value="2">HIGH</option>
+</select>
 
-<div id="hud">
- <div id="stats">
-  ПАЦИЕНТ № 404
-  <br>
-  Спокойствие
-  <div class="bar"><div id="mind"></div></div>
-  Энергия
-  <div class="bar"><div id="energy"></div></div>
-  <div id="effect">Состояние: обычное</div>
- </div>
- <div id="clock"></div>
- <div id="quest"></div>
- <div id="cross">+</div>
- <div id="prompt"></div>
- <div id="message"></div>
- <canvas id="map" width="768" height="490"></canvas>
-</div>
-
-<div id="touch">
- <div id="stick"><div id="knob"></div></div>
- <button class="mobileBtn" id="use">✋</button>
- <button class="mobileBtn" id="run">БЕГ</button>
- <button class="mobileBtn" id="mapBtn">КАРТА</button>
-</div>
-
-<div id="tools">
- <button id="sound">🔊</button>
- <button id="full">⛶</button>
- <button id="pause">Ⅱ</button>
-</div>
-
-<div id="menu">
- <div class="panel">
-  <div class="sub">МЕДИЦИНСКОЕ УЧРЕЖДЕНИЕ № 17</div>
-  <h1>The Дурка</h1>
-  <div class="sub">НЕКОТОРЫЕ СТЕНЫ ПОМНЯТ ВСЁ</div>
-
-  <div class="file">
-   <b>ЛИЧНОЕ ДЕЛО № 404</b><br>
-   Имя: ██████████<br>
-   Причина поступления: неизвестна<br>
-   Палата: № 1<br>
-   Дата выписки: не определена
-  </div>
-
-  <h3>Выберите особенность восприятия:</h3>
-
-  <button class="choice selected" data-id="0">
-   <b>01. Синдром эха</b>
-   <small>
-    Иногда вы слышите странные звуки и замечаете силуэты.
-    Быстрее восстанавливаете спокойствие.
-   </small>
-  </button>
-
-  <button class="choice" data-id="1">
-   <b>02. Хроносдвиг</b>
-   <small>
-    Мир временами меняет оттенки. Вы быстрее передвигаетесь,
-    но сильнее устаёте.
-   </small>
-  </button>
-
-  <button class="choice" data-id="2">
-   <b>03. Синдром стеклянного сна</b>
-   <small>
-    Реальность иногда расплывается. Вы медленнее
-    устаёте и лучше переносите ночь.
-   </small>
-  </button>
-
-  <button class="choice" data-id="3">
-   <b>04. Неизвестный диагноз</b>
-   <small>
-    Ваша медицинская карта пуста. Повышенная сложность,
-    непредсказуемые события и необычные видения.
-   </small>
-  </button>
-
-  <button id="start">ПОСТУПИТЬ В БОЛЬНИЦУ</button>
-
-  <p class="note">
-   ПК: WASD — движение, мышь или стрелки — обзор,
-   Shift — бег, E — действие, M — карта, P — пауза.<br>
-   Телефон: джойстик слева, свайп справа — обзор,
-   кнопка с рукой — взаимодействие.<br><br>
-   Все диагнозы вымышлены. Игра содержит атмосферные
-   звуки и визуальные искажения.
-  </p>
- </div>
-</div>
-
-<div id="dialog">
- <h2 id="dialogTitle"></h2>
- <p id="dialogText"></p>
- <div id="answers"></div>
-</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 
 <script>
-"use strict";
+(function(){
 
-const $=id=>document.getElementById(id);
-const canvas=$("game");
-const ctx=canvas.getContext("2d",{alpha:false});
-const PI=Math.PI;
-const TAU=PI*2;
-const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-const rnd=a=>Math.random()*a;
-const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-const mobile=matchMedia("(pointer:coarse)").matches||
- navigator.maxTouchPoints>0;
-
-let W,H,depth;
-
-function resize(){
- W=Math.min(640,Math.max(300,Math.floor(innerWidth*.56)));
- H=Math.floor(W*innerHeight/innerWidth);
- if(H>600){
-  H=600;
-  W=Math.max(220,Math.floor(H*innerWidth/innerHeight));
- }
- canvas.width=W;
- canvas.height=H;
- depth=new Float32Array(W);
- ctx.imageSmoothingEnabled=false;
+if(typeof THREE==="undefined"){
+ console.warn("Three.js не загрузился. Используется старая графика.");
+ return;
 }
-resize();
-addEventListener("resize",resize);
 
-let playing=false;
-let paused=false;
-let diagnosis=0;
-let time=0;
-let hour=8;
-let day=1;
-let messageTime=0;
-let drug=0;
-let drugType=0;
-let nextMedicine=32;
-let eventTimer=17;
-let ghost=null;
-let flicker=0;
-let tapes=0;
-let completed=false;
-let mapOpen=false;
-let soundOn=true;
-let nearby=null;
-let audio=null;
-let humGain=null;
-let footTimer=0;
-let bob=0;
-let fatigueWarn=0;
+const T=THREE;
 
-const player={
- x:5.5,y:6.5,
- a:PI/2,
- mind:85,
- energy:100
-};
+let renderer;
 
-const keys={};
-let joyX=0,joyY=0;
-let running=false;
+try{
+ renderer=new T.WebGLRenderer({
+  antialias:!mobile,
+  powerPreference:"high-performance"
+ });
+}catch(e){
+ console.warn("WebGL недоступен.");
+ return;
+}
 
-const MW=48,MH=26;
-const world=Array.from(
- {length:MH},
- ()=>Array(MW).fill(0)
+const scene=new T.Scene();
+
+const camera=new T.PerspectiveCamera(
+ 74,
+ innerWidth/innerHeight,
+ .035,
+ 110
 );
 
-function wall(x,y,type=1){
- if(world[y]&&x>=0&&x<MW)world[y][x]=type;
-}
+camera.rotation.order="YXZ";
 
-function tile(x,y){
- const ix=Math.floor(x);
- const iy=Math.floor(y);
- if(ix<0||iy<0||ix>=MW||iy>=MH)return 4;
- return world[iy][ix];
-}
+renderer.domElement.id="webgl3d";
 
-// Внешняя ограда
-for(let x=0;x<MW;x++){
- wall(x,0,4);
- wall(x,MH-1,4);
-}
-for(let y=0;y<MH;y++){
- wall(0,y,4);
- wall(MW-1,y,4);
-}
-
-// Основное здание
-for(let x=1;x<=30;x++){
- wall(x,1,1);
- wall(x,24,1);
-}
-for(let y=1;y<=24;y++){
- wall(1,y,1);
- wall(30,y,1);
-}
-
-const doors=[5,12,19,26];
-
-for(let x=2;x<30;x++){
- const open=doors.some(d=>x===d||x===d+1);
- if(!open){
-  wall(x,10,1);
-  wall(x,15,1);
- }
-}
-
-for(const x of [9,16,23]){
- for(let y=2;y<24;y++){
-  if(y<10||y>15)wall(x,y,2);
- }
-}
-
-// Выход во двор
-for(let y=11;y<=14;y++)wall(30,y,0);
-
-// Декоративные стены и изгороди
-for(let x=35;x<=40;x++){
- wall(x,7,5);
- wall(x,19,5);
-}
-for(let y=3;y<=6;y++)wall(42,y,5);
-for(let y=19;y<=22;y++)wall(33,y,5);
-
-wall(3,3,3);
-wall(28,3,3);
-wall(3,22,3);
-wall(28,22,3);
-
-const rooms=[
- {name:"Палата № 1",x:5.5,y:6.5},
- {name:"Палата № 2",x:12.5,y:6.5},
- {name:"Процедурная",x:19.5,y:6.5},
- {name:"Кабинет врача",x:26.5,y:6.5},
- {name:"Столовая",x:5.5,y:19.5},
- {name:"Комната отдыха",x:12.5,y:19.5},
- {name:"Библиотека",x:19.5,y:19.5},
- {name:"Радиорубка",x:26.5,y:19.5}
-];
-
-function locationName(){
- if(player.x>=30)return "Прогулочный двор";
- if(player.y>=10&&player.y<16)return "Главный коридор";
- let col=player.x<9?0:player.x<16?1:player.x<23?2:3;
- return rooms[col+(player.y>=16?4:0)].name;
-}
-
-// Генерация пиксельных моделей
-const textures={};
-
-function sprite(kind){
- if(textures[kind])return textures[kind];
-
- const c=document.createElement("canvas");
- c.width=64;
- c.height=96;
- const g=c.getContext("2d");
-
- function rect(x,y,w,h,color){
-  g.fillStyle=color;
-  g.fillRect(x,y,w,h);
- }
- function ellipse(x,y,w,h,color){
-  g.fillStyle=color;
-  g.beginPath();
-  g.ellipse(x,y,w,h,0,0,TAU);
-  g.fill();
- }
-
- if(["doctor","patient","nurse","shadow"].includes(kind)){
-  const dark=kind==="shadow";
-  const skin=dark?"#101016":"#c99e82";
-  const clothes=dark?"#101016":
-   kind==="doctor"?"#e0e7df":
-   kind==="nurse"?"#7baeb0":"#91a7bc";
-
-  rect(18,61,12,30,dark?"#101016":"#455266");
-  rect(35,61,12,30,dark?"#101016":"#455266");
-  rect(15,88,15,7,"#1e2525");
-  rect(35,88,15,7,"#1e2525");
-
-  rect(10,33,9,32,clothes);
-  rect(46,33,9,32,clothes);
-  rect(11,62,8,8,skin);
-  rect(46,62,8,8,skin);
-
-  rect(18,29,29,40,clothes);
-  rect(27,24,10,10,skin);
-  rect(21,7,22,21,skin);
-  rect(23,4,18,5,dark?"#101016":"#493b32");
-
-  if(!dark){
-   rect(21,6,22,5,"#473c34");
-   rect(24,15,4,3,"#202629");
-   rect(36,15,4,3,"#202629");
-   rect(29,23,8,1,"#704c41");
-   rect(31,34,2,30,"#647a78");
-
-   if(kind==="doctor"){
-    rect(22,37,8,10,"#9bafba");
-    rect(23,39,6,2,"#dce5e6");
-    rect(37,40,7,3,"#ba4245");
-    rect(39,38,3,7,"#ba4245");
-    rect(21,14,10,5,"#718587");
-    rect(34,14,10,5,"#718587");
-   }
-   if(kind==="patient"){
-    for(let y=35;y<64;y+=7)
-     rect(19,y,27,2,"#718da6");
-   }
-   if(kind==="nurse"){
-    rect(20,2,24,6,"#cbe5df");
-    rect(29,1,5,8,"#bc4e52");
-   }
-  }else{
-   rect(24,15,4,2,"#d6dfb6");
-   rect(36,15,4,2,"#d6dfb6");
-  }
- }
-
- if(kind==="bed"){
-  rect(4,55,5,39,"#596966");
-  rect(55,55,5,39,"#596966");
-  rect(3,57,58,26,"#9eafae");
-  rect(5,51,54,20,"#d7dcd2");
-  rect(8,43,22,14,"#f5f0dc");
-  rect(28,49,31,23,"#738d86");
-  rect(4,36,5,37,"#8a9d9c");
-  rect(3,34,26,4,"#8a9d9c");
-  rect(4,75,56,5,"#687c76");
- }
-
- if(kind==="table"||kind==="bench"){
-  const color=kind==="bench"?"#956946":"#9c8763";
-  rect(6,63,5,31,"#4c4437");
-  rect(53,63,5,31,"#4c4437");
-  rect(1,57,62,13,color);
-  rect(2,55,60,5,"#c2a67c");
-  if(kind==="bench"){
-   rect(5,38,54,12,color);
-   rect(7,44,4,17,"#60452e");
-   rect(53,44,4,17,"#60452e");
-  }
- }
-
- if(kind==="tree"){
-  rect(26,37,13,58,"#60402b");
-  rect(30,50,4,44,"#795738");
-  ellipse(32,31,29,27,"#274d36");
-  ellipse(19,36,17,21,"#345d3d");
-  ellipse(42,25,18,21,"#416d44");
-  ellipse(27,18,19,16,"#4c7846");
- }
-
- if(kind==="books"){
-  rect(3,5,58,90,"#614832");
-  for(let y=10;y<88;y+=20){
-   rect(6,y,52,16,"#352a23");
-   for(let x=8;x<56;x+=6){
-    const colors=["#975b44","#839263","#b5a06d","#667f93"];
-    rect(x,y+3,5,13,colors[Math.floor(rnd(4))]);
-   }
-  }
- }
-
- if(kind==="radio"){
-  rect(6,53,52,37,"#503c2d");
-  rect(10,57,44,29,"#b39c6d");
-  for(let y=61;y<84;y+=4)
-   rect(13,y,19,2,"#463f31");
-  rect(36,60,15,7,"#dde8aa");
-  ellipse(42,77,6,6,"#302b26");
-  rect(46,22,2,31,"#b3bbb6");
- }
-
- if(kind==="tape"){
-  ellipse(32,66,29,21,"#e7d78133");
-  rect(8,50,48,30,"#151c20");
-  rect(12,54,40,16,"#ede4c5");
-  ellipse(22,63,5,5,"#363b43");
-  ellipse(42,63,5,5,"#363b43");
-  rect(23,73,18,3,"#94865b");
-  rect(15,48,34,2,"#ffe7a3");
- }
-
- if(kind==="plant"){
-  rect(20,70,25,24,"#915b43");
-  rect(16,67,33,6,"#b97a54");
-  rect(30,39,3,30,"#3b6d38");
-  ellipse(23,48,11,7,"#478054");
-  ellipse(41,54,13,8,"#5a8c50");
-  ellipse(32,37,10,12,"#68985a");
- }
-
- if(kind==="lamp"){
-  rect(30,16,5,79,"#3c4443");
-  rect(21,12,24,15,"#c7c798");
-  rect(24,14,18,11,"#fff4b6");
-  ellipse(33,20,23,20,"#fff4b620");
- }
-
- if(kind==="food"){
-  ellipse(32,71,29,11,"#d2dbce");
-  ellipse(32,67,23,8,"#c8a466");
-  rect(18,54,18,12,"#976738");
-  rect(20,52,16,4,"#e2bd82");
- }
-
- textures[kind]=c;
- return c;
-}
-
-const objects=[];
-
-function add(kind,x,y,name="",action="",size=1,solid=false){
- const o={kind,x,y,name,action,size,solid,removed:false};
- objects.push(o);
- return o;
-}
-
-// Палаты
-for(const x of [3.5,7.5,10.5,14.5]){
- add("bed",x,4.5,"Кровать","sleep",1.15,true);
- add("bed",x,8.3,"Кровать","sleep",1.15,true);
-}
-
-add("plant",5.5,2.8,"Фикус","plant",.95);
-add("plant",12.5,2.8,"Фикус","plant",.95);
-
-add("bed",17.8,4.5,"Кушетка","sleep",1.12,true);
-add("bed",21.8,4.5,"Кушетка","sleep",1.12,true);
-add("table",21.7,7.5,"Медицинский стол","medical",1,true);
-
-add("table",26.5,5.5,"Стол главврача","file",1.2,true);
-add("books",28.5,3.6,"Архив","file",1.2,true);
-add("plant",24.5,3.5,"Фикус","plant",1);
-
-for(const x of [3.5,7.5]){
- for(const y of [18,21.5]){
-  add("table",x,y,"Обеденный стол","eat",1.05,true);
- }
-}
-add("food",5.4,21.5,"Сегодняшний обед","eat",.65);
-
-add("bench",10.8,18.5,"Диван","rest",1.2,true);
-add("bench",14.4,18.5,"Диван","rest",1.2,true);
-add("plant",11.5,22.4,"Фикус","plant",1.1);
-add("table",13.5,21.5,"Шахматный стол","chess",1,true);
-
-for(const x of [17.7,21.8]){
- for(const y of [18,20,22]){
-  add("books",x,y,"Книжный шкаф","read",1.22,true);
- }
-}
-
-add("radio",26.5,20.5,"Старый радиоприёмник","radio",1.2,true);
-add("table",28.3,18.5,"Рабочее место","file",1,true);
-add("books",24.6,22,"Архив записей","read",1.1,true);
-
-for(const x of [4,11,18,25]){
- add("plant",x,11.1,"Фикус","plant",.9);
-}
-for(const x of [8,15,22,29]){
- add("bench",x,14.1,"Скамейка","rest",1,true);
-}
-
-// Прогулочный двор
-for(const p of [
- [33,3],[37,4],[45,3],[44,9],[35,10],
- [40,12],[45,15],[34,17],[39,22],[45,22]
-]){
- add("tree",p[0]+.5,p[1]+.5,"Дерево","tree",2.3,true);
-}
-
-for(const p of [[33,12],[38,16],[42,10],[42,21],[36,6]]){
- add("bench",p[0]+.5,p[1]+.5,"Уличная скамейка","rest",1.2,true);
-}
-for(const p of [[32,10],[32,15],[38,9],[43,17]]){
- add("lamp",p[0]+.5,p[1]+.5,"Фонарь","lamp",1.85,true);
-}
-
-// Сюжетные предметы
-add("tape",19.5,21.5,"Кассета № 1","tape",.7);
-add("tape",6.5,18.5,"Кассета № 2","tape",.7);
-add("tape",44.5,18.5,"Кассета № 3","tape",.7);
-
-const blockers=objects.filter(o=>o.solid);
-
-function free(x,y,r=.2){
- if(tile(x-r,y-r)||tile(x+r,y-r)||
-    tile(x-r,y+r)||tile(x+r,y+r))return false;
-
- for(const o of blockers){
-  if(Math.abs(x-o.x)>.8||Math.abs(y-o.y)>.8)continue;
-  if(Math.hypot(x-o.x,y-o.y)<r+.31)return false;
- }
- return true;
-}
-
-function move(body,dx,dy){
- if(free(body.x+dx,body.y))body.x+=dx;
- if(free(body.x,body.y+dy))body.y+=dy;
-}
-
-function visible(a,b){
- const d=dist(a,b);
- const n=Math.ceil(d*8);
- for(let i=1;i<n;i++){
-  const t=i/n;
-  if(tile(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t))return false;
- }
- return true;
-}
-
-// Поиск маршрута NPC по клеткам
-const navigation=Array.from(
- {length:MH},
- (_,y)=>Array.from(
-  {length:MW},
-  (_,x)=>free(x+.5,y+.5,.18)
- )
+canvas.insertAdjacentElement(
+ "afterend",
+ renderer.domElement
 );
 
-const routes=[];
-for(let y=2;y<24;y++){
- for(let x=2;x<47;x++){
-  if(navigation[y][x])routes.push({x:x+.5,y:y+.5});
- }
-}
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputEncoding=T.sRGBEncoding;
+renderer.toneMapping=T.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.13;
 
-function pathfind(body,target){
- const sx=Math.floor(body.x);
- const sy=Math.floor(body.y);
- let tx=Math.floor(target.x);
- let ty=Math.floor(target.y);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=T.PCFSoftShadowMap;
 
- if(!navigation[ty]?.[tx]){
-  let best=Infinity;
-  for(const p of routes){
-   const d=dist(p,target);
-   if(d<best){
-    best=d;
-    tx=Math.floor(p.x);
-    ty=Math.floor(p.y);
-   }
-  }
- }
+const version=document.createElement("div");
+version.id="version3d";
+version.textContent="R E M A S T E R E D  •  0.2";
 
- const start=sy*MW+sx;
- const end=ty*MW+tx;
- const prev=new Int32Array(MW*MH);
- prev.fill(-1);
+document.querySelector("#menu h1")
+ .insertAdjacentElement("afterend",version);
 
- const queue=[start];
- prev[start]=start;
+const quality=document.getElementById("quality");
 
- for(let i=0;i<queue.length;i++){
-  const cur=queue[i];
-  if(cur===end)break;
+quality.value=mobile?"0":"2";
 
-  const x=cur%MW;
-  const y=Math.floor(cur/MW);
+let qualityLevel=Number(quality.value);
 
-  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
-   const nx=x+dx,ny=y+dy;
-   const id=ny*MW+nx;
-   if(!navigation[ny]?.[nx]||prev[id]!==-1)continue;
-   prev[id]=cur;
-   queue.push(id);
-  }
- }
+let pitch=0;
+let oldTouchY=null;
 
- if(prev[end]===-1)return [];
+const CEILING=3.35;
 
- const result=[];
- let cur=end;
- while(cur!==start){
-  result.push({
-   x:cur%MW+.5,
-   y:Math.floor(cur/MW)+.5
-  });
-  cur=prev[cur];
- }
- return result.reverse();
-}
+const models=new Map();
+const trees3D=[];
+const ceilingLights=[];
+const outdoorLights=[];
+const clouds=[];
+const materials={};
 
-const npcs=[];
+const shadowCasters=[];
 
-function npc(kind,name,x,y){
- const n={
-  kind,name,x,y,
-  size:1.04,
-  action:"talk",
-  path:[],
-  wait:rnd(3),
-  repath:0,
-  speed:kind==="patient"?.65+rnd(.3):1.05,
-  walk:0,
-  stuck:0
- };
- npcs.push(n);
- return n;
-}
+function material(color,roughness=.8,metalness=0){
+ const key=color+"_"+roughness+"_"+metalness;
 
-const doctor=npc("doctor","Доктор Орлов",19.5,12.5);
-npc("doctor","Главврач Соколов",25.5,7.5);
-npc("nurse","Медсестра Анна",18.5,7.5);
-npc("nurse","Медбрат Максим",8.5,12.5);
-npc("patient","Анатолий",6.5,7.5);
-npc("patient","Виктор",12.5,5.5);
-npc("patient","Борис",5.5,20.5);
-npc("patient","Елена",11.5,20.5);
-npc("patient","Аркадий",19.5,18.5);
-npc("patient","Григорий",35.5,13.5);
-npc("patient","Павел",40.5,15.5);
-npc("patient","Игорь",24.5,13.5);
+ if(materials[key])return materials[key];
 
-function updateNPC(n,dt){
- n.wait-=dt;
- n.repath-=dt;
-
- const chasing=n===doctor&&nextMedicine<=0;
- const d=dist(n,player);
-
- if(chasing){
-  if(d<1.65&&visible(n,player)){
-   medicineDialog();
-   return;
-  }
-
-  if(n.repath<=0){
-   n.path=pathfind(n,player);
-   n.repath=1.1;
-   n.wait=0;
-  }
- }
-
- if(n.wait>0)return;
-
- if(!n.path.length&&!chasing){
-  let goal=routes[Math.floor(rnd(routes.length))];
-  if(n.kind!=="patient"&&Math.random()<.75){
-   goal={x:3.5+Math.floor(rnd(26)),y:12.5};
-  }
-  n.path=pathfind(n,goal);
-  n.wait=rnd(2);
-  return;
- }
-
- if(!n.path.length)return;
- let p=n.path[0];
- const dd=dist(n,p);
-
- if(dd<.09){
-  n.path.shift();
-  if(!n.path.length&&!chasing)n.wait=2+rnd(6);
-  return;
- }
-
- const step=Math.min(dd,(chasing?1.7:n.speed)*dt);
- const ox=n.x,oy=n.y;
-
- move(n,(p.x-n.x)/dd*step,(p.y-n.y)/dd*step);
- n.walk+=dt*7;
-
- if(Math.hypot(n.x-ox,n.y-oy)<dt*.1)n.stuck+=dt;
- else n.stuck=0;
-
- if(n.stuck>1.2){
-  n.path=[];
-  n.stuck=0;
-  n.repath=0;
- }
-}
-
-// Звуковой синтез
-function initAudio(){
- try{
-  audio=new (window.AudioContext||window.webkitAudioContext)();
-  const osc=audio.createOscillator();
-  humGain=audio.createGain();
-  osc.type="sine";
-  osc.frequency.value=53;
-  humGain.gain.value=.023;
-  osc.connect(humGain);
-  humGain.connect(audio.destination);
-  osc.start();
-  audio.resume();
- }catch(e){}
-}
-
-function beep(freq=440,duration=.15,volume=.04,type="sine",end=null){
- if(!audio||!soundOn)return;
- const o=audio.createOscillator();
- const g=audio.createGain();
- o.type=type;
- o.frequency.value=freq;
- if(end)o.frequency.exponentialRampToValueAtTime(
-  end,audio.currentTime+duration
- );
- g.gain.setValueAtTime(volume,audio.currentTime);
- g.gain.exponentialRampToValueAtTime(
-  .0001,audio.currentTime+duration
- );
- o.connect(g);g.connect(audio.destination);
- o.start();o.stop(audio.currentTime+duration);
-}
-
-function say(text,duration=4){
- $("message").textContent=text;
- messageTime=duration;
-}
-
-function resetControls(){
- for(const k in keys)keys[k]=false;
- running=false;
- joyX=joyY=0;
- $("knob").style.transform="";
-}
-
-function dialog(title,text,options){
- paused=true;
- resetControls();
- if(document.pointerLockElement)document.exitPointerLock();
-
- $("dialog").style.display="block";
- $("dialogTitle").textContent=title;
- $("dialogText").textContent=text;
- $("answers").innerHTML="";
-
- for(const [name,action] of options){
-  const b=document.createElement("button");
-  b.textContent=name;
-  b.onclick=()=>{
-   $("dialog").style.display="none";
-   paused=false;
-   if(action)action();
-  };
-  $("answers").appendChild(b);
- }
-}
-
-function medicineDialog(){
- const type=Math.floor(rnd(3));
- const names=["Лунная капсула","Мятная капсула","Янтарная капсула"];
-
- dialog(
-  "Доктор Орлов",
-  "— Добрый день, пациент № 404. Время игровой процедуры.\n\n"+
-  names[type]+". Эффект будет временным.",
-  [
-   ["Принять капсулу",()=>{
-    drug=25;
-    drugType=type;
-    player.mind=clamp(player.mind+25,0,100);
-    nextMedicine=90+rnd(40);
-    doctor.path=[];
-    beep(630,.5,.05,"sine",170);
-    say([
-     "Мир стал медленнее…",
-     "Появилось ощущение лёгкости.",
-     "Цвета стали непривычно яркими."
-    ][type]);
-   }],
-   ["Отказаться",()=>{
-    nextMedicine=65;
-    doctor.path=[];
-    say("Орлов сделал пометку в вашей карте.");
-   }]
-  ]
- );
-}
-
-const patientLines=[
- "— Я здесь с прошлого вторника.\nТолько вот какого года — не помню.",
- "— Не доверяй часам в коридоре.\nОни всегда показывают будущее.",
- "— За дальней скамейкой во дворе что-то лежит.",
- "— В библиотеке я нашёл какую-то старую запись.",
- "— Ты тоже слышишь радио по ночам?",
- "— В столовой сегодня снова каша.\nА ведь обещали вчерашнюю.",
- "— Анатолий считает, что он директор больницы.\nНе рассказывай ему про главврача.",
- "— Ты видел человека без лица?\nОн появляется, когда гаснет свет.",
- "— Я бы на твоём месте заглянул в радиорубку.",
- "— Здесь можно гулять сколько угодно.\nТолько зачем тогда такой высокий забор?"
-];
-
-function interact(){
- if(!playing||paused)return;
- const o=nearby;
- if(!o){
-  say("Подойдите ближе к предмету или человеку.",2);
-  return;
- }
-
- beep(280,.06,.025);
-
- switch(o.action){
-  case "talk":
-   if(o.kind==="doctor"){
-    if(o===doctor&&nextMedicine<20){
-     medicineDialog();
-    }else{
-     dialog(o.name,
-      "— Как ваше самочувствие, пациент № 404?",
-      [
-       ["Что это за место?",()=>{
-        say("«Отделение № 17. Здесь время идёт немного иначе»",5);
-       }],
-       ["Спросить о кассетах",()=>{
-        say("Врач замолчал и отвёл взгляд.",4);
-       }],
-       ["До свидания"]
-      ]
-     );
-    }
-   }else if(o.kind==="nurse"){
-    dialog(o.name,
-     "— Не забывайте отдыхать. Во двор можно выйти через большой коридор справа.",
-     [
-      ["Спасибо",()=>{
-       player.mind=clamp(player.mind+6,0,100);
-      }],
-      ["Где радиорубка?",()=>{
-       say("Последняя комната в нижнем крыле. Посмотрите карту.");
-      }]
-     ]
-    );
-   }else{
-    dialog(o.name,
-     patientLines[Math.floor(rnd(patientLines.length))],
-     [["Поговорим позже",()=>{
-      player.mind=clamp(player.mind+4,0,100);
-     }]]
-    );
-   }
-   break;
-
-  case "sleep":
-   dialog("Кровать","Отдохнуть несколько игровых часов?",[
-    ["Поспать",()=>{
-     hour+=4;
-     if(hour>=24){hour-=24;day++}
-     player.energy=100;
-     player.mind=clamp(player.mind+30,0,100);
-     drug=0;
-     say("Вам приснился незнакомый длинный коридор.");
-    }],
-    ["Не сейчас"]
-   ]);
-   break;
-
-  case "rest":
-   player.energy=clamp(player.energy+35,0,100);
-   player.mind=clamp(player.mind+12,0,100);
-   say("Вы немного отдохнули.");
-   break;
-
-  case "eat":
-   player.energy=clamp(player.energy+30,0,100);
-   say("Странная каша. На вкус — как понедельник.");
-   break;
-
-  case "read":
-   player.mind=clamp(player.mind+12,0,100);
-   say("В книге подчёркнута фраза:\n«Запись номер 404 не должна быть воспроизведена».",5);
-   break;
-
-  case "chess":
-   say(Math.random()<.5?
-    "Вы выиграли партию у самого себя.":
-    "Вы проиграли партию самому себе.");
-   player.mind=clamp(player.mind+8,0,100);
-   break;
-
-  case "file":
-   dialog("Медицинская карта",
-    "ПАЦИЕНТ № 404\n\nДата поступления: ██████\n"+
-    "Статус: наблюдение\n\n"+
-    "Примечание: пациент утверждает, что его голос записан на трёх кассетах.",
-    [["Положить на место"]]
-   );
-   break;
-
-  case "medical":
-   say("На столе лежат запечатанные медицинские принадлежности.");
-   break;
-
-  case "tree":
-   say("Листья тихо шелестят. За оградой ничего не видно.");
-   break;
-
-  case "plant":
-   say("Похоже, этот фикус знает больше вас.");
-   break;
-
-  case "lamp":
-   say("На фонаре выцарапано число 404.");
-   break;
-
-  case "tape":
-   o.removed=true;
-   tapes++;
-   beep(440,.4,.04);
-   setTimeout(()=>beep(660,.4,.04),160);
-   say(
-    tapes===3?
-    "Все кассеты собраны! Найдите радиорубку.":
-    "Получена кассета. Собрано: "+tapes+"/3",4
-   );
-   break;
-
-  case "radio":
-   if(tapes<3){
-    say("В приёмнике три пустых отсека.\nНужно найти все кассеты.");
-   }else if(!completed){
-    completed=true;
-    beep(100,.9,.08,"sawtooth",35);
-    dialog("ЗАПИСЬ № 404",
-     "Из динамика доносится ваш собственный голос.\n\n"+
-     "«Если ты это слышишь, значит, всё началось сначала. "+
-     "Не бойся. Больница — это не то, чем кажется. "+
-     "Я оставил эти записи, чтобы ты не забывал, кто ты».\n\n"+
-     "В коридоре на мгновение погас свет.\n\n"+
-     "КОНЕЦ ПЕРВОЙ ГЛАВЫ\n"+
-     "Теперь доступно свободное исследование.",
-     [["Продолжить игру",()=>{
-      player.mind=100;
-      flicker=.45;
-      say("Где-то открылась дверь…");
-     }]]
-    );
-   }else{
-    say("Радиоприёмник тихо воспроизводит старую мелодию.");
-    for(let i=0;i<7;i++){
-     setTimeout(()=>beep(
-      [261,329,392,440,392,329,261][i],.5,.04
-     ),i*280);
-    }
-   }
-   break;
- }
-}
-
-// Случайные атмосферные события
-function strangeEvent(){
- eventTimer=(diagnosis===3?9:20)+rnd(22);
- const event=Math.floor(rnd(5));
-
- if(event===0||event===1){
-  const a=player.a+(rnd(1)-.5);
-  for(let d=5;d>1.6;d-=.4){
-   const p={
-    x:player.x+Math.cos(a)*d,
-    y:player.y+Math.sin(a)*d
-   };
-   if(free(p.x,p.y)&&visible(player,p)){
-    ghost={...p,kind:"shadow",size:1.18,life:2.1};
-    beep(80,1.1,.05,"sine",38);
-    break;
-   }
-  }
- }
-
- if(event===2){
-  flicker=.65;
-  beep(90,.18,.045,"square");
- }
-
- if(event===3){
-  say([
-   "Вам показалось, что кто-то позвал вас по имени.",
-   "Вдалеке послышался скрип двери.",
-   "За спиной раздались шаги.",
-   "Из громкоговорителя: «Пациент 404…»",
-   "На секунду стало совершенно тихо."
-  ][Math.floor(rnd(5))],3.5);
-  beep(240,.6,.025,"sine",110);
- }
-
- if(event===4){
-  for(let i=0;i<3;i++)
-   setTimeout(()=>beep(105,.13,.035,"triangle",40),i*330);
- }
-}
-
-function update(dt){
- time+=dt;
- hour+=dt*.035;
- if(hour>=24){hour-=24;day++}
-
- if(messageTime>0){
-  messageTime-=dt;
-  if(messageTime<=0)$("message").textContent="";
- }
-
- drug=Math.max(0,drug-dt);
- nextMedicine-=dt;
- eventTimer-=dt;
- fatigueWarn-=dt;
- flicker=Math.max(0,flicker-dt);
-
- if(ghost){
-  ghost.life-=dt;
-  if(ghost.life<=0||dist(ghost,player)<1.3)ghost=null;
- }
-
- if(eventTimer<=0)strangeEvent();
-
- const night=hour<6||hour>=21;
- if(night){
-  player.mind-=dt*(diagnosis===2?.075:.19);
- }else{
-  player.mind+=dt*(diagnosis===0?.15:.06);
- }
- if(player.x>30)player.mind+=dt*.24;
- if(diagnosis===3)player.mind-=dt*.12;
-
- player.mind=clamp(player.mind,0,100);
-
- if(player.mind<5&&fatigueWarn<=0){
-  say("Вам неспокойно. Попробуйте отдохнуть или поговорить с кем-нибудь.");
-  fatigueWarn=16;
- }
-
- let turn=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);
- player.a+=turn*dt*2.25;
-
- let forward=(keys.KeyW||keys.ArrowUp?1:0)-
-             (keys.KeyS||keys.ArrowDown?1:0)-joyY;
- let side=(keys.KeyD?1:0)-(keys.KeyA?1:0)+joyX;
-
- let len=Math.hypot(forward,side);
- if(len>1){forward/=len;side/=len}
-
- const sprint=(keys.ShiftLeft||keys.ShiftRight||running)&&
-  player.energy>1&&len>.1;
-
- let speed=sprint?4.4:2.35;
- if(diagnosis===1)speed*=1.14;
- if(drug>0&&drugType===0)speed*=.68;
- if(drug>0&&drugType===1)speed*=1.35;
- if(player.energy<10)speed*=.78;
-
- const ca=Math.cos(player.a);
- const sa=Math.sin(player.a);
-
- move(player,
-  (forward*ca-side*sa)*speed*dt,
-  (forward*sa+side*ca)*speed*dt
- );
-
- if(len>.1){
-  player.energy-=dt*(sprint?4.3:.13)*
-   (diagnosis===2?.64:diagnosis===1?1.25:1);
-
-  bob+=dt*(sprint?13:8);
-  footTimer-=dt;
-  if(footTimer<=0){
-   beep(player.x>30?78:110,.09,.019,"triangle",42);
-   footTimer=sprint?.28:.45;
-  }
- }else{
-  player.energy+=dt*1.4;
- }
-
- if(!sprint&&player.energy<16)player.energy+=dt*.55;
- player.energy=clamp(player.energy,0,100);
-
- for(const n of npcs){
-  updateNPC(n,dt);
-  if(paused)break;
- }
-
- findNearby();
- updateHUD();
-}
-
-function findNearby(){
- nearby=null;
- let best=Infinity;
- for(const o of [...npcs,...objects]){
-  if(o.removed||!o.action)continue;
-  const dx=o.x-player.x;
-  const dy=o.y-player.y;
-  const d=Math.hypot(dx,dy);
-
-  if(d>2.1||d<.001)continue;
-  const dot=(dx*Math.cos(player.a)+dy*Math.sin(player.a))/d;
-  if(dot<.42&&d>.75)continue;
-  if(!visible(player,o))continue;
-
-  const score=d+(1-dot)*1.5;
-  if(score<best){
-   best=score;
-   nearby=o;
-  }
- }
-}
-
-function updateHUD(){
- $("mind").style.width=player.mind+"%";
- $("energy").style.width=player.energy+"%";
-
- const hh=String(Math.floor(hour)).padStart(2,"0");
- const mm=String(Math.floor(hour%1*60)).padStart(2,"0");
-
- $("clock").innerHTML=
-  "ДЕНЬ "+day+" · "+hh+":"+mm+
-  "<br><small>"+locationName()+"</small>";
-
- $("quest").innerHTML=completed?
-  "✓ Глава завершена<br>Свободный режим":
-  "◈ ТАЙНА ПАЦИЕНТА 404<br>"+
-  (tapes<3?
-   "Найдите кассеты: "+tapes+"/3":
-   "Вернитесь в радиорубку");
-
- $("effect").textContent=drug>0?
-  ["Замедление","Лёгкость","Яркое восприятие"][drugType]+
-  " · "+Math.ceil(drug)+" с":
-  nextMedicine<=0?"Врач ищет вас":
-  player.mind<30?"Тревожность":"Обычное состояние";
-
- $("prompt").style.display=nearby?"block":"none";
- if(nearby){
-  $("prompt").textContent=
-   (mobile?"✋ ":"[E] ")+nearby.name;
- }
- if(mapOpen)drawMap();
-}
-
-// Рендер псевдо-3D
-function render(){
- const night=hour>=21||hour<6;
- const sun=clamp(Math.sin((hour-6)/12*PI)*.8+.25,.15,1);
-
- let light=night?.58:.97;
- if(flicker>0&&Math.sin(time*42)>-.15)light*=.48;
-
- const wobble=drug>0&&drugType===0?
-  Math.sin(time*1.6)*.035:
-  player.mind<25?Math.sin(time*2)*.014:0;
-
- const angle=player.a+wobble;
- const dx=Math.cos(angle),dy=Math.sin(angle);
-
- // Адаптивный угол обзора
- const plane=Math.max(.47,Math.min(.93,W/H*.53));
- const px=-dy*plane,py=dx*plane;
- const focal=W/(2*plane);
-
- const horizon=Math.floor(H/2+
-  Math.sin(bob)*H*.007+
-  (drug>0&&drugType===0?Math.sin(time*2)*H*.025:0)
- );
-
- // Небо
- const sky=ctx.createLinearGradient(0,0,0,horizon);
- sky.addColorStop(0,night?"#10172d":"#5687a2");
- sky.addColorStop(1,night?"#354358":"#c8decc");
- ctx.fillStyle=sky;
- ctx.fillRect(0,0,W,H);
-
- if(night){
-  ctx.fillStyle="#d3e6e0";
-  for(let i=0;i<45;i++){
-   const sx=((i*73-angle*60)%W+W)%W;
-   const sy=(i*37)%Math.max(1,horizon-3);
-   ctx.fillRect(sx,sy,1,1);
-  }
- }
-
- // Пол и потолок с перспективной текстурой
- const frame=ctx.getImageData(0,0,W,H);
- const data=frame.data;
-
- for(let y=0;y<H;y++){
-  const down=y>=horizon;
-  const offset=Math.max(1,Math.abs(y-horizon));
-  const rowDist=focal*.5/offset;
-
-  const stepX=rowDist*2*px/W;
-  const stepY=rowDist*2*py/W;
-
-  let fx=player.x+rowDist*(dx-px);
-  let fy=player.y+rowDist*(dy-py);
-
-  const fog=clamp(1-rowDist*.033,.27,1);
-
-  for(let x=0;x<W;x++,fx+=stepX,fy+=stepY){
-   const outside=fx>=30;
-   if(!down&&outside)continue;
-
-   const ix=Math.floor(fx),iy=Math.floor(fy);
-   const u=fx-ix,v=fy-iy;
-   let r,g,b;
-
-   if(down){
-    if(outside){
-     const road=fy>11&&fy<15||fx>37&&fx<40;
-     const noise=((Math.floor(fx*12)*13)^
-                  (Math.floor(fy*12)*23))&15;
-
-     if(road){
-      r=133+noise;g=132+noise;b=115+noise;
-     }else{
-      r=54+noise;g=96+noise;b=54+noise*.5;
-     }
-
-     const factor=(.32+sun*.68)*fog;
-     r*=factor;g*=factor;b*=factor;
-    }else{
-     const pattern=((ix+iy)&1)?10:0;
-     r=108+pattern;g=127+pattern;b=117+pattern;
-
-     if(u<.035||v<.035){
-      r-=21;g-=23;b-=20;
-     }
-
-     const k=fog*light;
-     r*=k;g*=k;b*=k;
-    }
-   }else{
-    const lamp=(ix%4===1&&iy%4===0&&
-     u>.12&&u<.88&&v>.24&&v<.76);
-
-    if(lamp){
-     r=191*light;g=217*light;b=202*light;
-    }else{
-     const seam=u<.025||v<.025;
-     const l=(seam?64:94)*light*fog;
-     r=l;g=l+9;b=l+5;
-    }
-   }
-
-   const i=(y*W+x)*4;
-   data[i]=r;
-   data[i+1]=g;
-   data[i+2]=b;
-   data[i+3]=255;
-  }
- }
- ctx.putImageData(frame,0,0);
-
- // Стены: DDA Raycasting
- for(let x=0;x<W;x++){
-  const camera=x/W*2-1;
-  const rx=dx+px*camera;
-  const ry=dy+py*camera;
-
-  let mx=Math.floor(player.x),my=Math.floor(player.y);
-
-  const ddx=Math.abs(1/(rx||1e-10));
-  const ddy=Math.abs(1/(ry||1e-10));
-
-  const sx=rx<0?-1:1;
-  const sy=ry<0?-1:1;
-
-  let sideX=(rx<0?player.x-mx:mx+1-player.x)*ddx;
-  let sideY=(ry<0?player.y-my:my+1-player.y)*ddy;
-
-  let side=0,hit=0;
-
-  for(let k=0;k<100;k++){
-   if(sideX<sideY){
-    sideX+=ddx;
-    mx+=sx;
-    side=0;
-   }else{
-    sideY+=ddy;
-    my+=sy;
-    side=1;
-   }
-
-   hit=tile(mx,my);
-   if(hit)break;
-  }
-
-  const d=Math.max(.015,side?sideY-ddy:sideX-ddx);
-  depth[x]=d;
-
-  const height=focal/d;
-  const bottom=horizon+height*.5;
-  const wallHeight=hit===5?.72:hit===4?1.22:1;
-  const top=bottom-height*wallHeight;
-
-  let u=side?player.x+d*rx:player.y+d*ry;
-  u-=Math.floor(u);
-
-  let shade=clamp(1-d*.035,.25,1);
-  shade*=side?.82:1;
-  shade*=mx>=30?(.42+sun*.58):light;
-
-  function strip(from,to,r,g,b){
-   const y1=Math.max(0,Math.floor(top+(bottom-top)*from));
-   const y2=Math.min(H,Math.ceil(top+(bottom-top)*to));
-   if(y2<=y1)return;
-   ctx.fillStyle="rgb("+
-    Math.floor(r*shade)+","+
-    Math.floor(g*shade)+","+
-    Math.floor(b*shade)+")";
-   ctx.fillRect(x,y1,1,y2-y1);
-  }
-
-  if(hit===4){
-   const band=(Math.floor(u*12)%2)*13;
-   strip(0,1,100+band,112+band,108+band);
-   strip(0,.045,54,64,61);
-   strip(.3,.33,60,68,63);
-   strip(.8,.84,56,64,60);
-   if(u<.06)strip(0,1,47,57,53);
-  }else if(hit===5){
-   const noise=(Math.floor(u*23)*17)%28;
-   strip(0,1,35+noise,80+noise,42+noise*.5);
-   strip(0,.12,55,109,55);
-  }else if(hit===3){
-   strip(0,1,103,112,112);
-   strip(.1,.89,57,77,80);
-   for(let q=0;q<5;q++){
-    strip(.17+q*.13,.21+q*.13,147,158,151);
-   }
-  }else{
-   const variation=((mx*13+my*7)%8);
-   const seam=u<.018?22:0;
-   const tone=variation-seam;
-
-   if(hit===2){
-    strip(0,.56,180+tone,187+tone,175+tone);
-    strip(.56,1,80+tone,119+tone,113+tone);
-   }else{
-    strip(0,.56,191+tone,196+tone,179+tone);
-    strip(.56,1,93+tone,138+tone,118+tone);
-   }
-
-   strip(0,.035,105,126,115);
-   strip(.53,.57,58,87,73);
-   strip(.59,.61,117,152,136);
-   strip(.94,1,58,75,66);
-
-   if((mx*5+my*7)%11===0&&u>.25&&u<.73){
-    strip(.18,.41,143,142,113);
-    strip(.2,.39,209,204,172);
-    strip(.24,.255,115,96,77);
-    strip(.29,.302,115,96,77);
-    strip(.34,.35,115,96,77);
-   }
-
-   if((mx+my*3)%9===0&&u>.1&&u<.16){
-    strip(.38,.5,105,117,103);
-   }
-  }
- }
-
- // Спрайты с сортировкой глубины
- let list=[...objects.filter(o=>!o.removed),...npcs];
- if(ghost)list.push(ghost);
-
- const projected=[];
-
- for(const o of list){
-  const vx=o.x-player.x;
-  const vy=o.y-player.y;
-  const z=vx*dx+vy*dy;
-  const lateral=-vx*dy+vy*dx;
-
-  if(z<.13||z>24)continue;
-
-  const screenX=W*.5+lateral*focal/z;
-  const h=focal*o.size/z;
-  const w=h*64/96;
-  if(screenX+w/2<0||screenX-w/2>W)continue;
-
-  let y=horizon+focal*.5/z-h;
-
-  if(o.walk)y+=Math.sin(o.walk)*h*.012;
-  if(o.kind==="tape")y+=Math.sin(time*3)*3;
-
-  projected.push({o,z,screenX,h,w,y});
- }
-
- projected.sort((a,b)=>b.z-a.z);
-
- for(const p of projected){
-  const {o,z,screenX,h,w,y}=p;
-  const img=sprite(o.kind);
-  const left=screenX-w/2;
-  const start=Math.max(0,Math.floor(left));
-  const end=Math.min(W,Math.ceil(left+w));
-
-  ctx.globalAlpha=o.kind==="shadow"?.79:1;
-
-  let span=-1;
-  for(let x=start;x<=end;x++){
-   const show=x<end&&depth[x]>z;
-   if(show&&span<0)span=x;
-
-   if(!show&&span>=0){
-    const sx=clamp((span-left)/w*64,0,63.99);
-    const sw=Math.min(64-sx,(x-span)/w*64);
-    if(sw>0){
-     ctx.drawImage(img,sx,0,sw,96,span,y,x-span,h);
-    }
-    span=-1;
-   }
-  }
-
-  ctx.globalAlpha=1;
-
-  const cx=Math.floor(screenX);
-  if(cx>=0&&cx<W&&depth[cx]>z){
-   if((o.kind==="tape"&&z<7)||
-      (o.action==="talk"&&z<3.2)){
-    const label=o.kind==="tape"?"◆":o.name;
-    ctx.font="bold "+clamp(Math.floor(H*.029),9,16)+"px monospace";
-    ctx.textAlign="center";
-
-    const width=ctx.measureText(label).width;
-
-    ctx.fillStyle="#07110dc0";
-    ctx.fillRect(screenX-width/2-3,y-17,width+6,15);
-    ctx.fillStyle=o.kind==="tape"?"#ffe68c":"#e4efdc";
-    ctx.fillText(label,screenX,y-6);
-   }
-  }
- }
-
- // Таблички помещений
- for(let i=0;i<rooms.length;i++){
-  const r=rooms[i];
-  const signY=i<4?10.85:15.15;
-  const vx=r.x-player.x;
-  const vy=signY-player.y;
-  const z=vx*dx+vy*dy;
-  if(z<.6||z>6.5)continue;
-  const screenX=W/2+(-vx*dy+vy*dx)*focal/z;
-  if(screenX<0||screenX>=W)continue;
-  if(!visible(player,{x:r.x,y:signY}))continue;
-
-  const size=clamp(25/z,8,14);
-  ctx.font="bold "+size+"px monospace";
-  const width=ctx.measureText(r.name).width;
-  const y=horizon-focal*.37/z;
-  ctx.fillStyle="#16392edb";
-  ctx.fillRect(screenX-width/2-4,y-size,width+8,size+5);
-  ctx.fillStyle="#d4ead4";
-  ctx.textAlign="center";
-  ctx.fillText(r.name,screenX,y+1);
- }
-
- // Эффекты восприятия
- let filter="";
-
- if(drug>0){
-  if(drugType===0){
-   filter="hue-rotate(27deg) saturate(.65) blur(1px)";
-   ctx.fillStyle="#324db529";
-   ctx.fillRect(0,0,W,H);
-  }
-  if(drugType===1){
-   filter="hue-rotate(-22deg) brightness(1.17)";
-  }
-  if(drugType===2){
-   filter="saturate(2.4) hue-rotate("+
-    Math.sin(time*.75)*30+"deg)";
-   ctx.fillStyle="#ffbf3821";
-   ctx.fillRect(0,0,W,H);
-  }
- }else if(diagnosis===1){
-  filter="hue-rotate("+Math.sin(time*.4)*11+"deg)";
- }else if(diagnosis===2&&Math.sin(time*.23)>.88){
-  filter="blur(.8px) saturate(.75)";
- }
-
- if(player.mind<35||diagnosis===3){
-  const amount=player.mind<35?170:35;
-  ctx.fillStyle="#d9f6df35";
-  for(let i=0;i<amount;i++)
-   ctx.fillRect(rnd(W),rnd(H),1+rnd(2),1);
- }
-
- canvas.style.filter=filter||"none";
-
- if(paused){
-  ctx.fillStyle="#0003";
-  ctx.fillRect(0,0,W,H);
- }
-}
-
-// Карта
-function drawMap(){
- const c=$("map");
- const g=c.getContext("2d");
- const s=15,ox=24,oy=28;
-
- g.fillStyle="#091710";
- g.fillRect(0,0,c.width,c.height);
-
- for(let y=0;y<MH;y++){
-  for(let x=0;x<MW;x++){
-   const t=world[y][x];
-
-   g.fillStyle=t?
-    t===5?"#3e7945":"#779088":
-    x>=30?"#1e4329":"#263b34";
-   g.fillRect(ox+x*s,oy+y*s,s-.4,s-.4);
-  }
- }
-
- g.textAlign="center";
- g.font="bold 12px monospace";
- g.fillStyle="#dfebd6";
-
- const labels=[
-  "Палата 1","Палата 2","Процедурная","Главврач",
-  "Столовая","Отдых","Библиотека","Радиорубка"
- ];
-
- rooms.forEach((r,i)=>{
-  g.fillText(labels[i],ox+r.x*s,oy+r.y*s);
+ const m=new T.MeshStandardMaterial({
+  color,
+  roughness,
+  metalness
  });
 
- g.fillText("ГЛАВНЫЙ КОРИДОР",ox+15*s,oy+13*s);
- g.fillText("ПРОГУЛОЧНЫЙ ДВОР",ox+39*s,oy+13.5*s);
+ materials[key]=m;
+ return m;
+}
 
- for(const o of objects){
-  if(o.removed)continue;
-  if(o.kind==="tape"){
-   g.fillStyle="#ffdc70";
-   g.fillRect(ox+o.x*s-4,oy+o.y*s-4,8,8);
+const unitBox=new T.BoxGeometry(1,1,1);
+const sphereGeo=new T.SphereGeometry(1,16,12);
+const cylinderGeo=new T.CylinderGeometry(1,1,1,12);
+
+function box(parent,x,y,z,w,h,d,mat,shadow=true){
+ const obj=new T.Mesh(
+  unitBox,
+  typeof mat==="object"?mat:material(mat)
+ );
+
+ obj.position.set(x,y,z);
+ obj.scale.set(w,h,d);
+
+ obj.receiveShadow=true;
+ obj.castShadow=shadow;
+
+ parent.add(obj);
+
+ return obj;
+}
+
+function sphere(parent,x,y,z,w,h,d,mat){
+ const obj=new T.Mesh(
+  sphereGeo,
+  typeof mat==="object"?mat:material(mat)
+ );
+
+ obj.scale.set(w,h,d);
+ obj.position.set(x,y,z);
+ obj.castShadow=true;
+ obj.receiveShadow=true;
+
+ parent.add(obj);
+
+ return obj;
+}
+
+function cylinder(parent,x,y,z,r,h,mat){
+ const obj=new T.Mesh(
+  cylinderGeo,
+  typeof mat==="object"?mat:material(mat)
+ );
+
+ obj.scale.set(r,h,r);
+ obj.position.set(x,y,z);
+ obj.castShadow=true;
+ obj.receiveShadow=true;
+ parent.add(obj);
+
+ return obj;
+}
+
+// ------------------------------------------------
+// Процедурные текстуры
+// ------------------------------------------------
+
+function makeTexture(type){
+
+ const c=document.createElement("canvas");
+ c.width=c.height=512;
+
+ const g=c.getContext("2d");
+
+ if(type==="wall"){
+
+  g.fillStyle="#d3d0bb";
+  g.fillRect(0,0,512,512);
+
+  g.fillStyle="#739487";
+  g.fillRect(0,274,512,238);
+
+  g.fillStyle="#426459";
+  g.fillRect(0,266,512,11);
+
+  g.fillStyle="#a6b8a7";
+  g.fillRect(0,279,512,4);
+
+  g.fillStyle="#44584e";
+  g.fillRect(0,485,512,27);
+
+  for(let i=0;i<2400;i++){
+   g.fillStyle=Math.random()<.5?
+    "rgba(35,38,29,.035)":
+    "rgba(255,255,255,.05)";
+
+   g.fillRect(
+    rnd(512),
+    rnd(512),
+    1+rnd(6),
+    1+rnd(7)
+   );
+  }
+
+  for(let i=0;i<30;i++){
+   const x=rnd(512);
+   const y=rnd(512);
+
+   g.fillStyle="rgba(58,54,37,.055)";
+   g.beginPath();
+   g.ellipse(
+    x,y,5+rnd(18),3+rnd(12),
+    rnd(3),0,Math.PI*2
+   );
+   g.fill();
+  }
+
+  for(let i=0;i<5;i++){
+   let x=rnd(512),y=rnd(450);
+
+   g.strokeStyle="rgba(45,48,40,.25)";
+   g.lineWidth=.8;
+
+   g.beginPath();
+   g.moveTo(x,y);
+
+   for(let j=0;j<9;j++){
+    x+=rnd(10)-5;
+    y+=rnd(9);
+    g.lineTo(x,y);
+   }
+
+   g.stroke();
   }
  }
 
- for(const n of npcs){
-  g.fillStyle=n.kind==="patient"?"#7fa4da":"#e6eee7";
-  g.beginPath();
-  g.arc(ox+n.x*s,oy+n.y*s,3,0,TAU);
-  g.fill();
+ if(type==="tile"){
+
+  g.fillStyle="#68736d";
+  g.fillRect(0,0,512,512);
+
+  for(let y=0;y<4;y++){
+   for(let x=0;x<4;x++){
+
+    const shade=Math.floor(157+rnd(13));
+
+    g.fillStyle=
+     `rgb(${shade-9},${shade+4},${shade-1})`;
+
+    g.fillRect(x*128+2,y*128+2,124,124);
+
+    g.fillStyle="#ffffff20";
+    g.fillRect(x*128+3,y*128+3,121,2);
+
+    g.fillStyle="#00000018";
+    g.fillRect(x*128+3,y*128+123,121,2);
+   }
+  }
+
+  for(let i=0;i<6500;i++){
+   g.fillStyle=Math.random()<.5?
+    "#ffffff0c":"#0000000c";
+   g.fillRect(rnd(512),rnd(512),2,2);
+  }
  }
 
- g.save();
- g.translate(ox+player.x*s,oy+player.y*s);
- g.rotate(player.a);
- g.fillStyle="#ff745f";
- g.beginPath();
- g.moveTo(10,0);
- g.lineTo(-6,-6);
- g.lineTo(-3,0);
- g.lineTo(-6,6);
- g.closePath();
- g.fill();
- g.restore();
+ if(type==="grass"){
+  g.fillStyle="#536841";
+  g.fillRect(0,0,512,512);
 
- g.fillStyle="#cde2d2";
- g.font="15px monospace";
- g.fillText("▲ Вы     ● Персонал / пациенты     ■ Кассеты",384,447);
- g.fillText("M / КАРТА — закрыть",384,473);
+  for(let i=0;i<17000;i++){
+
+   const colors=[
+    "#485e35","#617b43",
+    "#74864a","#3b502f",
+    "#78844d","#586f39"
+   ];
+
+   g.fillStyle=colors[Math.floor(rnd(colors.length))];
+   g.fillRect(rnd(512),rnd(512),2,3+rnd(5));
+  }
+ }
+
+ if(type==="wood"){
+  g.fillStyle="#835a38";
+  g.fillRect(0,0,512,512);
+
+  for(let i=0;i<170;i++){
+   g.strokeStyle=Math.random()<.5?
+    "#43210e30":"#ffdb9925";
+
+   g.beginPath();
+
+   let y=rnd(512);
+
+   g.moveTo(0,y);
+
+   for(let x=0;x<=512;x+=16){
+    g.lineTo(x,y+Math.sin(x*.03+i)*2);
+   }
+
+   g.stroke();
+  }
+ }
+
+ if(type==="concrete"){
+  g.fillStyle="#99998d";
+  g.fillRect(0,0,512,512);
+
+  for(let i=0;i<12000;i++){
+   g.fillStyle=Math.random()<.5?
+    "#00000012":"#ffffff16";
+   g.fillRect(rnd(512),rnd(512),2,2);
+  }
+
+  for(let i=0;i<4;i++){
+   g.fillStyle="#66665f";
+   g.fillRect(i*128,0,2,512);
+  }
+ }
+
+ if(type==="ceiling"){
+  g.fillStyle="#bbbdb7";
+  g.fillRect(0,0,512,512);
+
+  g.strokeStyle="#858b84";
+  g.lineWidth=3;
+
+  for(let i=0;i<=4;i++){
+   g.beginPath();
+   g.moveTo(i*128,0);
+   g.lineTo(i*128,512);
+   g.stroke();
+
+   g.beginPath();
+   g.moveTo(0,i*128);
+   g.lineTo(512,i*128);
+   g.stroke();
+  }
+ }
+
+ const texture=new T.CanvasTexture(c);
+
+ texture.wrapS=T.RepeatWrapping;
+ texture.wrapT=T.RepeatWrapping;
+ texture.encoding=T.sRGBEncoding;
+
+ texture.anisotropy=Math.min(
+  8,
+  renderer.capabilities.getMaxAnisotropy()
+ );
+
+ return texture;
 }
 
-function toggleMap(){
- if(!playing||paused)return;
- mapOpen=!mapOpen;
- $("map").style.display=mapOpen?"block":"none";
- if(mapOpen)drawMap();
+function textured(type,repeatX,repeatY,rough=.8){
+
+ const map=makeTexture(type);
+
+ map.repeat.set(repeatX,repeatY);
+
+ return new T.MeshStandardMaterial({
+  map,
+  roughness:rough,
+  metalness:0
+ });
 }
 
-function pauseGame(){
- if(!playing||paused)return;
- dialog("Пауза",
-  "The Дурка\nДень "+day+
-  "\nСобрано кассет: "+tapes+"/3\n\n"+
-  "WASD — движение\nE — действие\nM — карта\nShift — бег",
-  [
-   ["Продолжить"],
-   ["Начать заново",()=>location.reload()]
-  ]
+const wallMaterial=textured("wall",1,1);
+const floorMaterial=textured("tile",15,12,.32);
+const grassMaterial=textured("grass",16,13);
+const woodMaterial=textured("wood",1,1,.65);
+const concreteMaterial=textured("concrete",1,1);
+const ceilingMaterial=textured("ceiling",8,7);
+const steel=material(0x9ca9a7,.3,.68);
+
+// ------------------------------------------------
+// Земля и архитектура
+// ------------------------------------------------
+
+box(
+ scene,24,-.13,13,
+ 52,.2,30,
+ grassMaterial,false
+);
+
+box(
+ scene,15.5,-.055,13,
+ 30,.1,24,
+ floorMaterial,false
+);
+
+box(
+ scene,15.5,CEILING+.05,13,
+ 30,.12,24,
+ ceilingMaterial,false
+);
+
+box(
+ scene,39,-.025,13,
+ 17,.045,3.8,
+ concreteMaterial,false
+);
+
+box(
+ scene,38.5,-.023,13,
+ 2.4,.045,17,
+ concreteMaterial,false
+);
+
+const architecture=new T.Group();
+scene.add(architecture);
+
+// Инстансинг стен для производительности
+const groups={};
+
+for(let y=0;y<MH;y++){
+ for(let x=0;x<MW;x++){
+
+  const type=world[y][x];
+
+  if(!type)continue;
+
+  if(!groups[type])groups[type]=[];
+
+  const h=type===4?3.8:
+          type===5?1.25:CEILING;
+
+  groups[type].push({
+   x:x+.5,
+   y:h/2,
+   z:y+.5,
+   h
+  });
+ }
+}
+
+for(const key in groups){
+
+ const type=Number(key);
+
+ const mat=type===4?
+  concreteMaterial:
+  type===5?
+   material(0x376136):
+  type===3?
+   material(0x768684,.45,.35):
+   wallMaterial;
+
+ const entries=groups[key];
+
+ const inst=new T.InstancedMesh(
+  unitBox,
+  mat,
+  entries.length
+ );
+
+ const helper=new T.Object3D();
+
+ entries.forEach((entry,i)=>{
+
+  helper.position.set(
+   entry.x,
+   entry.y,
+   entry.z
+  );
+
+  helper.scale.set(1,entry.h,1);
+  helper.updateMatrix();
+
+  inst.setMatrixAt(i,helper.matrix);
+ });
+
+ inst.receiveShadow=true;
+ inst.castShadow=true;
+
+ architecture.add(inst);
+}
+
+// Дверные рамы
+for(const d of doors){
+
+ for(const zz of [10.5,15.5]){
+
+  box(
+   scene,d+.05,1.2,zz,
+   .1,2.4,1.03,
+   0x465d56
+  );
+
+  box(
+   scene,d+1.95,1.2,zz,
+   .1,2.4,1.03,
+   0x465d56
+  );
+
+  box(
+   scene,d+1,2.88,zz,
+   2,.94,1,
+   wallMaterial
+  );
+
+  box(
+   scene,d+1,2.39,zz,
+   2,.09,1.04,
+   0x42574d
+  );
+ }
+}
+
+// ------------------------------------------------
+// Вывески
+// ------------------------------------------------
+
+function sign(text,x,y,z,rotation){
+
+ const c=document.createElement("canvas");
+
+ c.width=512;
+ c.height=112;
+
+ const g=c.getContext("2d");
+
+ g.fillStyle="#244a40";
+ g.fillRect(0,0,512,112);
+
+ g.strokeStyle="#b1c9b8";
+ g.lineWidth=5;
+ g.strokeRect(6,6,500,100);
+
+ g.fillStyle="#edf3de";
+ g.font="bold 38px Arial";
+ g.textAlign="center";
+ g.textBaseline="middle";
+
+ g.fillText(text,256,56,475);
+
+ const map=new T.CanvasTexture(c);
+ map.encoding=T.sRGBEncoding;
+
+ const obj=new T.Mesh(
+  new T.PlaneGeometry(1.8,.39),
+  new T.MeshBasicMaterial({
+   map,
+   side:T.DoubleSide
+  })
+ );
+
+ obj.position.set(x,y,z);
+ obj.rotation.y=rotation;
+
+ scene.add(obj);
+}
+
+rooms.forEach((r,i)=>{
+
+ sign(
+  r.name,
+  doors[i%4]+1,
+  2.77,
+  i<4?11.016:14.984,
+  i<4?0:Math.PI
+ );
+});
+
+sign(
+ "ПРОГУЛОЧНЫЙ ДВОР",
+ 29.97,2.75,13,
+ -Math.PI/2
+);
+
+// ------------------------------------------------
+// Освещение
+// ------------------------------------------------
+
+const hemi=new T.HemisphereLight(
+ 0xe3eeff,
+ 0x66705e,
+ 1.1
+);
+
+scene.add(hemi);
+
+const sun=new T.DirectionalLight(
+ 0xffe2b5,
+ 2.3
+);
+
+sun.position.set(42,34,-8);
+
+sun.target.position.set(23,0,13);
+
+scene.add(sun);
+scene.add(sun.target);
+
+sun.castShadow=true;
+
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-34;
+sun.shadow.camera.right=34;
+sun.shadow.camera.top=34;
+sun.shadow.camera.bottom=-34;
+sun.shadow.camera.near=.5;
+sun.shadow.camera.far=100;
+sun.shadow.bias=-.0004;
+sun.shadow.normalBias=.025;
+
+const fluorescentMaterial=
+ new T.MeshStandardMaterial({
+  color:0xf4fff1,
+  emissive:0xd5ffe5,
+  emissiveIntensity:2.6
+ });
+
+function ceilingLamp(x,z){
+
+ box(
+  scene,x,3.22,z,
+  1.45,.12,.46,
+  0x535e5e,false
+ );
+
+ for(const off of [-.105,.105]){
+
+  box(
+   scene,x,3.142,z+off,
+   1.28,.04,.105,
+   fluorescentMaterial,false
+  );
+ }
+
+ ceilingLights.push({x,z});
+}
+
+for(let x=3.5;x<30;x+=4){
+ ceilingLamp(x,13);
+}
+
+for(const r of rooms){
+ ceilingLamp(r.x,r.y);
+}
+
+const localLights=[];
+
+for(let i=0;i<4;i++){
+
+ const light=new T.PointLight(
+  0xd7ffe9,
+  1.25,
+  8,
+  1.5
+ );
+
+ scene.add(light);
+ localLights.push(light);
+}
+
+// ------------------------------------------------
+// Небо с градиентным шейдером
+// ------------------------------------------------
+
+const skyUniforms={
+ topColor:{value:new T.Color(0x4783b7)},
+ bottomColor:{value:new T.Color(0xc7ddeb)}
+};
+
+const sky=new T.Mesh(
+
+ new T.SphereGeometry(85,32,18),
+
+ new T.ShaderMaterial({
+
+  uniforms:skyUniforms,
+
+  vertexShader:`
+   varying vec3 vPosition;
+
+   void main(){
+    vPosition=position;
+
+    gl_Position=
+     projectionMatrix*
+     modelViewMatrix*
+     vec4(position,1.0);
+   }
+  `,
+
+  fragmentShader:`
+   uniform vec3 topColor;
+   uniform vec3 bottomColor;
+
+   varying vec3 vPosition;
+
+   void main(){
+
+    float h=normalize(vPosition).y;
+
+    float t=pow(
+     max(h,0.0),
+     0.55
+    );
+
+    gl_FragColor=vec4(
+     mix(bottomColor,topColor,t),
+     1.0
+    );
+   }
+  `,
+
+  side:T.BackSide,
+  depthWrite:false
+ })
+);
+
+scene.add(sky);
+
+const cloudMaterial=new T.MeshBasicMaterial({
+ color:0xf2f4f1,
+ transparent:true,
+ opacity:.65,
+ depthWrite:false
+});
+
+for(let i=0;i<14;i++){
+
+ const group=new T.Group();
+
+ for(let k=0;k<5;k++){
+
+  const p=sphere(
+   group,
+   rnd(5)-2.5,
+   rnd(.7),
+   rnd(2),
+   1.4+rnd(2),
+   .4+rnd(.6),
+   1+rnd(1.5),
+   cloudMaterial
+  );
+
+  p.castShadow=false;
+ }
+
+ group.position.set(
+  rnd(90)-20,
+  13+rnd(10),
+  rnd(70)-20
+ );
+
+ clouds.push(group);
+ scene.add(group);
+}
+
+// ------------------------------------------------
+// Объёмные деревья
+// ------------------------------------------------
+
+function treeModel(g){
+
+ const trunk=cylinder(
+  g,0,1.3,0,
+  .23,2.6,
+  0x67452b
+ );
+
+ trunk.rotation.z=.035;
+
+ for(let i=0;i<6;i++){
+
+  const a=i/6*Math.PI*2;
+
+  const branch=cylinder(
+   g,
+   Math.cos(a)*.32,
+   2.1+rnd(.5),
+   Math.sin(a)*.32,
+   .085,
+   1.15,
+   0x62462d
+  );
+
+  branch.rotation.z=Math.cos(a)*.87;
+  branch.rotation.x=-Math.sin(a)*.87;
+ }
+
+ const crown=new T.Group();
+ crown.position.y=3.2;
+
+ for(let i=0;i<10;i++){
+
+  const angle=rnd(Math.PI*2);
+  const r=rnd(.94);
+
+  const colors=[
+   0x335831,
+   0x426a38,
+   0x4c763d,
+   0x537d40,
+   0x385f33
+  ];
+
+  sphere(
+   crown,
+   Math.cos(angle)*r,
+   rnd(1.15)-.35,
+   Math.sin(angle)*r,
+   .75+rnd(.5),
+   .85+rnd(.6),
+   .75+rnd(.5),
+   colors[Math.floor(rnd(colors.length))]
+  );
+ }
+
+ g.add(crown);
+
+ trees3D.push({
+  crown,
+  offset:rnd(10)
+ });
+}
+
+// ------------------------------------------------
+// Мебель
+// ------------------------------------------------
+
+function bedModel(g){
+
+ for(const x of [-.37,.37]){
+  for(const z of [-.83,.83]){
+
+   cylinder(
+    g,x,.28,z,
+    .028,.55,
+    steel
+   );
+
+   sphere(
+    g,x,.055,z,
+    .064,.064,.064,
+    0x343a3b
+   );
+  }
+ }
+
+ box(
+  g,0,.45,0,
+  .83,.09,1.87,
+  steel
+ );
+
+ box(
+  g,0,.57,0,
+  .84,.2,1.82,
+  0xd6d8ca
+ );
+
+ box(
+  g,0,.7,.24,
+  .86,.1,1.22,
+  0x76918a
+ );
+
+ for(let i=0;i<6;i++){
+  box(
+   g,0,.753,-.24+i*.19,
+   .81,.012,.014,
+   0x8ca49d,false
+  );
+ }
+
+ sphere(
+  g,0,.71,-.63,
+  .36,.115,.23,
+  0xeee9d7
+ );
+
+ for(const x of [-.39,.39]){
+
+  cylinder(
+   g,x,.76,-.87,
+   .026,.88,
+   steel
+  );
+ }
+
+ box(
+  g,0,1.19,-.87,
+  .83,.043,.045,
+  steel
+ );
+
+ box(
+  g,0,.93,-.87,
+  .83,.035,.035,
+  steel
  );
 }
 
-// Управление клавиатурой
-addEventListener("keydown",e=>{
- keys[e.code]=true;
- if(e.repeat)return;
+function benchModel(g){
 
- if(e.code==="KeyE")interact();
- if(e.code==="KeyM")toggleMap();
- if(e.code==="KeyP")pauseGame();
+ for(const x of [-.65,.65]){
 
- if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space"]
-  .includes(e.code))e.preventDefault();
-});
+  box(
+   g,x,.23,0,
+   .065,.46,.46,
+   0x323b3c
+  );
 
-addEventListener("keyup",e=>keys[e.code]=false);
-addEventListener("blur",resetControls);
-
-document.addEventListener("visibilitychange",()=>{
- if(document.hidden&&playing&&!paused)pauseGame();
-});
-
-// Обзор мышью или пальцем
-let lookId=null,lastLookX=0;
-
-canvas.addEventListener("pointerdown",e=>{
- if(!playing||paused)return;
- if(mapOpen){toggleMap();return}
-
- if(e.pointerType==="mouse"&&!mobile){
-  try{
-   const result=canvas.requestPointerLock?.();
-   if(result?.catch)result.catch(()=>{});
-  }catch(err){}
+  box(
+   g,x,.64,-.21,
+   .065,.7,.065,
+   0x323b3c
+  );
  }
 
- lookId=e.pointerId;
- lastLookX=e.clientX;
- try{canvas.setPointerCapture(e.pointerId)}catch(err){}
+ for(let i=0;i<4;i++){
+
+  box(
+   g,0,.48,-.18+i*.12,
+   1.72,.07,.105,
+   woodMaterial
+  );
+ }
+
+ for(let i=0;i<3;i++){
+
+  box(
+   g,0,.65+i*.15,-.23,
+   1.72,.12,.06,
+   woodMaterial
+  );
+ }
+}
+
+function tableModel(g){
+
+ for(const x of [-.49,.49]){
+  for(const z of [-.36,.36]){
+
+   box(
+    g,x,.36,z,
+    .055,.72,.055,
+    0x555c5b
+   );
+  }
+ }
+
+ box(
+  g,0,.76,0,
+  1.17,.09,.87,
+  woodMaterial
+ );
+}
+
+function booksModel(g){
+
+ box(
+  g,0,1.03,0,
+  1.12,2.06,.38,
+  woodMaterial
+ );
+
+ for(let y=0;y<5;y++){
+
+  box(
+   g,0,.25+y*.38,.202,
+   1.01,.32,.055,
+   0x30251d
+  );
+
+  for(let x=0;x<9;x++){
+
+   const colors=[
+    0x714438,
+    0x426356,
+    0x8c7748,
+    0x45546b,
+    0x853f42,
+    0x938669
+   ];
+
+   const height=.21+rnd(.085);
+
+   box(
+    g,
+    -.43+x*.107,
+    .105+y*.38+height/2,
+    .24,
+    .088,
+    height,
+    .1,
+    colors[Math.floor(rnd(colors.length))]
+   );
+  }
+
+  box(
+   g,0,.09+y*.38,.22,
+   1.08,.035,.22,
+   woodMaterial
+  );
+ }
+}
+
+function radioModel(g){
+
+ tableModel(g);
+
+ box(
+  g,0,1.045,0,
+  .68,.48,.32,
+  woodMaterial
+ );
+
+ box(
+  g,0,1.045,.17,
+  .61,.4,.025,
+  0xb5a477
+ );
+
+ for(let i=0;i<8;i++){
+
+  box(
+   g,-.13,.91+i*.037,.19,
+   .28,.012,.016,
+   0x393a30
+  );
+ }
+
+ const screen=new T.MeshStandardMaterial({
+  color:0x99b989,
+  emissive:0x527745,
+  emissiveIntensity:1
+ });
+
+ box(
+  g,.16,1.14,.19,
+  .2,.1,.018,
+  screen
+ );
+
+ for(const x of [.1,.225]){
+
+  const knob=cylinder(
+   g,x,.96,.22,
+   .045,.06,
+   0x303432
+  );
+
+  knob.rotation.x=Math.PI/2;
+ }
+
+ const antenna=cylinder(
+  g,.21,1.53,-.1,
+  .008,.55,
+  steel
+ );
+
+ antenna.rotation.z=-.18;
+}
+
+function plantModel(g){
+
+ cylinder(
+  g,0,.17,0,
+  .19,.34,
+  0x955d42
+ );
+
+ cylinder(
+  g,0,.34,0,
+  .225,.07,
+  0xb57752
+ );
+
+ cylinder(
+  g,0,.62,0,
+  .022,.58,
+  0x385d2e
+ );
+
+ for(let i=0;i<10;i++){
+
+  const a=i/10*Math.PI*2;
+
+  const leaf=sphere(
+   g,
+   Math.cos(a)*.135,
+   .5+rnd(.45),
+   Math.sin(a)*.135,
+   .085,.19,.05,
+   i%2?0x397448:0x54844a
+  );
+
+  leaf.rotation.z=Math.sin(a)*.7;
+  leaf.rotation.x=Math.cos(a)*.7;
+ }
+}
+
+function lampModel(g){
+
+ cylinder(
+  g,0,1.65,0,
+  .064,3.3,
+  0x404a4b
+ );
+
+ cylinder(
+  g,0,.23,0,
+  .15,.46,
+  0x394040
+ );
+
+ box(
+  g,0,3.34,0,
+  .52,.14,.52,
+  0x414948
+ );
+
+ const glow=new T.MeshStandardMaterial({
+  color:0xffe5a3,
+  emissive:0xffc670,
+  emissiveIntensity:2
+ });
+
+ box(
+  g,0,3.11,0,
+  .35,.34,.35,
+  glow
+ );
+
+ const light=new T.PointLight(
+  0xffcb83,0,7
+ );
+
+ light.position.set(0,2.93,0);
+
+ g.add(light);
+
+ outdoorLights.push(light);
+}
+
+function tapeModel(g){
+
+ box(
+  g,0,.38,0,
+  .32,.2,.055,
+  0x141918
+ );
+
+ box(
+  g,0,.395,.032,
+  .29,.124,.015,
+  0xeadab0
+ );
+
+ for(const x of [-.075,.075]){
+
+  const disc=cylinder(
+   g,x,.39,.05,
+   .036,.022,
+   0x313736
+  );
+
+  disc.rotation.x=Math.PI/2;
+ }
+
+ const ring=new T.Mesh(
+  new T.TorusGeometry(.24,.009,8,32),
+  new T.MeshBasicMaterial({
+   color:0xffd876
+  })
+ );
+
+ ring.position.y=.385;
+
+ g.add(ring);
+}
+
+function foodModel(g){
+
+ cylinder(
+  g,0,.1,0,
+  .24,.035,
+  0xe2e5db
+ );
+
+ sphere(
+  g,0,.15,0,
+  .19,.06,.19,
+  0xc7a164
+ );
+}
+
+// Создание моделей предметов
+for(const o of objects){
+
+ const g=new T.Group();
+
+ g.position.set(o.x,0,o.y);
+
+ switch(o.kind){
+
+  case "bed":bedModel(g);break;
+  case "bench":benchModel(g);break;
+  case "table":tableModel(g);break;
+  case "books":booksModel(g);break;
+  case "radio":radioModel(g);break;
+  case "plant":plantModel(g);break;
+  case "tree":treeModel(g);break;
+  case "lamp":lampModel(g);break;
+  case "tape":tapeModel(g);break;
+  case "food":foodModel(g);break;
+ }
+
+ if(o.kind==="books"&&o.x>20){
+  g.rotation.y=-Math.PI/2;
+ }
+
+ scene.add(g);
+ models.set(o,g);
+}
+
+// ------------------------------------------------
+// Объёмные персонажи
+// ------------------------------------------------
+
+function human(n){
+
+ const g=new T.Group();
+
+ const skin=material(0xc99979,.72);
+ const hair=material(0x3d3027,.9);
+ const shoes=material(0x242929,.65);
+
+ const cloth=n.kind==="doctor"?
+  material(0xdde6e2,.85):
+  n.kind==="nurse"?
+   material(0x599894,.8):
+   material(0x8299ab,.85);
+
+ const trousers=n.kind==="patient"?
+  material(0x647e98):
+  material(0x38484f);
+
+ const body=new T.Group();
+
+ body.position.y=.82;
+ g.add(body);
+
+ sphere(
+  body,0,.33,0,
+  .225,.365,.146,
+  cloth
+ );
+
+ box(
+  body,0,.16,0,
+  .407,.26,.26,
+  cloth
+ );
+
+ cylinder(
+  body,0,.65,0,
+  .073,.15,
+  skin
+ );
+
+ const head=new T.Group();
+
+ head.position.y=.84;
+ body.add(head);
+
+ sphere(
+  head,0,0,0,
+  .151,.192,.15,
+  skin
+ );
+
+ sphere(
+  head,0,.094,-.021,
+  .157,.118,.151,
+  hair
+ );
+
+ sphere(
+  head,0,-.015,.146,
+  .03,.043,.038,
+  skin
+ );
+
+ for(const side of [-1,1]){
+
+  sphere(
+   head,side*.057,.016,.129,
+   .023,.014,.013,
+   0xeee9dc
+  );
+
+  sphere(
+   head,side*.057,.016,.142,
+   .009,.01,.007,
+   0x2e382f
+  );
+
+  const eyebrow=box(
+   head,side*.057,.051,.128,
+   .055,.011,.015,
+   0x47382e
+  );
+
+  eyebrow.rotation.z=side*.08;
+
+  sphere(
+   head,side*.15,-.015,0,
+   .025,.043,.025,
+   skin
+  );
+ }
+
+ box(
+  head,0,-.078,.123,
+  .072,.009,.016,
+  0x754b40
+ );
+
+ const legs=[];
+ const arms=[];
+
+ for(const side of [-1,1]){
+
+  const leg=new T.Group();
+
+  leg.position.set(side*.112,.84,0);
+
+  g.add(leg);
+
+  cylinder(
+   leg,0,-.34,0,
+   .089,.67,
+   trousers
+  );
+
+  sphere(
+   leg,0,-.694,0,
+   .091,.112,.093,
+   trousers
+  );
+
+  sphere(
+   leg,0,-.765,.041,
+   .102,.074,.16,
+   shoes
+  );
+
+  legs.push(leg);
+
+  const arm=new T.Group();
+
+  arm.position.set(side*.244,1.344,0);
+
+  g.add(arm);
+
+  cylinder(
+   arm,0,-.225,0,
+   .073,.45,
+   cloth
+  );
+
+  sphere(
+   arm,0,-.044,0,
+   .082,.102,.09,
+   cloth
+  );
+
+  cylinder(
+   arm,0,-.51,0,
+   .058,.2,
+   cloth
+  );
+
+  sphere(
+   arm,0,-.65,.014,
+   .063,.095,.063,
+   skin
+  );
+
+  arms.push(arm);
+ }
+
+ if(n.kind==="doctor"){
+
+  box(
+   body,.115,.38,.148,
+   .115,.082,.012,
+   0xb3ccd0
+  );
+
+  box(
+   body,.115,.39,.157,
+   .084,.013,.008,
+   0x37494b
+  );
+
+  for(let i=0;i<4;i++){
+
+   sphere(
+    body,0,.145+i*.11,.145,
+    .009,.009,.009,
+    0x71817e
+   );
+  }
+
+  for(const s of [-1,1]){
+
+   const glasses=new T.Mesh(
+    new T.TorusGeometry(.044,.004,6,18),
+    steel
+   );
+
+   glasses.position.set(
+    s*.056,.018,.15
+   );
+
+   head.add(glasses);
+  }
+
+  box(
+   head,0,.018,.15,
+   .028,.006,.006,
+   steel
+  );
+ }
+
+ if(n.kind==="nurse"){
+
+  box(
+   body,-.11,.35,.145,
+   .1,.03,.015,
+   0xe7e8df
+  );
+
+  box(
+   body,-.11,.35,.146,
+   .03,.1,.015,
+   0xe7e8df
+  );
+ }
+
+ if(n.kind==="patient"){
+
+  for(let i=0;i<5;i++){
+
+   box(
+    body,0,.12+i*.075,.139,
+    .33,.015,.012,
+    0x607d98
+   );
+  }
+ }
+
+ g.userData={
+  body,head,legs,arms,
+  lastX:n.x,
+  lastY:n.y,
+  walk:0
+ };
+
+ return g;
+}
+
+for(const n of npcs){
+
+ const g=human(n);
+
+ g.position.set(n.x,0,n.y);
+
+ models.set(n,g);
+ scene.add(g);
+}
+
+// Тёмная фигура
+const apparition=human({
+ kind:"patient",
+ x:0,y:0
+});
+
+const darkMaterial=new T.MeshBasicMaterial({
+ color:0x080b0c
+});
+
+apparition.traverse(obj=>{
+ if(obj.isMesh)obj.material=darkMaterial;
+});
+
+apparition.scale.set(1,1.12,1);
+apparition.visible=false;
+
+scene.add(apparition);
+
+// ------------------------------------------------
+// Настройка качества
+// ------------------------------------------------
+
+function applyQuality(){
+
+ qualityLevel=Number(quality.value);
+
+ const ratio=qualityLevel===0?
+  .72:
+  qualityLevel===1?
+   1:
+   Math.min(1.5,devicePixelRatio);
+
+ renderer.setPixelRatio(ratio);
+ renderer.setSize(innerWidth,innerHeight);
+
+ renderer.shadowMap.enabled=qualityLevel>0;
+
+ sun.castShadow=qualityLevel>0;
+
+ const resolution=qualityLevel===2?2048:1024;
+
+ sun.shadow.mapSize.set(
+  resolution,resolution
+ );
+
+ if(sun.shadow.map){
+  sun.shadow.map.dispose();
+  sun.shadow.map=null;
+ }
+
+ scene.traverse(obj=>{
+
+  if(obj.isMesh&&obj.material){
+   if(!Array.isArray(obj.material)){
+    obj.material.needsUpdate=true;
+   }
+  }
+ });
+}
+
+quality.onchange=applyQuality;
+
+applyQuality();
+
+// ------------------------------------------------
+// Камера вверх и вниз
+// ------------------------------------------------
+
+document.addEventListener("mousemove",e=>{
+
+ if(
+  playing&&
+  !paused&&
+  document.pointerLockElement===canvas
+ ){
+
+  pitch-=e.movementY*.0024;
+
+  pitch=clamp(pitch,-1.28,1.28);
+ }
+});
+
+let verticalPointer=null;
+
+canvas.addEventListener("pointerdown",e=>{
+
+ verticalPointer=e.pointerId;
+ oldTouchY=e.clientY;
 });
 
 canvas.addEventListener("pointermove",e=>{
- if(!playing||paused||document.pointerLockElement)return;
- if(e.pointerId!==lookId)return;
- const delta=e.clientX-lastLookX;
- player.a+=delta*.006;
- lastLookX=e.clientX;
-});
 
-function endLook(e){
- if(e.pointerId===lookId)lookId=null;
-}
-canvas.addEventListener("pointerup",endLook);
-canvas.addEventListener("pointercancel",endLook);
+ if(
+  !playing||
+  paused||
+  document.pointerLockElement||
+  e.pointerId!==verticalPointer
+ )return;
 
-document.addEventListener("mousemove",e=>{
- if(document.pointerLockElement===canvas&&playing&&!paused){
-  player.a+=e.movementX*.0027;
- }
-});
+ if(oldTouchY!==null){
 
-// Джойстик
-const stick=$("stick");
-let stickId=null;
-
-function updateStick(e){
- const r=stick.getBoundingClientRect();
- let x=e.clientX-r.left-r.width/2;
- let y=e.clientY-r.top-r.height/2;
-
- const max=r.width*.32;
- const len=Math.hypot(x,y);
-
- if(len>max){
-  x=x/len*max;
-  y=y/len*max;
+  pitch-=(e.clientY-oldTouchY)*.0045;
+  pitch=clamp(pitch,-1.28,1.28);
  }
 
- joyX=x/max;
- joyY=y/max;
-
- $("knob").style.transform=
-  `translate(${joyX*39}px,${joyY*39}px)`;
-}
-
-stick.addEventListener("pointerdown",e=>{
- stickId=e.pointerId;
- stick.setPointerCapture(e.pointerId);
- updateStick(e);
-});
-stick.addEventListener("pointermove",e=>{
- if(e.pointerId===stickId)updateStick(e);
+ oldTouchY=e.clientY;
 });
 
-function releaseStick(e){
- if(e.pointerId!==stickId)return;
- stickId=null;
- joyX=joyY=0;
- $("knob").style.transform="";
-}
-
-stick.addEventListener("pointerup",releaseStick);
-stick.addEventListener("pointercancel",releaseStick);
-
-$("use").onclick=interact;
-$("mapBtn").onclick=toggleMap;
-$("pause").onclick=pauseGame;
-
-$("run").addEventListener("pointerdown",e=>{
- running=true;
- $("run").setPointerCapture(e.pointerId);
+canvas.addEventListener("pointerup",()=>{
+ oldTouchY=null;
+ verticalPointer=null;
 });
-$("run").addEventListener("pointerup",()=>running=false);
-$("run").addEventListener("pointercancel",()=>running=false);
 
-$("sound").onclick=()=>{
- soundOn=!soundOn;
- $("sound").textContent=soundOn?"🔊":"🔇";
- if(humGain)humGain.gain.value=soundOn?.023:0;
- if(soundOn&&audio)audio.resume();
-};
+canvas.addEventListener("pointercancel",()=>{
+ oldTouchY=null;
+ verticalPointer=null;
+});
 
-$("full").onclick=async()=>{
- try{
-  if(!document.fullscreenElement){
-   await document.documentElement.requestFullscreen();
-  }else{
-   await document.exitFullscreen();
-  }
- }catch(e){
-  say("Браузер не поддерживает полноэкранный режим.");
- }
-};
+addEventListener("resize",()=>{
 
-document.querySelectorAll(".choice").forEach(b=>{
- b.onclick=()=>{
-  diagnosis=Number(b.dataset.id);
-  document.querySelectorAll(".choice").forEach(c=>
-   c.classList.remove("selected")
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+
+ renderer.setSize(
+  innerWidth,
+  innerHeight
+ );
+});
+
+// ------------------------------------------------
+// Анимация NPC
+// ------------------------------------------------
+
+function animateHuman(n,g){
+
+ const data=g.userData;
+
+ const vx=n.x-data.lastX;
+ const vz=n.y-data.lastY;
+
+ const movement=Math.hypot(vx,vz);
+
+ if(movement>.00001){
+
+  const target=Math.atan2(vx,vz);
+
+  const diff=Math.atan2(
+   Math.sin(target-g.rotation.y),
+   Math.cos(target-g.rotation.y)
   );
-  b.classList.add("selected");
- };
-});
 
-$("start").onclick=()=>{
- initAudio();
- playing=true;
- $("menu").style.display="none";
- $("hud").style.display="block";
- $("tools").style.display="block";
- if(mobile)$("touch").style.display="block";
+  g.rotation.y+=diff*.16;
 
- if(diagnosis===3)player.mind=60;
- if(diagnosis===0)eventTimer=10;
+  data.walk+=movement*7.5;
 
- say("Вы проснулись в палате № 1.\nНайдите три кассеты. Откройте карту, чтобы осмотреть больницу.",7);
+  data.legs[0].rotation.x=
+   Math.sin(data.walk)*.44;
 
- beep(390,.5,.045);
- setTimeout(()=>beep(290,.65,.035),350);
-};
+  data.legs[1].rotation.x=
+   -Math.sin(data.walk)*.44;
 
-// Главный игровой цикл
-let last=performance.now();
+  data.arms[0].rotation.x=
+   -Math.sin(data.walk)*.34;
 
-function loop(now){
- const dt=Math.min(.05,(now-last)/1000);
- last=now;
+  data.arms[1].rotation.x=
+   Math.sin(data.walk)*.34;
 
- if(playing){
-  if(!paused){
-   update(dt);
-   render();
+  data.body.position.y=
+   .82+Math.abs(Math.sin(data.walk))*.025;
+
+ }else{
+
+  for(const part of [
+   ...data.legs,
+   ...data.arms
+  ])part.rotation.x*=.82;
+
+  data.body.position.y=
+   .82+Math.sin(time*2+n.x)*.006;
+
+  data.head.rotation.y=
+   Math.sin(time*.65+n.y)*.16;
+
+  if(dist(n,player)<2.1){
+
+   const target=Math.atan2(
+    player.x-n.x,
+    player.y-n.y
+   );
+
+   const diff=Math.atan2(
+    Math.sin(target-g.rotation.y),
+    Math.cos(target-g.rotation.y)
+   );
+
+   g.rotation.y+=diff*.08;
   }
  }
 
- requestAnimationFrame(loop);
+ g.position.x=n.x;
+ g.position.z=n.y;
+
+ data.lastX=n.x;
+ data.lastY=n.y;
 }
 
-requestAnimationFrame(loop);
+// ------------------------------------------------
+// Новый графический рендер
+// ------------------------------------------------
 
+const daylightColor=new T.Color(0x98b4bf);
+const nightColor=new T.Color(0x101929);
+
+const blueTop=new T.Color(0x3971ae);
+const blueBottom=new T.Color(0xbfd9e5);
+
+const nightTop=new T.Color(0x071025);
+const nightBottom=new T.Color(0x243955);
+
+scene.fog=new T.FogExp2(0x9aafb2,.016);
+
+let last3D=performance.now();
+
+let lightTimer=0;
+let lastFilter="";
+
+const oldRender=render;
+
+render=function(){
+
+ try{
+
+  const now=performance.now();
+  const dt=Math.min(.05,(now-last3D)/1000);
+
+  last3D=now;
+
+  canvas.style.opacity="0";
+  renderer.domElement.style.display="block";
+
+  quality.style.display=playing?"block":"none";
+
+  // Положение камеры
+
+  const walkMotion=Math.sin(bob)*.025;
+
+  let intoxication=0;
+
+  if(drug>0&&drugType===0){
+   intoxication=Math.sin(time*1.8)*.045;
+  }
+
+  camera.position.set(
+   player.x,
+   1.62+walkMotion+intoxication,
+   player.y
+  );
+
+  camera.rotation.y=-player.a-Math.PI/2;
+
+  camera.rotation.x=pitch+
+   (drug>0&&drugType===0?
+    Math.sin(time*1.2)*.018:0);
+
+  camera.rotation.z=
+   (drug>0&&drugType===0?
+    Math.sin(time*1.65)*.045:0)+
+   (player.mind<25?
+    Math.sin(time*1.45)*.018:0);
+
+  let targetFov=
+   (running||keys.ShiftLeft)?80:74;
+
+  if(drug>0&&drugType===1){
+   targetFov+=7;
+  }
+
+  if(drug>0&&drugType===2){
+   targetFov+=Math.sin(time*2)*3;
+  }
+
+  camera.fov+=(targetFov-camera.fov)*.08;
+  camera.updateProjectionMatrix();
+
+  // Солнце и ночь
+
+  const sunAngle=(hour-6)/24*Math.PI*2;
+
+  const daylight=clamp(
+   Math.sin(sunAngle)*1.25+.12,
+   0,1
+  );
+
+  sun.position.set(
+   24+Math.cos(sunAngle)*32,
+   9+Math.max(0,Math.sin(sunAngle))*34,
+   -8
+  );
+
+  sun.intensity=.045+daylight*2.05;
+
+  sun.color.set(
+   hour<8||hour>18?
+    0xffc388:
+    0xffeee0
+  );
+
+  hemi.intensity=.31+daylight*.78;
+
+  sky.position.copy(camera.position);
+
+  skyUniforms.topColor.value
+   .copy(nightTop)
+   .lerp(blueTop,daylight);
+
+  skyUniforms.bottomColor.value
+   .copy(nightBottom)
+   .lerp(blueBottom,daylight);
+
+  scene.fog.color
+   .copy(nightColor)
+   .lerp(daylightColor,daylight);
+
+  scene.fog.density=
+   player.x>30?
+    .013+(1-daylight)*.023:
+    .014;
+
+  cloudMaterial.opacity=.06+daylight*.63;
+
+  // Облака
+
+  for(const cloud of clouds){
+
+   cloud.position.x+=dt*.17;
+
+   if(cloud.position.x>75){
+    cloud.position.x=-25;
+   }
+
+   cloud.visible=qualityLevel>0;
+  }
+
+  // Деревья
+
+  for(const tree of trees3D){
+
+   tree.crown.rotation.z=
+    Math.sin(time*.8+tree.offset)*.026;
+
+   tree.crown.rotation.x=
+    Math.sin(time*.57+tree.offset)*.019;
+  }
+
+  // Уличные фонари
+
+  for(const light of outdoorLights){
+
+   const wp=new T.Vector3();
+
+   light.getWorldPosition(wp);
+
+   const d=Math.hypot(
+    wp.x-player.x,
+    wp.z-player.y
+   );
+
+   light.visible=
+    qualityLevel>0&&d<13;
+
+   light.intensity=(1-daylight)*2.25;
+  }
+
+  // Лампы в больнице
+
+  lightTimer-=dt;
+
+  if(lightTimer<=0){
+
+   lightTimer=.22;
+
+   const sorted=ceilingLights
+    .slice()
+    .sort((a,b)=>
+     Math.hypot(
+      a.x-player.x,a.z-player.y
+     )-
+     Math.hypot(
+      b.x-player.x,b.z-player.y
+     )
+    );
+
+   localLights.forEach((light,i)=>{
+
+    const p=sorted[i];
+
+    light.position.set(
+     p.x,2.92,p.z
+    );
+
+    light.visible=
+     player.x<32&&
+     i<(qualityLevel===0?1:
+      qualityLevel===1?2:4);
+   });
+  }
+
+  let power=1;
+
+  if(flicker>0){
+   power=Math.sin(time*42)>.1?.12:1.2;
+  }
+
+  fluorescentMaterial.emissiveIntensity=
+   2.1*power;
+
+  for(const light of localLights){
+
+   light.intensity=
+    (qualityLevel===0?1.65:1.18)*power;
+  }
+
+  renderer.toneMappingExposure=
+   (1.06+daylight*.09)*
+   (flicker>0?.8+power*.2:1);
+
+  // Предметы
+
+  for(const o of objects){
+
+   const g=models.get(o);
+
+   if(!g)continue;
+
+   g.visible=!o.removed;
+
+   if(!g.visible)continue;
+
+   const distance=dist(player,o);
+
+   if(qualityLevel===0&&distance>16){
+    g.visible=false;
+   }
+
+   if(o.kind==="tape"){
+
+    g.rotation.y=time*.85;
+
+    g.position.y=
+     Math.sin(time*2.5)*.045;
+   }
+  }
+
+  // NPC
+
+  for(const n of npcs){
+
+   const g=models.get(n);
+
+   g.visible=
+    dist(n,player)<
+    (qualityLevel===0?13:26);
+
+   if(g.visible)animateHuman(n,g);
+  }
+
+  // Странные события
+
+  apparition.visible=!!ghost;
+
+  if(ghost){
+
+   apparition.position.set(
+    ghost.x,0,ghost.y
+   );
+
+   apparition.rotation.y=Math.atan2(
+    player.x-ghost.x,
+    player.y-ghost.y
+   );
+  }
+
+  // Цветокоррекция
+
+  let filter=
+   "contrast(1.06) saturate(.94)";
+
+  if(drug>0){
+
+   if(drugType===0){
+
+    filter=
+     "contrast(1.08) "+
+     "saturate(.6) "+
+     "hue-rotate(26deg) "+
+     "blur(1.2px)";
+   }
+
+   if(drugType===1){
+
+    filter=
+     "brightness(1.12) "+
+     "saturate(1.28) "+
+     "contrast(1.04)";
+   }
+
+   if(drugType===2){
+
+    filter=
+     "saturate(2.3) "+
+     "contrast(1.12) "+
+     "hue-rotate("+
+     Math.round(
+      Math.sin(time*.8)*35
+     )+"deg)";
+   }
+
+  }else if(diagnosis===1){
+
+   filter+=
+    " hue-rotate("+
+    Math.round(
+     Math.sin(time*.45)*9
+    )+"deg)";
+
+  }else if(
+   diagnosis===2&&
+   Math.sin(time*.23)>.9
+  ){
+
+   filter+=" blur(.8px)";
+  }
+
+  if(player.mind<22){
+   filter+=" saturate(.6)";
+  }
+
+  if(filter!==lastFilter){
+
+   renderer.domElement.style.filter=filter;
+   lastFilter=filter;
+  }
+
+  renderer.render(scene,camera);
+
+ }catch(error){
+
+  console.error(error);
+
+  renderer.domElement.style.display="none";
+
+  canvas.style.opacity="1";
+
+  quality.style.display="none";
+
+  render=oldRender;
+
+  oldRender();
+ }
+};
+
+// Восстановление WebGL
+
+renderer.domElement.addEventListener(
+ "webglcontextlost",
+ e=>{
+
+  e.preventDefault();
+
+  say(
+   "Видеосистема перегружена. Попробуйте уменьшить качество.",
+   5
+  );
+ }
+);
+
+})();
 </script>
-</body>
-</html>
