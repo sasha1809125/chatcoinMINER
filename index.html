@@ -1,2110 +1,2466 @@
-<!-- THE ДУРКА REMASTERED 0.2 -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IRON FRONT — Эпоха держав</title>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
-#game {
- image-rendering:auto !important;
+:root {
+    --gold:#c9b27b;
+    --gold-light:#f1dfac;
+    --panel:#1d2525;
+    --border:#46504a;
+    --text:#e0e2d7;
+    --green:#8db479;
+    --red:#d87565;
+    --muted:#96a29a;
 }
 
-#quality{
- position:fixed;
- right:12px;
- top:145px;
- z-index:8;
- color:#dcebdc;
- background:#13251de0;
- border:1px solid #698778;
- border-radius:7px;
- padding:8px;
- font:12px monospace;
- display:none;
+* {
+    box-sizing:border-box;
+    user-select:none;
 }
 
-#version3d{
- text-align:center;
- color:#c6a775;
- letter-spacing:5px;
- font-size:13px;
- margin:12px;
+body {
+    margin:0;
+    overflow:hidden;
+    background:#101719;
+    color:var(--text);
+    font-family:"Roboto Condensed",sans-serif;
 }
 
-#vignette{
- background:
- radial-gradient(ellipse at center,
- transparent 42%,
- rgba(0,0,0,.13) 72%,
- rgba(0,0,0,.55) 110%);
+button {
+    font-family:inherit;
+    font-size:14px;
+    color:var(--text);
+    background:linear-gradient(#39443e,#28312e);
+    border:1px solid #566257;
+    border-radius:3px;
+    padding:9px 12px;
+    cursor:pointer;
+    transition:.16s;
+    box-shadow:inset 0 1px #ffffff0c,0 2px 4px #0003;
 }
 
-#stats{
- backdrop-filter:blur(10px);
- border-radius:6px;
- background:#101923aa;
+button:hover:not(:disabled) {
+    border-color:var(--gold);
+    color:var(--gold-light);
+    filter:brightness(1.2);
 }
 
-#prompt{
- backdrop-filter:blur(12px);
- box-shadow:0 4px 30px #0008;
+button:active {
+    transform:translateY(1px);
 }
 
-#webgl3d{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- pointer-events:none;
+button:disabled {
+    opacity:.38;
+    cursor:not-allowed;
 }
 
-@media(max-height:500px){
- #quality{
-  top:108px;
-  padding:5px;
- }
+button.active {
+    background:#6d613d;
+    border-color:#d2b77a;
+    color:#fff2c9;
+}
+
+h1,h2,h3 {
+    font-family:Oswald,sans-serif;
+    margin:0;
+    font-weight:500;
+    letter-spacing:1px;
+}
+
+.gold {color:var(--gold)}
+.green {color:var(--green)}
+.red {color:var(--red)}
+.muted {color:var(--muted)}
+
+#map {
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(ellipse at center,#304b54,#152a32 75%);
+}
+
+#map svg {
+    width:100%;
+    height:100%;
+    display:block;
+}
+
+.country {
+    stroke:#161e1e;
+    stroke-width:1;
+    vector-effect:non-scaling-stroke;
+    transition:fill .3s;
+    cursor:pointer;
+}
+
+.country:hover {
+    stroke:#ffdf98;
+    stroke-width:2;
+    filter:brightness(1.25);
+}
+
+.country.selected {
+    stroke:#ffe1a0;
+    stroke-width:2.3;
+}
+
+.country-name {
+    pointer-events:none;
+    fill:#f5eed6;
+    font-family:Oswald,sans-serif;
+    font-weight:500;
+    text-anchor:middle;
+    paint-order:stroke;
+    stroke:#172020a0;
+    stroke-width:2.5;
+    letter-spacing:1px;
+}
+
+.army-marker {
+    pointer-events:none;
+}
+
+#vignette {
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:radial-gradient(
+        ellipse at center,
+        transparent 42%,
+        #00000040 100%
+    );
+}
+
+#topbar {
+    position:absolute;
+    top:0;
+    width:100%;
+    min-height:70px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:10px 16px;
+    background:linear-gradient(#2c3532,#171e1e);
+    border-bottom:2px solid #786a48;
+    box-shadow:0 5px 25px #0008;
+    z-index:5;
+}
+
+#identity {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-width:210px;
+    border-right:1px solid #4b544c;
+    padding-right:16px;
+}
+
+#flag {
+    font-size:38px;
+}
+
+#nationName {
+    font-family:Oswald,sans-serif;
+    font-size:19px;
+}
+
+.brand {
+    font-size:10px;
+    color:var(--gold);
+    letter-spacing:3px;
+}
+
+#resources {
+    display:flex;
+    flex:1;
+    justify-content:space-evenly;
+    gap:12px;
+}
+
+.resource {
+    min-width:66px;
+}
+
+.resource small {
+    display:block;
+    font-size:11px;
+    text-transform:uppercase;
+    color:#9ca99f;
+    margin-bottom:3px;
+}
+
+.resource strong {
+    font-size:19px;
+    color:#e5dfbf;
+    font-weight:600;
+}
+
+#clock {
+    min-width:205px;
+    text-align:center;
+}
+
+#date {
+    font-family:Oswald;
+    font-size:17px;
+    color:var(--gold-light);
+    margin-bottom:5px;
+}
+
+.speed {
+    display:flex;
+    justify-content:center;
+    gap:3px;
+}
+
+.speed button {
+    padding:4px 9px;
+    font-size:12px;
+}
+
+#leftbar {
+    position:absolute;
+    top:88px;
+    left:14px;
+    width:65px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    z-index:3;
+}
+
+#leftbar button {
+    height:62px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    padding:4px;
+    background:linear-gradient(145deg,#35403d,#1c2525);
+    box-shadow:0 3px 10px #0006;
+}
+
+#leftbar button span {
+    font-size:23px;
+}
+
+#leftbar button small {
+    font-size:10px;
+}
+
+#panel {
+    position:absolute;
+    left:90px;
+    top:88px;
+    width:310px;
+    max-height:calc(100vh - 155px);
+    overflow:auto;
+    z-index:3;
+    display:none;
+}
+
+.panel {
+    background:
+        linear-gradient(120deg,#ffffff03,transparent),
+        #1b2424f7;
+    border:1px solid #536056;
+    border-top:3px solid #ad9561;
+    border-radius:3px;
+    box-shadow:0 10px 32px #0008;
+}
+
+.panel-header {
+    padding:14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #3d4844;
+    background:#2a3431;
+}
+
+.panel-header h2 {
+    color:var(--gold-light);
+    font-size:19px;
+}
+
+.close {
+    padding:3px 9px;
+}
+
+.panel-body {
+    padding:14px;
+}
+
+.card {
+    margin-bottom:12px;
+    padding:13px;
+    background:#121a1b;
+    border:1px solid #394440;
+    border-radius:3px;
+}
+
+.card h3 {
+    font-size:16px;
+    color:var(--gold-light);
+    margin-bottom:7px;
+}
+
+.card p {
+    margin:7px 0;
+    font-size:13px;
+    line-height:1.45;
+    color:#a7b3ab;
+}
+
+.card button {
+    width:100%;
+    margin-top:8px;
+}
+
+.stat {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:7px 0;
+    border-bottom:1px solid #ffffff0b;
+    font-size:14px;
+}
+
+.stat b {
+    color:var(--gold-light);
+}
+
+#countryPanel {
+    position:absolute;
+    top:88px;
+    right:14px;
+    width:270px;
+    z-index:3;
+    display:none;
+    max-height:calc(100vh - 170px);
+    overflow:auto;
+}
+
+#countryPanel button:not(.close) {
+    width:100%;
+    margin-top:8px;
+}
+
+.danger {
+    background:linear-gradient(#794339,#512b28);
+    border-color:#996052;
+}
+
+.success {
+    background:linear-gradient(#526e48,#344b32);
+    border-color:#79956c;
+}
+
+#log {
+    position:absolute;
+    bottom:20px;
+    left:15px;
+    width:390px;
+    padding:12px;
+    z-index:2;
+    background:#131c1de8;
+    border:1px solid #44504b;
+    box-shadow:0 3px 15px #0006;
+    border-radius:3px;
+    pointer-events:none;
+}
+
+#log h3 {
+    color:var(--gold);
+    font-size:13px;
+    letter-spacing:2px;
+    margin-bottom:8px;
+}
+
+.log-item {
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    padding:4px 0;
+    font-size:13px;
+    border-top:1px solid #ffffff0b;
+}
+
+.log-item time {
+    color:#83938b;
+    font-size:11px;
+    white-space:nowrap;
+}
+
+#mapControls {
+    position:absolute;
+    bottom:20px;
+    right:15px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    z-index:3;
+}
+
+#mapControls button {
+    background:#202b2bf5;
+}
+
+#tooltip {
+    position:absolute;
+    display:none;
+    z-index:7;
+    padding:11px 15px;
+    border:1px solid #a58b58;
+    background:#101818f2;
+    pointer-events:none;
+    box-shadow:0 4px 18px #0008;
+    font-size:14px;
+    line-height:1.6;
+}
+
+#notice {
+    position:absolute;
+    top:95px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:12;
+    display:none;
+    padding:15px 28px;
+    background:#17201ff5;
+    border:1px solid #b7a06c;
+    color:var(--gold-light);
+    box-shadow:0 5px 20px #0008;
+    max-width:450px;
+    text-align:center;
+}
+
+#menu {
+    position:absolute;
+    inset:0;
+    z-index:20;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+    background:
+        radial-gradient(ellipse,#0c1516a6,#080d0ef5);
+    backdrop-filter:blur(3px);
+}
+
+.menu-box {
+    width:min(900px,96vw);
+    max-height:95vh;
+    overflow:auto;
+    background:
+        linear-gradient(120deg,#303b35f5,#151d1efc);
+    border:1px solid #77745c;
+    box-shadow:0 20px 100px #000b;
+    padding:34px;
+    text-align:center;
+    position:relative;
+}
+
+.menu-box:before {
+    content:"";
+    position:absolute;
+    top:8px;
+    left:8px;
+    right:8px;
+    bottom:8px;
+    border:1px solid #bbab7624;
+    pointer-events:none;
+}
+
+#menu h1 {
+    font-size:clamp(48px,7vw,90px);
+    letter-spacing:12px;
+    line-height:1.1;
+    font-weight:700;
+    color:#ede3c5;
+    text-shadow:0 5px 10px #0008;
+}
+
+.subtitle {
+    color:#c4ad79;
+    letter-spacing:8px;
+    margin:12px 0 25px;
+}
+
+.scenario {
+    display:inline-block;
+    padding:8px 20px;
+    border:1px solid #7a7158;
+    color:#d6c59a;
+    background:#11191980;
+    margin-bottom:19px;
+}
+
+#countryList {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:9px;
+    margin-top:18px;
+    max-height:280px;
+    overflow:auto;
+    padding:3px;
+}
+
+.choice {
+    text-align:left;
+    min-height:76px;
+    background:#202a29;
+    padding:11px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.choice.chosen {
+    border-color:#e1c486;
+    background:#544c35;
+    box-shadow:inset 0 0 14px #cdb57220;
+}
+
+.choice .emoji {
+    font-size:31px;
+}
+
+.choice b {
+    display:block;
+    font-size:15px;
+    margin-bottom:5px;
+}
+
+.choice small {
+    color:#b3b9a9;
+}
+
+#choiceInfo {
+    margin:19px auto;
+    color:#c7cebc;
+    min-height:22px;
+}
+
+.start-button {
+    min-width:240px;
+    padding:14px 28px;
+    font-family:Oswald;
+    font-size:20px;
+    letter-spacing:3px;
+    background:linear-gradient(#a88b52,#71603a);
+    border-color:#dbc38b;
+    color:#fff3d1;
+}
+
+#loadButton {
+    padding:17px;
+    margin-left:8px;
+}
+
+#musicStatus {
+    margin-top:17px;
+    font-size:12px;
+    color:#8f9c93;
+}
+
+#endScreen {
+    position:absolute;
+    inset:0;
+    z-index:30;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    background:#080e10de;
+}
+
+#endScreen .panel {
+    width:420px;
+    padding:35px;
+    text-align:center;
+}
+
+#endScreen h1 {
+    color:var(--gold);
+    margin-bottom:20px;
+}
+
+::-webkit-scrollbar {
+    width:6px;
+}
+
+::-webkit-scrollbar-track {
+    background:#141c1c;
+}
+
+::-webkit-scrollbar-thumb {
+    background:#5c6a5e;
+}
+
+@media(max-width:1050px) {
+    #topbar {gap:8px;padding:8px}
+    #identity {min-width:145px}
+    #resources {gap:5px}
+    .resource strong {font-size:15px}
+    .resource small {font-size:10px}
+    .resource {min-width:44px}
+    #clock {min-width:160px}
+    #countryList {grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:750px) {
+    #topbar {flex-wrap:wrap}
+    #identity {flex:1}
+    #resources {order:3;width:100%}
+    #leftbar,#panel,#countryPanel {top:128px}
+    #countryList {grid-template-columns:repeat(2,1fr)}
+    #log {width:280px;bottom:65px}
+    .menu-box {padding:19px}
+    #panel {width:calc(100vw - 105px)}
 }
 </style>
+</head>
 
-<select id="quality">
- <option value="0">LOW</option>
- <option value="1">MEDIUM</option>
- <option value="2">HIGH</option>
-</select>
+<body>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<audio id="music" src="music.mp3" loop autoplay preload="auto"></audio>
+
+<div id="map">
+    <svg id="world"></svg>
+</div>
+
+<div id="vignette"></div>
+
+<header id="topbar">
+
+    <div id="identity">
+        <div id="flag">⚑</div>
+        <div>
+            <div class="brand">IRON FRONT</div>
+            <div id="nationName">Главный штаб</div>
+        </div>
+    </div>
+
+    <div id="resources"></div>
+
+    <div id="clock">
+        <div id="date">1 января 2036</div>
+        <div class="speed">
+            <button onclick="setSpeed(0)" id="speed0">Ⅱ</button>
+            <button onclick="setSpeed(1)" id="speed1">1×</button>
+            <button onclick="setSpeed(2)" id="speed2">2×</button>
+            <button onclick="setSpeed(3)" id="speed3">3×</button>
+            <button onclick="setSpeed(5)" id="speed5">5×</button>
+        </div>
+    </div>
+
+</header>
+
+<nav id="leftbar">
+    <button onclick="openPanel('state')" title="Государство">
+        <span>♜</span><small>Держава</small>
+    </button>
+
+    <button onclick="openPanel('army')" title="Армия">
+        <span>⚔</span><small>Армия</small>
+    </button>
+
+    <button onclick="openPanel('industry')" title="Промышленность">
+        <span>⚙</span><small>Заводы</small>
+    </button>
+
+    <button onclick="openPanel('research')" title="Исследования">
+        <span>⚛</span><small>Наука</small>
+    </button>
+
+    <button onclick="openPanel('diplomacy')" title="Дипломатия">
+        <span>⚑</span><small>Связи</small>
+    </button>
+
+    <button onclick="openPanel('settings')" title="Настройки">
+        <span>☰</span><small>Меню</small>
+    </button>
+</nav>
+
+<section id="panel" class="panel"></section>
+
+<section id="countryPanel" class="panel"></section>
+
+<div id="log">
+    <h3>◆ ОПЕРАТИВНЫЕ СВОДКИ</h3>
+    <div id="logItems"></div>
+</div>
+
+<div id="mapControls">
+    <button onclick="changeMapMode()" id="mapMode">
+        Политическая карта
+    </button>
+    <button onclick="toggleMusic()" id="musicBtn">♫</button>
+    <button onclick="zoomMap(1.35)">＋</button>
+    <button onclick="zoomMap(.75)">−</button>
+    <button onclick="resetMap()">⌂</button>
+</div>
+
+<div id="tooltip"></div>
+<div id="notice"></div>
+
+<div id="menu">
+    <div class="menu-box">
+
+        <h1>IRON FRONT</h1>
+        <div class="subtitle">ЭПОХА ДЕРЖАВ</div>
+
+        <div class="scenario">
+            1 ЯНВАРЯ 2036 • ЕВРОПА
+        </div>
+
+        <h2>ВЫБЕРИТЕ ГОСУДАРСТВО</h2>
+
+        <div id="countryList"></div>
+
+        <div id="choiceInfo">Загрузка географических данных...</div>
+
+        <button class="start-button" id="startButton"
+                onclick="startGame()" disabled>
+            НАЧАТЬ ИГРУ
+        </button>
+
+        <button id="loadButton" onclick="loadGame()">
+            Загрузить
+        </button>
+
+        <div id="musicStatus">
+            Музыка будет включена при первом взаимодействии с игрой.
+        </div>
+
+    </div>
+</div>
+
+<div id="endScreen">
+    <div class="panel">
+        <h1 id="endTitle"></h1>
+        <p id="endText"></p>
+        <button onclick="location.reload()">Главное меню</button>
+    </div>
+</div>
 
 <script>
-(function(){
-
-if(typeof THREE==="undefined"){
- console.warn("Three.js не загрузился. Используется старая графика.");
- return;
-}
-
-const T=THREE;
-
-let renderer;
-
-try{
- renderer=new T.WebGLRenderer({
-  antialias:!mobile,
-  powerPreference:"high-performance"
- });
-}catch(e){
- console.warn("WebGL недоступен.");
- return;
-}
-
-const scene=new T.Scene();
-
-const camera=new T.PerspectiveCamera(
- 74,
- innerWidth/innerHeight,
- .035,
- 110
-);
-
-camera.rotation.order="YXZ";
-
-renderer.domElement.id="webgl3d";
-
-canvas.insertAdjacentElement(
- "afterend",
- renderer.domElement
-);
-
-renderer.setSize(innerWidth,innerHeight);
-renderer.outputEncoding=T.sRGBEncoding;
-renderer.toneMapping=T.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.13;
-
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=T.PCFSoftShadowMap;
-
-const version=document.createElement("div");
-version.id="version3d";
-version.textContent="R E M A S T E R E D  •  0.2";
-
-document.querySelector("#menu h1")
- .insertAdjacentElement("afterend",version);
-
-const quality=document.getElementById("quality");
-
-quality.value=mobile?"0":"2";
-
-let qualityLevel=Number(quality.value);
-
-let pitch=0;
-let oldTouchY=null;
-
-const CEILING=3.35;
-
-const models=new Map();
-const trees3D=[];
-const ceilingLights=[];
-const outdoorLights=[];
-const clouds=[];
-const materials={};
-
-const shadowCasters=[];
-
-function material(color,roughness=.8,metalness=0){
- const key=color+"_"+roughness+"_"+metalness;
-
- if(materials[key])return materials[key];
-
- const m=new T.MeshStandardMaterial({
-  color,
-  roughness,
-  metalness
- });
-
- materials[key]=m;
- return m;
-}
-
-const unitBox=new T.BoxGeometry(1,1,1);
-const sphereGeo=new T.SphereGeometry(1,16,12);
-const cylinderGeo=new T.CylinderGeometry(1,1,1,12);
-
-function box(parent,x,y,z,w,h,d,mat,shadow=true){
- const obj=new T.Mesh(
-  unitBox,
-  typeof mat==="object"?mat:material(mat)
- );
-
- obj.position.set(x,y,z);
- obj.scale.set(w,h,d);
-
- obj.receiveShadow=true;
- obj.castShadow=shadow;
-
- parent.add(obj);
-
- return obj;
-}
-
-function sphere(parent,x,y,z,w,h,d,mat){
- const obj=new T.Mesh(
-  sphereGeo,
-  typeof mat==="object"?mat:material(mat)
- );
-
- obj.scale.set(w,h,d);
- obj.position.set(x,y,z);
- obj.castShadow=true;
- obj.receiveShadow=true;
-
- parent.add(obj);
-
- return obj;
-}
-
-function cylinder(parent,x,y,z,r,h,mat){
- const obj=new T.Mesh(
-  cylinderGeo,
-  typeof mat==="object"?mat:material(mat)
- );
-
- obj.scale.set(r,h,r);
- obj.position.set(x,y,z);
- obj.castShadow=true;
- obj.receiveShadow=true;
- parent.add(obj);
-
- return obj;
-}
-
-// ------------------------------------------------
-// Процедурные текстуры
-// ------------------------------------------------
-
-function makeTexture(type){
-
- const c=document.createElement("canvas");
- c.width=c.height=512;
-
- const g=c.getContext("2d");
-
- if(type==="wall"){
-
-  g.fillStyle="#d3d0bb";
-  g.fillRect(0,0,512,512);
-
-  g.fillStyle="#739487";
-  g.fillRect(0,274,512,238);
-
-  g.fillStyle="#426459";
-  g.fillRect(0,266,512,11);
-
-  g.fillStyle="#a6b8a7";
-  g.fillRect(0,279,512,4);
-
-  g.fillStyle="#44584e";
-  g.fillRect(0,485,512,27);
-
-  for(let i=0;i<2400;i++){
-   g.fillStyle=Math.random()<.5?
-    "rgba(35,38,29,.035)":
-    "rgba(255,255,255,.05)";
-
-   g.fillRect(
-    rnd(512),
-    rnd(512),
-    1+rnd(6),
-    1+rnd(7)
-   );
-  }
-
-  for(let i=0;i<30;i++){
-   const x=rnd(512);
-   const y=rnd(512);
-
-   g.fillStyle="rgba(58,54,37,.055)";
-   g.beginPath();
-   g.ellipse(
-    x,y,5+rnd(18),3+rnd(12),
-    rnd(3),0,Math.PI*2
-   );
-   g.fill();
-  }
-
-  for(let i=0;i<5;i++){
-   let x=rnd(512),y=rnd(450);
-
-   g.strokeStyle="rgba(45,48,40,.25)";
-   g.lineWidth=.8;
-
-   g.beginPath();
-   g.moveTo(x,y);
-
-   for(let j=0;j<9;j++){
-    x+=rnd(10)-5;
-    y+=rnd(9);
-    g.lineTo(x,y);
-   }
-
-   g.stroke();
-  }
- }
-
- if(type==="tile"){
-
-  g.fillStyle="#68736d";
-  g.fillRect(0,0,512,512);
-
-  for(let y=0;y<4;y++){
-   for(let x=0;x<4;x++){
-
-    const shade=Math.floor(157+rnd(13));
-
-    g.fillStyle=
-     `rgb(${shade-9},${shade+4},${shade-1})`;
-
-    g.fillRect(x*128+2,y*128+2,124,124);
-
-    g.fillStyle="#ffffff20";
-    g.fillRect(x*128+3,y*128+3,121,2);
-
-    g.fillStyle="#00000018";
-    g.fillRect(x*128+3,y*128+123,121,2);
-   }
-  }
-
-  for(let i=0;i<6500;i++){
-   g.fillStyle=Math.random()<.5?
-    "#ffffff0c":"#0000000c";
-   g.fillRect(rnd(512),rnd(512),2,2);
-  }
- }
-
- if(type==="grass"){
-  g.fillStyle="#536841";
-  g.fillRect(0,0,512,512);
-
-  for(let i=0;i<17000;i++){
-
-   const colors=[
-    "#485e35","#617b43",
-    "#74864a","#3b502f",
-    "#78844d","#586f39"
-   ];
-
-   g.fillStyle=colors[Math.floor(rnd(colors.length))];
-   g.fillRect(rnd(512),rnd(512),2,3+rnd(5));
-  }
- }
-
- if(type==="wood"){
-  g.fillStyle="#835a38";
-  g.fillRect(0,0,512,512);
-
-  for(let i=0;i<170;i++){
-   g.strokeStyle=Math.random()<.5?
-    "#43210e30":"#ffdb9925";
-
-   g.beginPath();
-
-   let y=rnd(512);
-
-   g.moveTo(0,y);
-
-   for(let x=0;x<=512;x+=16){
-    g.lineTo(x,y+Math.sin(x*.03+i)*2);
-   }
-
-   g.stroke();
-  }
- }
-
- if(type==="concrete"){
-  g.fillStyle="#99998d";
-  g.fillRect(0,0,512,512);
-
-  for(let i=0;i<12000;i++){
-   g.fillStyle=Math.random()<.5?
-    "#00000012":"#ffffff16";
-   g.fillRect(rnd(512),rnd(512),2,2);
-  }
-
-  for(let i=0;i<4;i++){
-   g.fillStyle="#66665f";
-   g.fillRect(i*128,0,2,512);
-  }
- }
-
- if(type==="ceiling"){
-  g.fillStyle="#bbbdb7";
-  g.fillRect(0,0,512,512);
-
-  g.strokeStyle="#858b84";
-  g.lineWidth=3;
-
-  for(let i=0;i<=4;i++){
-   g.beginPath();
-   g.moveTo(i*128,0);
-   g.lineTo(i*128,512);
-   g.stroke();
-
-   g.beginPath();
-   g.moveTo(0,i*128);
-   g.lineTo(512,i*128);
-   g.stroke();
-  }
- }
-
- const texture=new T.CanvasTexture(c);
-
- texture.wrapS=T.RepeatWrapping;
- texture.wrapT=T.RepeatWrapping;
- texture.encoding=T.sRGBEncoding;
-
- texture.anisotropy=Math.min(
-  8,
-  renderer.capabilities.getMaxAnisotropy()
- );
-
- return texture;
-}
-
-function textured(type,repeatX,repeatY,rough=.8){
-
- const map=makeTexture(type);
-
- map.repeat.set(repeatX,repeatY);
-
- return new T.MeshStandardMaterial({
-  map,
-  roughness:rough,
-  metalness:0
- });
-}
-
-const wallMaterial=textured("wall",1,1);
-const floorMaterial=textured("tile",15,12,.32);
-const grassMaterial=textured("grass",16,13);
-const woodMaterial=textured("wood",1,1,.65);
-const concreteMaterial=textured("concrete",1,1);
-const ceilingMaterial=textured("ceiling",8,7);
-const steel=material(0x9ca9a7,.3,.68);
-
-// ------------------------------------------------
-// Земля и архитектура
-// ------------------------------------------------
-
-box(
- scene,24,-.13,13,
- 52,.2,30,
- grassMaterial,false
-);
-
-box(
- scene,15.5,-.055,13,
- 30,.1,24,
- floorMaterial,false
-);
-
-box(
- scene,15.5,CEILING+.05,13,
- 30,.12,24,
- ceilingMaterial,false
-);
-
-box(
- scene,39,-.025,13,
- 17,.045,3.8,
- concreteMaterial,false
-);
-
-box(
- scene,38.5,-.023,13,
- 2.4,.045,17,
- concreteMaterial,false
-);
-
-const architecture=new T.Group();
-scene.add(architecture);
-
-// Инстансинг стен для производительности
-const groups={};
-
-for(let y=0;y<MH;y++){
- for(let x=0;x<MW;x++){
-
-  const type=world[y][x];
-
-  if(!type)continue;
-
-  if(!groups[type])groups[type]=[];
-
-  const h=type===4?3.8:
-          type===5?1.25:CEILING;
-
-  groups[type].push({
-   x:x+.5,
-   y:h/2,
-   z:y+.5,
-   h
-  });
- }
-}
-
-for(const key in groups){
-
- const type=Number(key);
-
- const mat=type===4?
-  concreteMaterial:
-  type===5?
-   material(0x376136):
-  type===3?
-   material(0x768684,.45,.35):
-   wallMaterial;
-
- const entries=groups[key];
-
- const inst=new T.InstancedMesh(
-  unitBox,
-  mat,
-  entries.length
- );
-
- const helper=new T.Object3D();
-
- entries.forEach((entry,i)=>{
-
-  helper.position.set(
-   entry.x,
-   entry.y,
-   entry.z
-  );
-
-  helper.scale.set(1,entry.h,1);
-  helper.updateMatrix();
-
-  inst.setMatrixAt(i,helper.matrix);
- });
-
- inst.receiveShadow=true;
- inst.castShadow=true;
-
- architecture.add(inst);
-}
-
-// Дверные рамы
-for(const d of doors){
-
- for(const zz of [10.5,15.5]){
-
-  box(
-   scene,d+.05,1.2,zz,
-   .1,2.4,1.03,
-   0x465d56
-  );
-
-  box(
-   scene,d+1.95,1.2,zz,
-   .1,2.4,1.03,
-   0x465d56
-  );
-
-  box(
-   scene,d+1,2.88,zz,
-   2,.94,1,
-   wallMaterial
-  );
-
-  box(
-   scene,d+1,2.39,zz,
-   2,.09,1.04,
-   0x42574d
-  );
- }
-}
-
-// ------------------------------------------------
-// Вывески
-// ------------------------------------------------
-
-function sign(text,x,y,z,rotation){
-
- const c=document.createElement("canvas");
-
- c.width=512;
- c.height=112;
-
- const g=c.getContext("2d");
-
- g.fillStyle="#244a40";
- g.fillRect(0,0,512,112);
-
- g.strokeStyle="#b1c9b8";
- g.lineWidth=5;
- g.strokeRect(6,6,500,100);
-
- g.fillStyle="#edf3de";
- g.font="bold 38px Arial";
- g.textAlign="center";
- g.textBaseline="middle";
-
- g.fillText(text,256,56,475);
-
- const map=new T.CanvasTexture(c);
- map.encoding=T.sRGBEncoding;
-
- const obj=new T.Mesh(
-  new T.PlaneGeometry(1.8,.39),
-  new T.MeshBasicMaterial({
-   map,
-   side:T.DoubleSide
-  })
- );
-
- obj.position.set(x,y,z);
- obj.rotation.y=rotation;
-
- scene.add(obj);
-}
-
-rooms.forEach((r,i)=>{
-
- sign(
-  r.name,
-  doors[i%4]+1,
-  2.77,
-  i<4?11.016:14.984,
-  i<4?0:Math.PI
- );
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+// ======================================================
+// БАЗА ГОСУДАРСТВ
+// ID, название, флаг, цвет, долгота и широта столицы,
+// начальные дивизии, заводы
+// ======================================================
+
+const definitions = [
+    [276,"Германия","🇩🇪","#687674",13.4,52.52,34,15],
+    [250,"Франция","🇫🇷","#547da2",2.35,48.86,31,14],
+    [826,"Великобритания","🇬🇧","#a85854",-0.12,51.5,28,15],
+    [380,"Италия","🇮🇹","#618c65",12.49,41.9,25,12],
+    [616,"Польша","🇵🇱","#b78294",21.01,52.23,23,10],
+    [724,"Испания","🇪🇸","#b59a51",-3.7,40.42,24,10],
+    [643,"Россия","🇷🇺","#718954",37.62,55.75,49,20],
+    [804,"Украина","🇺🇦","#658da0",30.52,50.45,25,10],
+    [792,"Турция","🇹🇷","#a76c55",32.86,39.93,31,12],
+    [752,"Швеция","🇸🇪","#54849a",18.07,59.33,17,9],
+    [578,"Норвегия","🇳🇴","#7a93a1",10.75,59.91,13,8],
+    [246,"Финляндия","🇫🇮","#92a8bc",24.94,60.17,15,7],
+    [642,"Румыния","🇷🇴","#a99b62",26.1,44.43,17,7],
+    [528,"Нидерланды","🇳🇱","#b57c4e",4.9,52.37,12,8],
+    [56,"Бельгия","🇧🇪","#ac925a",4.35,50.85,11,7],
+    [756,"Швейцария","🇨🇭","#a66762",7.45,46.95,13,7],
+    [40,"Австрия","🇦🇹","#b9a19b",16.37,48.21,12,6],
+    [203,"Чехия","🇨🇿","#748f9a",14.42,50.08,12,7],
+    [703,"Словакия","🇸🇰","#9788a5",17.1,48.15,9,4],
+    [348,"Венгрия","🇭🇺","#739477",19.04,47.5,13,6],
+    [620,"Португалия","🇵🇹","#527e67",-9.14,38.72,13,6],
+    [208,"Дания","🇩🇰","#a06c74",12.57,55.68,10,6],
+    [372,"Ирландия","🇮🇪","#59946d",-6.26,53.35,9,5],
+    [300,"Греция","🇬🇷","#6c9cb2",23.73,37.98,16,7],
+    [100,"Болгария","🇧🇬","#819467",23.32,42.7,12,5],
+    [688,"Сербия","🇷🇸","#8d7187",20.46,44.81,13,5],
+    [191,"Хорватия","🇭🇷","#7197a1",15.98,45.81,10,5],
+    [70,"Босния и Герцеговина","🇧🇦","#968968",18.41,43.86,8,4],
+    [705,"Словения","🇸🇮","#8ea680",14.5,46.06,7,4],
+    [8,"Албания","🇦🇱","#a7674e",19.82,41.33,7,3],
+    [499,"Черногория","🇲🇪","#8e785b",19.26,42.43,5,3],
+    [807,"Северная Македония","🇲🇰","#a48868",21.43,42,7,3],
+    [112,"Беларусь","🇧🇾","#70916b",27.56,53.9,16,6],
+    [440,"Литва","🇱🇹","#ab9362",25.28,54.69,8,4],
+    [428,"Латвия","🇱🇻","#996466",24.11,56.95,7,4],
+    [233,"Эстония","🇪🇪","#7198aa",24.75,59.44,7,4],
+    [498,"Молдова","🇲🇩","#98835f",28.84,47.01,6,3],
+    [442,"Люксембург","🇱🇺","#83a7b2",6.13,49.61,4,3],
+    [352,"Исландия","🇮🇸","#7891a5",-21.94,64.15,5,3],
+    [196,"Кипр","🇨🇾","#ba9b70",33.38,35.17,6,3]
+];
+
+const nations = {};
+
+definitions.forEach(d => {
+    nations[d[0]] = {
+        id:d[0],
+        name:d[1],
+        flag:d[2],
+        color:d[3],
+        capital:[d[4],d[5]],
+        initialArmy:d[6],
+        initialIndustry:d[7]
+    };
 });
 
-sign(
- "ПРОГУЛОЧНЫЙ ДВОР",
- 29.97,2.75,13,
- -Math.PI/2
-);
+// ======================================================
+// ИГРОВЫЕ ПЕРЕМЕННЫЕ
+// ======================================================
 
-// ------------------------------------------------
-// Освещение
-// ------------------------------------------------
+let states = {};
+let player = null;
+let selectedNation = 276;
+let selectedTerritory = null;
 
-const hemi=new T.HemisphereLight(
- 0xe3eeff,
- 0x66705e,
- 1.1
-);
+let gameStarted = false;
+let gameEnded = false;
+let mapReady = false;
 
-scene.add(hemi);
+let day = 0;
+let speed = 0;
+let timer = null;
 
-const sun=new T.DirectionalLight(
- 0xffe2b5,
- 2.3
-);
+let currentPanel = null;
+let mapMode = 0;
+let logs = [];
 
-sun.position.set(42,34,-8);
+let features = [];
+let adjacency = {};
+let available = [];
 
-sun.target.position.set(23,0,13);
+let projection;
+let path;
+let svg;
+let viewport;
+let countriesLayer;
+let markersLayer;
+let labelsLayer;
+let gridLayer;
+let zoom;
 
-scene.add(sun);
-scene.add(sun.target);
+let noticeTimer;
 
-sun.castShadow=true;
+const startDate = Date.UTC(2036,0,1);
 
-sun.shadow.mapSize.set(2048,2048);
-sun.shadow.camera.left=-34;
-sun.shadow.camera.right=34;
-sun.shadow.camera.top=34;
-sun.shadow.camera.bottom=-34;
-sun.shadow.camera.near=.5;
-sun.shadow.camera.far=100;
-sun.shadow.bias=-.0004;
-sun.shadow.normalBias=.025;
+const music = $("music");
+music.volume = 0.35;
 
-const fluorescentMaterial=
- new T.MeshStandardMaterial({
-  color:0xf4fff1,
-  emissive:0xd5ffe5,
-  emissiveIntensity:2.6
- });
+// ======================================================
+// МУЗЫКА
+// ======================================================
 
-function ceilingLamp(x,z){
+let musicEnabled = true;
 
- box(
-  scene,x,3.22,z,
-  1.45,.12,.46,
-  0x535e5e,false
- );
+function playMusic() {
+    if (!musicEnabled) return;
 
- for(const off of [-.105,.105]){
-
-  box(
-   scene,x,3.142,z+off,
-   1.28,.04,.105,
-   fluorescentMaterial,false
-  );
- }
-
- ceilingLights.push({x,z});
+    music.play().then(() => {
+        $("musicBtn").textContent = "♫";
+        $("musicStatus").textContent = "♫ Фоновая музыка включена";
+    }).catch(() => {
+        $("musicBtn").textContent = "♩";
+    });
 }
 
-for(let x=3.5;x<30;x+=4){
- ceilingLamp(x,13);
+music.addEventListener("error", () => {
+    $("musicStatus").textContent =
+        "Файл music.mp3 не найден или не поддерживается.";
+});
+
+document.addEventListener("pointerdown", playMusic, {once:true});
+document.addEventListener("keydown", playMusic, {once:true});
+
+function toggleMusic() {
+    musicEnabled = !musicEnabled;
+
+    if (musicEnabled) {
+        playMusic();
+    } else {
+        music.pause();
+        $("musicBtn").textContent = "♫̸";
+    }
 }
 
-for(const r of rooms){
- ceilingLamp(r.x,r.y);
+// ======================================================
+// ИНИЦИАЛИЗАЦИЯ КАРТЫ
+// ======================================================
+
+async function initializeMap() {
+    try {
+        if (typeof d3 === "undefined" ||
+            typeof topojson === "undefined") {
+            throw new Error("Не загружены библиотеки карты");
+        }
+
+        const world = await d3.json(
+            "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json"
+        );
+
+        const collection = world.objects.countries;
+        features = topojson.feature(world,collection).features;
+
+        const topologyNeighbors = topojson.neighbors(
+            collection.geometries
+        );
+
+        available = definitions
+            .map(d => d[0])
+            .filter(id => features.some(f => Number(f.id) === id));
+
+        features.forEach((f,i) => {
+            const id = Number(f.id);
+
+            if (!available.includes(id)) return;
+
+            adjacency[id] = topologyNeighbors[i]
+                .map(index => Number(features[index].id))
+                .filter(n => available.includes(n));
+        });
+
+        // Морские маршруты между государствами.
+        const seaLinks = [
+            [826,250],[826,528],[826,372],
+            [826,578],[826,352],[352,578],
+            [208,752],[208,578],[380,300],
+            [380,191],[380,8],[300,196],
+            [792,196],[246,233],[752,246],
+            [752,616],[752,440],[752,428],
+            [380,724]
+        ];
+
+        seaLinks.forEach(([a,b]) => {
+            if (!adjacency[a] || !adjacency[b]) return;
+
+            if (!adjacency[a].includes(b)) adjacency[a].push(b);
+            if (!adjacency[b].includes(a)) adjacency[b].push(a);
+        });
+
+        initializeStates();
+
+        svg = d3.select("#world");
+
+        viewport = svg.append("g");
+
+        gridLayer = viewport.append("g");
+        countriesLayer = viewport.append("g");
+        labelsLayer = viewport.append("g");
+        markersLayer = viewport.append("g");
+
+        zoom = d3.zoom()
+            .scaleExtent([0.55,14])
+            .on("zoom", event => {
+                viewport.attr("transform",event.transform);
+            });
+
+        svg.call(zoom);
+
+        drawGeography();
+        renderMap();
+        buildCountryList();
+
+        mapReady = true;
+
+        $("startButton").disabled = false;
+
+        if (!available.includes(selectedNation)) {
+            selectedNation = available[0];
+        }
+
+        chooseNation(selectedNation);
+
+        window.addEventListener("resize", () => {
+            drawGeography();
+            renderMap();
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        $("choiceInfo").innerHTML =
+            '<span class="red">Не удалось загрузить карту. ' +
+            'Проверь подключение к интернету и обнови страницу.</span>';
+    }
 }
 
-const localLights=[];
+function initializeStates() {
+    states = {};
 
-for(let i=0;i<4;i++){
+    available.forEach(id => {
+        const n = nations[id];
 
- const light=new T.PointLight(
-  0xd7ffe9,
-  1.25,
-  8,
-  1.5
- );
-
- scene.add(light);
- localLights.push(light);
+        states[id] = {
+            id,
+            owner:id,
+            army:n.initialArmy,
+            factories:n.initialIndustry,
+            money:260 + n.initialIndustry * 15,
+            equipment:180 + n.initialIndustry * 12,
+            manpower:100 + n.initialArmy * 6,
+            science:50,
+            stability:75,
+            attackTech:0,
+            defenseTech:0,
+            industryTech:0,
+            wars:[],
+            pacts:{},
+            cooldown:0,
+            defense:0
+        };
+    });
 }
 
-// ------------------------------------------------
-// Небо с градиентным шейдером
-// ------------------------------------------------
+function drawGeography() {
+    const width = innerWidth;
+    const height = innerHeight;
 
-const skyUniforms={
- topColor:{value:new T.Color(0x4783b7)},
- bottomColor:{value:new T.Color(0xc7ddeb)}
-};
+    projection = d3.geoMercator()
+        .center([15,51])
+        .scale(Math.min(width / 1.34,height / 1.08))
+        .translate([width * .49,height * .54]);
 
-const sky=new T.Mesh(
+    path = d3.geoPath(projection);
 
- new T.SphereGeometry(85,32,18),
+    gridLayer.selectAll("*").remove();
 
- new T.ShaderMaterial({
+    gridLayer.append("path")
+        .datum(d3.geoGraticule().step([5,5])())
+        .attr("d",path)
+        .attr("fill","none")
+        .attr("stroke","#a5c6cb")
+        .attr("stroke-opacity",.095)
+        .attr("stroke-width",.7);
 
-  uniforms:skyUniforms,
+    countriesLayer.selectAll("path")
+        .data(features)
+        .join("path")
+        .attr("class","country")
+        .attr("d",path)
+        .on("click",(event,d) => {
+            const id = Number(d.id);
 
-  vertexShader:`
-   varying vec3 vPosition;
+            if (states[id] && gameStarted) {
+                selectTerritory(id);
+            }
+        })
+        .on("mousemove",showTooltip)
+        .on("mouseleave",() => {
+            $("tooltip").style.display = "none";
+        });
+}
 
-   void main(){
-    vPosition=position;
+function renderMap() {
+    if (!countriesLayer) return;
 
-    gl_Position=
-     projectionMatrix*
-     modelViewMatrix*
-     vec4(position,1.0);
-   }
-  `,
+    countriesLayer.selectAll("path")
+        .attr("fill",d => {
+            const id = Number(d.id);
+            const territory = states[id];
 
-  fragmentShader:`
-   uniform vec3 topColor;
-   uniform vec3 bottomColor;
+            if (!territory) return "#414e49";
 
-   varying vec3 vPosition;
+            const owner = territory.owner;
 
-   void main(){
+            if (mapMode === 1 && player !== null) {
+                if (owner === player) return "#619957";
+                if (atWar(player,owner)) return "#ad5046";
+                if (hasPact(player,owner)) return "#548bb4";
 
-    float h=normalize(vPosition).y;
+                return "#777b70";
+            }
 
-    float t=pow(
-     max(h,0.0),
-     0.55
+            if (mapMode === 2) {
+                const count = states[owner].army;
+                return d3.interpolateYlOrRd(
+                    Math.min(1,count / 65)
+                );
+            }
+
+            return nations[owner].color;
+        })
+        .classed("selected",d =>
+            Number(d.id) === selectedTerritory
+        );
+
+    labelsLayer.selectAll("*").remove();
+    markersLayer.selectAll("*").remove();
+
+    available.forEach(id => {
+        const n = nations[id];
+        const s = states[id];
+
+        const [x,y] = projection(n.capital);
+
+        const largeStates = [
+            276,250,826,380,616,724,643,804,
+            792,752,578,246,642,620,112
+        ];
+
+        if (largeStates.includes(id)) {
+            labelsLayer.append("text")
+                .attr("class","country-name")
+                .attr("x",x)
+                .attr("y",y - 17)
+                .attr("font-size",id === 643 ? 17 : 11)
+                .text(n.name.toUpperCase());
+        }
+
+        const marker = markersLayer.append("g")
+            .attr("class","army-marker")
+            .attr("transform",`translate(${x},${y})`);
+
+        marker.append("circle")
+            .attr("r",3.2)
+            .attr("fill","#f6e1a0")
+            .attr("stroke","#262b26")
+            .attr("stroke-width",1.4);
+
+        if (!gameStarted || s.owner !== id) return;
+
+        const friendly = id === player;
+        const enemy = atWar(player,id);
+
+        const markerColor = friendly
+            ? "#4c7445"
+            : enemy ? "#883d36" : "#303c3c";
+
+        marker.append("rect")
+            .attr("x",-14)
+            .attr("y",5)
+            .attr("width",28)
+            .attr("height",15)
+            .attr("rx",2)
+            .attr("fill",markerColor)
+            .attr("stroke",friendly ? "#d4df9c" : "#a7b3a1")
+            .attr("stroke-width",.8);
+
+        marker.append("text")
+            .attr("x",0)
+            .attr("y",16)
+            .attr("fill","#fff")
+            .attr("font-size",10)
+            .attr("font-weight",700)
+            .attr("text-anchor","middle")
+            .text("✕ " + s.army);
+    });
+}
+
+function showTooltip(event,d) {
+    const id = Number(d.id);
+    const s = states[id];
+
+    if (!s || !gameStarted) return;
+
+    const owner = states[s.owner];
+
+    $("tooltip").style.display = "block";
+    $("tooltip").style.left =
+        Math.max(5,Math.min(event.clientX + 18,innerWidth - 235)) + "px";
+
+    $("tooltip").style.top =
+        Math.max(5,Math.min(event.clientY + 18,innerHeight - 145)) + "px";
+
+    $("tooltip").innerHTML = `
+        <b class="gold">${nations[id].flag} ${nations[id].name}</b><br>
+        Контроль: ${nations[s.owner].name}<br>
+        Армия державы: ${owner.army} див.<br>
+        Заводы на территории: ${s.factories}<br>
+        <span class="muted">Нажмите для взаимодействия</span>
+    `;
+}
+
+function zoomMap(factor) {
+    if (svg) {
+        svg.transition().duration(250).call(zoom.scaleBy,factor);
+    }
+}
+
+function resetMap() {
+    if (svg) {
+        svg.transition().duration(400)
+            .call(zoom.transform,d3.zoomIdentity);
+    }
+}
+
+function changeMapMode() {
+    mapMode = (mapMode + 1) % 3;
+
+    $("mapMode").textContent = [
+        "Политическая карта",
+        "Дипломатия",
+        "Военная мощь"
+    ][mapMode];
+
+    renderMap();
+}
+
+// ======================================================
+// ГЛАВНОЕ МЕНЮ
+// ======================================================
+
+function buildCountryList() {
+    $("countryList").innerHTML = available.map(id => {
+        const n = nations[id];
+
+        return `
+            <button class="choice" id="choice${id}"
+                    onclick="chooseNation(${id})">
+                <span class="emoji">${n.flag}</span>
+                <div>
+                    <b>${n.name}</b>
+                    <small>⚔ ${n.initialArmy}　⚙ ${n.initialIndustry}</small>
+                </div>
+            </button>
+        `;
+    }).join("");
+}
+
+function chooseNation(id) {
+    selectedNation = id;
+
+    document.querySelectorAll(".choice").forEach(el => {
+        el.classList.remove("chosen");
+    });
+
+    $("choice" + id).classList.add("chosen");
+
+    const n = nations[id];
+
+    $("choiceInfo").innerHTML = `
+        <b class="gold">${n.name}</b>
+       　 •　 ${n.initialArmy} дивизий
+       　 •　 ${n.initialIndustry} заводов
+       　 •　 ${adjacency[id].length} направлений
+    `;
+}
+
+function startGame() {
+    if (!mapReady) return;
+
+    initializeStates();
+
+    player = selectedNation;
+    gameStarted = true;
+    gameEnded = false;
+    day = 0;
+    logs = [];
+
+    $("menu").style.display = "none";
+
+    playMusic();
+
+    addLog("Вы возглавили государство: " + nations[player].name,"gold");
+    addLog("Цель кампании: контролировать 15 территорий.");
+
+    updateUI();
+    renderMap();
+
+    setSpeed(1);
+}
+
+// ======================================================
+// ВРЕМЯ И ИГРОВОЙ ЦИКЛ
+// ======================================================
+
+function getDate() {
+    return new Date(startDate + day * 86400000);
+}
+
+function formattedDate() {
+    return getDate().toLocaleDateString("ru-RU",{
+        day:"numeric",
+        month:"long",
+        year:"numeric",
+        timeZone:"UTC"
+    });
+}
+
+function setSpeed(value) {
+    if (!gameStarted || gameEnded) return;
+
+    speed = value;
+    clearInterval(timer);
+
+    [0,1,2,3,5].forEach(v => {
+        $("speed" + v).classList.toggle("active",v === speed);
+    });
+
+    if (speed > 0) {
+        timer = setInterval(tick,1000 / speed);
+    }
+}
+
+function tick() {
+    if (!gameStarted || gameEnded) return;
+
+    day++;
+
+    for (const id of independentStates()) {
+        const s = states[id];
+        const factories = totalFactories(id);
+        const territories = ownedTerritories(id).length;
+
+        const production = 1 + s.industryTech * .15;
+
+        s.money += (factories * .85 + 2) * production;
+        s.equipment += factories * .55 * production;
+        s.manpower += .7 + territories * .18;
+        s.science += 1 + factories * .08;
+
+        if (s.cooldown > 0) s.cooldown--;
+
+        if (day % 10 === 0) {
+            s.stability = Math.min(100,s.stability + 1);
+        }
+    }
+
+    if (day % 8 === 0) runAI();
+
+    if (day % 30 === 0) {
+        randomEvent();
+
+        try {
+            saveGame(true);
+        } catch (e) {
+            console.warn("Автосохранение недоступно");
+        }
+    }
+
+    checkVictory();
+    updateUI();
+
+    if (day % 4 === 0) renderMap();
+}
+
+// ======================================================
+// ОБЩИЕ ИГРОВЫЕ ФУНКЦИИ
+// ======================================================
+
+function independentStates() {
+    return available.filter(id => states[id].owner === id);
+}
+
+function ownedTerritories(owner) {
+    return available.filter(id => states[id].owner === owner);
+}
+
+function totalFactories(owner) {
+    return ownedTerritories(owner)
+        .reduce((sum,id) => sum + states[id].factories,0);
+}
+
+function neighborsOf(owner) {
+    const result = new Set();
+
+    ownedTerritories(owner).forEach(id => {
+        adjacency[id].forEach(neighbor => {
+            const target = states[neighbor].owner;
+
+            if (target !== owner) result.add(target);
+        });
+    });
+
+    return [...result];
+}
+
+function atWar(a,b) {
+    return !!states[a] && states[a].wars.includes(b);
+}
+
+function hasPact(a,b) {
+    return !!states[a] && (states[a].pacts[b] || 0) > day;
+}
+
+function addLog(text,color = "") {
+    logs.unshift({
+        date:getDate().toLocaleDateString("ru-RU",{
+            day:"2-digit",
+            month:"2-digit",
+            timeZone:"UTC"
+        }),
+        text,
+        color
+    });
+
+    logs = logs.slice(0,40);
+
+    $("logItems").innerHTML = logs.slice(0,5).map(log => `
+        <div class="log-item">
+            <time>${log.date}</time>
+            <span class="${log.color}">${log.text}</span>
+        </div>
+    `).join("");
+}
+
+function notify(text) {
+    const el = $("notice");
+
+    el.textContent = text;
+    el.style.display = "block";
+
+    clearTimeout(noticeTimer);
+
+    noticeTimer = setTimeout(() => {
+        el.style.display = "none";
+    },3000);
+}
+
+function spend(s,cost) {
+    for (const key in cost) {
+        if (s[key] < cost[key]) return false;
+    }
+
+    for (const key in cost) {
+        s[key] -= cost[key];
+    }
+
+    return true;
+}
+
+// ======================================================
+// ЭКОНОМИКА И ПРОИЗВОДСТВО
+// ======================================================
+
+function recruit(id = player) {
+    const s = states[id];
+
+    if (!spend(s,{
+        money:60,
+        equipment:75,
+        manpower:20
+    })) {
+        if (id === player) notify("Недостаточно ресурсов.");
+        return false;
+    }
+
+    s.army += 2;
+
+    if (id === player) {
+        addLog("Сформированы две новые дивизии.","green");
+        refresh();
+    }
+
+    return true;
+}
+
+function buildFactory(id = player) {
+    const s = states[id];
+
+    const price = 180 + totalFactories(id) * 8;
+
+    if (!spend(s,{money:price})) {
+        if (id === player) notify("Недостаточно средств.");
+        return false;
+    }
+
+    s.factories++;
+
+    if (id === player) {
+        addLog("Введён в эксплуатацию новый завод.","green");
+        refresh();
+    }
+
+    return true;
+}
+
+function buildDefense() {
+    const s = states[player];
+
+    if (s.defense >= 5) return;
+
+    if (!spend(s,{money:200,equipment:80})) {
+        notify("Недостаточно ресурсов.");
+        return;
+    }
+
+    s.defense++;
+
+    addLog("Улучшена система обороны.","green");
+    refresh();
+}
+
+function mobilize() {
+    const s = states[player];
+
+    if (s.stability < 25 || s.money < 100) {
+        notify("Недостаточно стабильности или средств.");
+        return;
+    }
+
+    s.money -= 100;
+    s.stability -= 12;
+    s.manpower += 100;
+
+    addLog("Проведена мобилизация: +100 тыс. человек.","gold");
+    refresh();
+}
+
+// ======================================================
+// ИССЛЕДОВАНИЯ
+// ======================================================
+
+function research(type,id = player) {
+    const s = states[id];
+
+    if (!["attackTech","defenseTech","industryTech"].includes(type)) {
+        return false;
+    }
+
+    if (s[type] >= 5) return false;
+
+    const cost = 100 + s[type] * 80;
+
+    if (!spend(s,{science:cost,money:60})) {
+        if (id === player) notify("Недостаточно очков науки или средств.");
+        return false;
+    }
+
+    s[type]++;
+
+    if (id === player) {
+        addLog("Завершено исследование технологии.","green");
+        refresh();
+    }
+
+    return true;
+}
+
+// ======================================================
+// ДИПЛОМАТИЯ
+// ======================================================
+
+function declareWar(a,b) {
+    if (!states[a] || !states[b] || a === b) return;
+    if (atWar(a,b) || hasPact(a,b)) return;
+    if (!neighborsOf(a).includes(b)) return;
+    if (states[a].owner !== a || states[b].owner !== b) return;
+
+    states[a].wars.push(b);
+    states[b].wars.push(a);
+
+    states[a].stability = Math.max(15,states[a].stability - 5);
+
+    if (a === player || b === player) {
+        addLog(
+            `${nations[a].name} объявляет войну: ${nations[b].name}.`,
+            "red"
+        );
+
+        if (b === player) notify("Вашему государству объявлена война!");
+
+        refresh();
+    }
+}
+
+function proposePact(target) {
+    const s = states[player];
+
+    if (atWar(player,target) || hasPact(player,target)) return;
+
+    if (!spend(s,{money:120})) {
+        notify("Недостаточно средств.");
+        return;
+    }
+
+    states[player].pacts[target] = day + 180;
+    states[target].pacts[player] = day + 180;
+
+    addLog(
+        `Подписан пакт о ненападении: ${nations[target].name}.`,
+        "green"
     );
 
-    gl_FragColor=vec4(
-     mix(bottomColor,topColor,t),
-     1.0
-    );
-   }
-  `,
-
-  side:T.BackSide,
-  depthWrite:false
- })
-);
-
-scene.add(sky);
-
-const cloudMaterial=new T.MeshBasicMaterial({
- color:0xf2f4f1,
- transparent:true,
- opacity:.65,
- depthWrite:false
-});
-
-for(let i=0;i<14;i++){
-
- const group=new T.Group();
-
- for(let k=0;k<5;k++){
-
-  const p=sphere(
-   group,
-   rnd(5)-2.5,
-   rnd(.7),
-   rnd(2),
-   1.4+rnd(2),
-   .4+rnd(.6),
-   1+rnd(1.5),
-   cloudMaterial
-  );
-
-  p.castShadow=false;
- }
-
- group.position.set(
-  rnd(90)-20,
-  13+rnd(10),
-  rnd(70)-20
- );
-
- clouds.push(group);
- scene.add(group);
+    refresh();
 }
 
-// ------------------------------------------------
-// Объёмные деревья
-// ------------------------------------------------
+function makePeace(target) {
+    const s = states[player];
 
-function treeModel(g){
+    if (!atWar(player,target)) return;
 
- const trunk=cylinder(
-  g,0,1.3,0,
-  .23,2.6,
-  0x67452b
- );
+    if (!spend(s,{money:200})) {
+        notify("Для проведения переговоров требуется 200 средств.");
+        return;
+    }
 
- trunk.rotation.z=.035;
+    s.wars = s.wars.filter(id => id !== target);
 
- for(let i=0;i<6;i++){
+    states[target].wars =
+        states[target].wars.filter(id => id !== player);
 
-  const a=i/6*Math.PI*2;
+    s.pacts[target] = day + 90;
+    states[target].pacts[player] = day + 90;
 
-  const branch=cylinder(
-   g,
-   Math.cos(a)*.32,
-   2.1+rnd(.5),
-   Math.sin(a)*.32,
-   .085,
-   1.15,
-   0x62462d
-  );
-
-  branch.rotation.z=Math.cos(a)*.87;
-  branch.rotation.x=-Math.sin(a)*.87;
- }
-
- const crown=new T.Group();
- crown.position.y=3.2;
-
- for(let i=0;i<10;i++){
-
-  const angle=rnd(Math.PI*2);
-  const r=rnd(.94);
-
-  const colors=[
-   0x335831,
-   0x426a38,
-   0x4c763d,
-   0x537d40,
-   0x385f33
-  ];
-
-  sphere(
-   crown,
-   Math.cos(angle)*r,
-   rnd(1.15)-.35,
-   Math.sin(angle)*r,
-   .75+rnd(.5),
-   .85+rnd(.6),
-   .75+rnd(.5),
-   colors[Math.floor(rnd(colors.length))]
-  );
- }
-
- g.add(crown);
-
- trees3D.push({
-  crown,
-  offset:rnd(10)
- });
+    addLog(`Заключён мир: ${nations[target].name}.`,"green");
+    refresh();
 }
 
-// ------------------------------------------------
-// Мебель
-// ------------------------------------------------
+// ======================================================
+// БОЕВАЯ СИСТЕМА
+// ======================================================
 
-function bedModel(g){
+function combatPower(id,defending = false) {
+    const s = states[id];
 
- for(const x of [-.37,.37]){
-  for(const z of [-.83,.83]){
+    const technology = defending ? s.defenseTech : s.attackTech;
 
-   cylinder(
-    g,x,.28,z,
-    .028,.55,
-    steel
-   );
+    const stabilityBonus = .7 + s.stability / 250;
+    const equipmentBonus = s.equipment < 30 ? .75 : 1;
+    const defenseBonus = defending ? 1.10 + s.defense * .1 : 1;
 
-   sphere(
-    g,x,.055,z,
-    .064,.064,.064,
-    0x343a3b
-   );
-  }
- }
-
- box(
-  g,0,.45,0,
-  .83,.09,1.87,
-  steel
- );
-
- box(
-  g,0,.57,0,
-  .84,.2,1.82,
-  0xd6d8ca
- );
-
- box(
-  g,0,.7,.24,
-  .86,.1,1.22,
-  0x76918a
- );
-
- for(let i=0;i<6;i++){
-  box(
-   g,0,.753,-.24+i*.19,
-   .81,.012,.014,
-   0x8ca49d,false
-  );
- }
-
- sphere(
-  g,0,.71,-.63,
-  .36,.115,.23,
-  0xeee9d7
- );
-
- for(const x of [-.39,.39]){
-
-  cylinder(
-   g,x,.76,-.87,
-   .026,.88,
-   steel
-  );
- }
-
- box(
-  g,0,1.19,-.87,
-  .83,.043,.045,
-  steel
- );
-
- box(
-  g,0,.93,-.87,
-  .83,.035,.035,
-  steel
- );
+    return s.army *
+        (1 + technology * .15) *
+        stabilityBonus *
+        equipmentBonus *
+        defenseBonus;
 }
 
-function benchModel(g){
-
- for(const x of [-.65,.65]){
-
-  box(
-   g,x,.23,0,
-   .065,.46,.46,
-   0x323b3c
-  );
-
-  box(
-   g,x,.64,-.21,
-   .065,.7,.065,
-   0x323b3c
-  );
- }
-
- for(let i=0;i<4;i++){
-
-  box(
-   g,0,.48,-.18+i*.12,
-   1.72,.07,.105,
-   woodMaterial
-  );
- }
-
- for(let i=0;i<3;i++){
-
-  box(
-   g,0,.65+i*.15,-.23,
-   1.72,.12,.06,
-   woodMaterial
-  );
- }
-}
-
-function tableModel(g){
-
- for(const x of [-.49,.49]){
-  for(const z of [-.36,.36]){
-
-   box(
-    g,x,.36,z,
-    .055,.72,.055,
-    0x555c5b
-   );
-  }
- }
-
- box(
-  g,0,.76,0,
-  1.17,.09,.87,
-  woodMaterial
- );
-}
-
-function booksModel(g){
-
- box(
-  g,0,1.03,0,
-  1.12,2.06,.38,
-  woodMaterial
- );
-
- for(let y=0;y<5;y++){
-
-  box(
-   g,0,.25+y*.38,.202,
-   1.01,.32,.055,
-   0x30251d
-  );
-
-  for(let x=0;x<9;x++){
-
-   const colors=[
-    0x714438,
-    0x426356,
-    0x8c7748,
-    0x45546b,
-    0x853f42,
-    0x938669
-   ];
-
-   const height=.21+rnd(.085);
-
-   box(
-    g,
-    -.43+x*.107,
-    .105+y*.38+height/2,
-    .24,
-    .088,
-    height,
-    .1,
-    colors[Math.floor(rnd(colors.length))]
-   );
-  }
-
-  box(
-   g,0,.09+y*.38,.22,
-   1.08,.035,.22,
-   woodMaterial
-  );
- }
-}
-
-function radioModel(g){
-
- tableModel(g);
-
- box(
-  g,0,1.045,0,
-  .68,.48,.32,
-  woodMaterial
- );
-
- box(
-  g,0,1.045,.17,
-  .61,.4,.025,
-  0xb5a477
- );
-
- for(let i=0;i<8;i++){
-
-  box(
-   g,-.13,.91+i*.037,.19,
-   .28,.012,.016,
-   0x393a30
-  );
- }
-
- const screen=new T.MeshStandardMaterial({
-  color:0x99b989,
-  emissive:0x527745,
-  emissiveIntensity:1
- });
-
- box(
-  g,.16,1.14,.19,
-  .2,.1,.018,
-  screen
- );
-
- for(const x of [.1,.225]){
-
-  const knob=cylinder(
-   g,x,.96,.22,
-   .045,.06,
-   0x303432
-  );
-
-  knob.rotation.x=Math.PI/2;
- }
-
- const antenna=cylinder(
-  g,.21,1.53,-.1,
-  .008,.55,
-  steel
- );
-
- antenna.rotation.z=-.18;
-}
-
-function plantModel(g){
-
- cylinder(
-  g,0,.17,0,
-  .19,.34,
-  0x955d42
- );
-
- cylinder(
-  g,0,.34,0,
-  .225,.07,
-  0xb57752
- );
-
- cylinder(
-  g,0,.62,0,
-  .022,.58,
-  0x385d2e
- );
-
- for(let i=0;i<10;i++){
-
-  const a=i/10*Math.PI*2;
-
-  const leaf=sphere(
-   g,
-   Math.cos(a)*.135,
-   .5+rnd(.45),
-   Math.sin(a)*.135,
-   .085,.19,.05,
-   i%2?0x397448:0x54844a
-  );
-
-  leaf.rotation.z=Math.sin(a)*.7;
-  leaf.rotation.x=Math.cos(a)*.7;
- }
-}
-
-function lampModel(g){
-
- cylinder(
-  g,0,1.65,0,
-  .064,3.3,
-  0x404a4b
- );
-
- cylinder(
-  g,0,.23,0,
-  .15,.46,
-  0x394040
- );
-
- box(
-  g,0,3.34,0,
-  .52,.14,.52,
-  0x414948
- );
-
- const glow=new T.MeshStandardMaterial({
-  color:0xffe5a3,
-  emissive:0xffc670,
-  emissiveIntensity:2
- });
-
- box(
-  g,0,3.11,0,
-  .35,.34,.35,
-  glow
- );
-
- const light=new T.PointLight(
-  0xffcb83,0,7
- );
-
- light.position.set(0,2.93,0);
-
- g.add(light);
-
- outdoorLights.push(light);
-}
-
-function tapeModel(g){
-
- box(
-  g,0,.38,0,
-  .32,.2,.055,
-  0x141918
- );
-
- box(
-  g,0,.395,.032,
-  .29,.124,.015,
-  0xeadab0
- );
-
- for(const x of [-.075,.075]){
-
-  const disc=cylinder(
-   g,x,.39,.05,
-   .036,.022,
-   0x313736
-  );
-
-  disc.rotation.x=Math.PI/2;
- }
-
- const ring=new T.Mesh(
-  new T.TorusGeometry(.24,.009,8,32),
-  new T.MeshBasicMaterial({
-   color:0xffd876
-  })
- );
-
- ring.position.y=.385;
-
- g.add(ring);
-}
-
-function foodModel(g){
-
- cylinder(
-  g,0,.1,0,
-  .24,.035,
-  0xe2e5db
- );
-
- sphere(
-  g,0,.15,0,
-  .19,.06,.19,
-  0xc7a164
- );
-}
-
-// Создание моделей предметов
-for(const o of objects){
-
- const g=new T.Group();
-
- g.position.set(o.x,0,o.y);
-
- switch(o.kind){
-
-  case "bed":bedModel(g);break;
-  case "bench":benchModel(g);break;
-  case "table":tableModel(g);break;
-  case "books":booksModel(g);break;
-  case "radio":radioModel(g);break;
-  case "plant":plantModel(g);break;
-  case "tree":treeModel(g);break;
-  case "lamp":lampModel(g);break;
-  case "tape":tapeModel(g);break;
-  case "food":foodModel(g);break;
- }
-
- if(o.kind==="books"&&o.x>20){
-  g.rotation.y=-Math.PI/2;
- }
-
- scene.add(g);
- models.set(o,g);
-}
-
-// ------------------------------------------------
-// Объёмные персонажи
-// ------------------------------------------------
-
-function human(n){
-
- const g=new T.Group();
-
- const skin=material(0xc99979,.72);
- const hair=material(0x3d3027,.9);
- const shoes=material(0x242929,.65);
-
- const cloth=n.kind==="doctor"?
-  material(0xdde6e2,.85):
-  n.kind==="nurse"?
-   material(0x599894,.8):
-   material(0x8299ab,.85);
-
- const trousers=n.kind==="patient"?
-  material(0x647e98):
-  material(0x38484f);
-
- const body=new T.Group();
-
- body.position.y=.82;
- g.add(body);
-
- sphere(
-  body,0,.33,0,
-  .225,.365,.146,
-  cloth
- );
-
- box(
-  body,0,.16,0,
-  .407,.26,.26,
-  cloth
- );
-
- cylinder(
-  body,0,.65,0,
-  .073,.15,
-  skin
- );
-
- const head=new T.Group();
-
- head.position.y=.84;
- body.add(head);
-
- sphere(
-  head,0,0,0,
-  .151,.192,.15,
-  skin
- );
-
- sphere(
-  head,0,.094,-.021,
-  .157,.118,.151,
-  hair
- );
-
- sphere(
-  head,0,-.015,.146,
-  .03,.043,.038,
-  skin
- );
-
- for(const side of [-1,1]){
-
-  sphere(
-   head,side*.057,.016,.129,
-   .023,.014,.013,
-   0xeee9dc
-  );
-
-  sphere(
-   head,side*.057,.016,.142,
-   .009,.01,.007,
-   0x2e382f
-  );
-
-  const eyebrow=box(
-   head,side*.057,.051,.128,
-   .055,.011,.015,
-   0x47382e
-  );
-
-  eyebrow.rotation.z=side*.08;
-
-  sphere(
-   head,side*.15,-.015,0,
-   .025,.043,.025,
-   skin
-  );
- }
-
- box(
-  head,0,-.078,.123,
-  .072,.009,.016,
-  0x754b40
- );
-
- const legs=[];
- const arms=[];
-
- for(const side of [-1,1]){
-
-  const leg=new T.Group();
-
-  leg.position.set(side*.112,.84,0);
-
-  g.add(leg);
-
-  cylinder(
-   leg,0,-.34,0,
-   .089,.67,
-   trousers
-  );
-
-  sphere(
-   leg,0,-.694,0,
-   .091,.112,.093,
-   trousers
-  );
-
-  sphere(
-   leg,0,-.765,.041,
-   .102,.074,.16,
-   shoes
-  );
-
-  legs.push(leg);
-
-  const arm=new T.Group();
-
-  arm.position.set(side*.244,1.344,0);
-
-  g.add(arm);
-
-  cylinder(
-   arm,0,-.225,0,
-   .073,.45,
-   cloth
-  );
-
-  sphere(
-   arm,0,-.044,0,
-   .082,.102,.09,
-   cloth
-  );
-
-  cylinder(
-   arm,0,-.51,0,
-   .058,.2,
-   cloth
-  );
-
-  sphere(
-   arm,0,-.65,.014,
-   .063,.095,.063,
-   skin
-  );
-
-  arms.push(arm);
- }
-
- if(n.kind==="doctor"){
-
-  box(
-   body,.115,.38,.148,
-   .115,.082,.012,
-   0xb3ccd0
-  );
-
-  box(
-   body,.115,.39,.157,
-   .084,.013,.008,
-   0x37494b
-  );
-
-  for(let i=0;i<4;i++){
-
-   sphere(
-    body,0,.145+i*.11,.145,
-    .009,.009,.009,
-    0x71817e
-   );
-  }
-
-  for(const s of [-1,1]){
-
-   const glasses=new T.Mesh(
-    new T.TorusGeometry(.044,.004,6,18),
-    steel
-   );
-
-   glasses.position.set(
-    s*.056,.018,.15
-   );
-
-   head.add(glasses);
-  }
-
-  box(
-   head,0,.018,.15,
-   .028,.006,.006,
-   steel
-  );
- }
-
- if(n.kind==="nurse"){
-
-  box(
-   body,-.11,.35,.145,
-   .1,.03,.015,
-   0xe7e8df
-  );
-
-  box(
-   body,-.11,.35,.146,
-   .03,.1,.015,
-   0xe7e8df
-  );
- }
-
- if(n.kind==="patient"){
-
-  for(let i=0;i<5;i++){
-
-   box(
-    body,0,.12+i*.075,.139,
-    .33,.015,.012,
-    0x607d98
-   );
-  }
- }
-
- g.userData={
-  body,head,legs,arms,
-  lastX:n.x,
-  lastY:n.y,
-  walk:0
- };
-
- return g;
-}
-
-for(const n of npcs){
-
- const g=human(n);
-
- g.position.set(n.x,0,n.y);
-
- models.set(n,g);
- scene.add(g);
-}
-
-// Тёмная фигура
-const apparition=human({
- kind:"patient",
- x:0,y:0
-});
-
-const darkMaterial=new T.MeshBasicMaterial({
- color:0x080b0c
-});
-
-apparition.traverse(obj=>{
- if(obj.isMesh)obj.material=darkMaterial;
-});
-
-apparition.scale.set(1,1.12,1);
-apparition.visible=false;
-
-scene.add(apparition);
-
-// ------------------------------------------------
-// Настройка качества
-// ------------------------------------------------
-
-function applyQuality(){
-
- qualityLevel=Number(quality.value);
-
- const ratio=qualityLevel===0?
-  .72:
-  qualityLevel===1?
-   1:
-   Math.min(1.5,devicePixelRatio);
-
- renderer.setPixelRatio(ratio);
- renderer.setSize(innerWidth,innerHeight);
-
- renderer.shadowMap.enabled=qualityLevel>0;
-
- sun.castShadow=qualityLevel>0;
-
- const resolution=qualityLevel===2?2048:1024;
-
- sun.shadow.mapSize.set(
-  resolution,resolution
- );
-
- if(sun.shadow.map){
-  sun.shadow.map.dispose();
-  sun.shadow.map=null;
- }
-
- scene.traverse(obj=>{
-
-  if(obj.isMesh&&obj.material){
-   if(!Array.isArray(obj.material)){
-    obj.material.needsUpdate=true;
-   }
-  }
- });
-}
-
-quality.onchange=applyQuality;
-
-applyQuality();
-
-// ------------------------------------------------
-// Камера вверх и вниз
-// ------------------------------------------------
-
-document.addEventListener("mousemove",e=>{
-
- if(
-  playing&&
-  !paused&&
-  document.pointerLockElement===canvas
- ){
-
-  pitch-=e.movementY*.0024;
-
-  pitch=clamp(pitch,-1.28,1.28);
- }
-});
-
-let verticalPointer=null;
-
-canvas.addEventListener("pointerdown",e=>{
-
- verticalPointer=e.pointerId;
- oldTouchY=e.clientY;
-});
-
-canvas.addEventListener("pointermove",e=>{
-
- if(
-  !playing||
-  paused||
-  document.pointerLockElement||
-  e.pointerId!==verticalPointer
- )return;
-
- if(oldTouchY!==null){
-
-  pitch-=(e.clientY-oldTouchY)*.0045;
-  pitch=clamp(pitch,-1.28,1.28);
- }
-
- oldTouchY=e.clientY;
-});
-
-canvas.addEventListener("pointerup",()=>{
- oldTouchY=null;
- verticalPointer=null;
-});
-
-canvas.addEventListener("pointercancel",()=>{
- oldTouchY=null;
- verticalPointer=null;
-});
-
-addEventListener("resize",()=>{
-
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
-
- renderer.setSize(
-  innerWidth,
-  innerHeight
- );
-});
-
-// ------------------------------------------------
-// Анимация NPC
-// ------------------------------------------------
-
-function animateHuman(n,g){
-
- const data=g.userData;
-
- const vx=n.x-data.lastX;
- const vz=n.y-data.lastY;
-
- const movement=Math.hypot(vx,vz);
-
- if(movement>.00001){
-
-  const target=Math.atan2(vx,vz);
-
-  const diff=Math.atan2(
-   Math.sin(target-g.rotation.y),
-   Math.cos(target-g.rotation.y)
-  );
-
-  g.rotation.y+=diff*.16;
-
-  data.walk+=movement*7.5;
-
-  data.legs[0].rotation.x=
-   Math.sin(data.walk)*.44;
-
-  data.legs[1].rotation.x=
-   -Math.sin(data.walk)*.44;
-
-  data.arms[0].rotation.x=
-   -Math.sin(data.walk)*.34;
-
-  data.arms[1].rotation.x=
-   Math.sin(data.walk)*.34;
-
-  data.body.position.y=
-   .82+Math.abs(Math.sin(data.walk))*.025;
-
- }else{
-
-  for(const part of [
-   ...data.legs,
-   ...data.arms
-  ])part.rotation.x*=.82;
-
-  data.body.position.y=
-   .82+Math.sin(time*2+n.x)*.006;
-
-  data.head.rotation.y=
-   Math.sin(time*.65+n.y)*.16;
-
-  if(dist(n,player)<2.1){
-
-   const target=Math.atan2(
-    player.x-n.x,
-    player.y-n.y
-   );
-
-   const diff=Math.atan2(
-    Math.sin(target-g.rotation.y),
-    Math.cos(target-g.rotation.y)
-   );
-
-   g.rotation.y+=diff*.08;
-  }
- }
-
- g.position.x=n.x;
- g.position.z=n.y;
-
- data.lastX=n.x;
- data.lastY=n.y;
-}
-
-// ------------------------------------------------
-// Новый графический рендер
-// ------------------------------------------------
-
-const daylightColor=new T.Color(0x98b4bf);
-const nightColor=new T.Color(0x101929);
-
-const blueTop=new T.Color(0x3971ae);
-const blueBottom=new T.Color(0xbfd9e5);
-
-const nightTop=new T.Color(0x071025);
-const nightBottom=new T.Color(0x243955);
-
-scene.fog=new T.FogExp2(0x9aafb2,.016);
-
-let last3D=performance.now();
-
-let lightTimer=0;
-let lastFilter="";
-
-const oldRender=render;
-
-render=function(){
-
- try{
-
-  const now=performance.now();
-  const dt=Math.min(.05,(now-last3D)/1000);
-
-  last3D=now;
-
-  canvas.style.opacity="0";
-  renderer.domElement.style.display="block";
-
-  quality.style.display=playing?"block":"none";
-
-  // Положение камеры
-
-  const walkMotion=Math.sin(bob)*.025;
-
-  let intoxication=0;
-
-  if(drug>0&&drugType===0){
-   intoxication=Math.sin(time*1.8)*.045;
-  }
-
-  camera.position.set(
-   player.x,
-   1.62+walkMotion+intoxication,
-   player.y
-  );
-
-  camera.rotation.y=-player.a-Math.PI/2;
-
-  camera.rotation.x=pitch+
-   (drug>0&&drugType===0?
-    Math.sin(time*1.2)*.018:0);
-
-  camera.rotation.z=
-   (drug>0&&drugType===0?
-    Math.sin(time*1.65)*.045:0)+
-   (player.mind<25?
-    Math.sin(time*1.45)*.018:0);
-
-  let targetFov=
-   (running||keys.ShiftLeft)?80:74;
-
-  if(drug>0&&drugType===1){
-   targetFov+=7;
-  }
-
-  if(drug>0&&drugType===2){
-   targetFov+=Math.sin(time*2)*3;
-  }
-
-  camera.fov+=(targetFov-camera.fov)*.08;
-  camera.updateProjectionMatrix();
-
-  // Солнце и ночь
-
-  const sunAngle=(hour-6)/24*Math.PI*2;
-
-  const daylight=clamp(
-   Math.sin(sunAngle)*1.25+.12,
-   0,1
-  );
-
-  sun.position.set(
-   24+Math.cos(sunAngle)*32,
-   9+Math.max(0,Math.sin(sunAngle))*34,
-   -8
-  );
-
-  sun.intensity=.045+daylight*2.05;
-
-  sun.color.set(
-   hour<8||hour>18?
-    0xffc388:
-    0xffeee0
-  );
-
-  hemi.intensity=.31+daylight*.78;
-
-  sky.position.copy(camera.position);
-
-  skyUniforms.topColor.value
-   .copy(nightTop)
-   .lerp(blueTop,daylight);
-
-  skyUniforms.bottomColor.value
-   .copy(nightBottom)
-   .lerp(blueBottom,daylight);
-
-  scene.fog.color
-   .copy(nightColor)
-   .lerp(daylightColor,daylight);
-
-  scene.fog.density=
-   player.x>30?
-    .013+(1-daylight)*.023:
-    .014;
-
-  cloudMaterial.opacity=.06+daylight*.63;
-
-  // Облака
-
-  for(const cloud of clouds){
-
-   cloud.position.x+=dt*.17;
-
-   if(cloud.position.x>75){
-    cloud.position.x=-25;
-   }
-
-   cloud.visible=qualityLevel>0;
-  }
-
-  // Деревья
-
-  for(const tree of trees3D){
-
-   tree.crown.rotation.z=
-    Math.sin(time*.8+tree.offset)*.026;
-
-   tree.crown.rotation.x=
-    Math.sin(time*.57+tree.offset)*.019;
-  }
-
-  // Уличные фонари
-
-  for(const light of outdoorLights){
-
-   const wp=new T.Vector3();
-
-   light.getWorldPosition(wp);
-
-   const d=Math.hypot(
-    wp.x-player.x,
-    wp.z-player.y
-   );
-
-   light.visible=
-    qualityLevel>0&&d<13;
-
-   light.intensity=(1-daylight)*2.25;
-  }
-
-  // Лампы в больнице
-
-  lightTimer-=dt;
-
-  if(lightTimer<=0){
-
-   lightTimer=.22;
-
-   const sorted=ceilingLights
-    .slice()
-    .sort((a,b)=>
-     Math.hypot(
-      a.x-player.x,a.z-player.y
-     )-
-     Math.hypot(
-      b.x-player.x,b.z-player.y
-     )
+function attack(attacker,defender) {
+    const a = states[attacker];
+    const b = states[defender];
+
+    if (!a || !b) return;
+    if (a.owner !== attacker || b.owner !== defender) return;
+    if (!atWar(attacker,defender)) return;
+    if (!neighborsOf(attacker).includes(defender)) return;
+
+    if (a.cooldown > 0) {
+        if (attacker === player) {
+            notify("Армия восстанавливается после операции.");
+        }
+        return;
+    }
+
+    if (a.army < 3 || a.equipment < 25) {
+        if (attacker === player) {
+            notify("Нужно минимум 3 дивизии и 25 единиц вооружения.");
+        }
+        return;
+    }
+
+    a.equipment -= 25;
+    a.cooldown = 6;
+
+    const attackScore =
+        combatPower(attacker) * (.8 + Math.random() * .4);
+
+    const defenseScore =
+        combatPower(defender,true) * (.8 + Math.random() * .4);
+
+    const won = attackScore > defenseScore;
+
+    const attackerLoss = Math.min(
+        a.army - 1,
+        Math.max(1,Math.round(b.army * (won ? .08 : .20)))
     );
 
-   localLights.forEach((light,i)=>{
-
-    const p=sorted[i];
-
-    light.position.set(
-     p.x,2.92,p.z
+    const defenderLoss = Math.min(
+        b.army,
+        Math.max(1,Math.round(a.army * (won ? .25 : .10)))
     );
 
-    light.visible=
-     player.x<32&&
-     i<(qualityLevel===0?1:
-      qualityLevel===1?2:4);
-   });
-  }
+    a.army -= attackerLoss;
+    b.army -= defenderLoss;
 
-  let power=1;
+    if (won) {
+        b.stability = Math.max(10,b.stability - 9);
+    } else {
+        a.stability = Math.max(10,a.stability - 4);
+    }
 
-  if(flicker>0){
-   power=Math.sin(time*42)>.1?.12:1.2;
-  }
+    if (attacker === player || defender === player) {
+        const successfulForPlayer =
+            attacker === player ? won : !won;
 
-  fluorescentMaterial.emissiveIntensity=
-   2.1*power;
+        addLog(
+            `${nations[attacker].name} — ${nations[defender].name}: ` +
+            `потери ${attackerLoss}/${defenderLoss} див.`,
+            successfulForPlayer ? "green" : "red"
+        );
+    }
 
-  for(const light of localLights){
+    if (b.army <= 0 || (won && b.army <= 2)) {
+        conquer(attacker,defender);
+    }
 
-   light.intensity=
-    (qualityLevel===0?1.65:1.18)*power;
-  }
+    checkVictory();
 
-  renderer.toneMappingExposure=
-   (1.06+daylight*.09)*
-   (flicker>0?.8+power*.2:1);
+    if (gameStarted) refresh();
+}
 
-  // Предметы
+function conquer(attacker,defender) {
+    const a = states[attacker];
+    const b = states[defender];
 
-  for(const o of objects){
+    ownedTerritories(defender).forEach(id => {
+        states[id].owner = attacker;
+    });
 
-   const g=models.get(o);
+    a.money += Math.floor(b.money * .35);
+    a.equipment += Math.floor(b.equipment * .3);
+    a.stability = Math.min(100,a.stability + 5);
 
-   if(!g)continue;
+    b.army = 0;
+    b.wars = [];
+    b.pacts = {};
 
-   g.visible=!o.removed;
+    available.forEach(id => {
+        states[id].wars = states[id].wars.filter(x => x !== defender);
+        delete states[id].pacts[defender];
+    });
 
-   if(!g.visible)continue;
+    addLog(
+        `${nations[attacker].name} получает контроль над ` +
+        `территорией: ${nations[defender].name}.`,
+        attacker === player ? "green" : "gold"
+    );
 
-   const distance=dist(player,o);
+    if (attacker === player) {
+        notify("Победа! Территория присоединена.");
+    }
+}
 
-   if(qualityLevel===0&&distance>16){
-    g.visible=false;
-   }
+// ======================================================
+// ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ
+// ======================================================
 
-   if(o.kind==="tape"){
+function runAI() {
+    for (const id of independentStates()) {
+        if (id === player || states[id].owner !== id) continue;
 
-    g.rotation.y=time*.85;
+        const s = states[id];
 
-    g.position.y=
-     Math.sin(time*2.5)*.045;
-   }
-  }
+        if (Math.random() < .4 && s.money > 420) {
+            buildFactory(id);
+        }
 
-  // NPC
+        if (Math.random() < .55) {
+            recruit(id);
+        }
 
-  for(const n of npcs){
+        if (s.science >= 120 && Math.random() < .5) {
+            const technologies = [
+                "attackTech",
+                "defenseTech",
+                "industryTech"
+            ];
 
-   const g=models.get(n);
+            research(
+                technologies[Math.floor(Math.random() * 3)],
+                id
+            );
+        }
 
-   g.visible=
-    dist(n,player)<
-    (qualityLevel===0?13:26);
+        const neighbors = neighborsOf(id);
 
-   if(g.visible)animateHuman(n,g);
-  }
+        if (day > 20 && s.wars.length === 0 && Math.random() < .13) {
+            const targets = neighbors.filter(target =>
+                !hasPact(id,target) &&
+                states[target].owner === target &&
+                combatPower(id) > combatPower(target,true) * 1.05
+            );
 
-  // Странные события
+            if (targets.length) {
+                targets.sort((a,b) =>
+                    combatPower(a,true) - combatPower(b,true)
+                );
 
-  apparition.visible=!!ghost;
+                declareWar(id,targets[0]);
+            }
+        }
 
-  if(ghost){
+        const enemies = s.wars.filter(target =>
+            neighbors.includes(target) &&
+            states[target].owner === target
+        );
 
-   apparition.position.set(
-    ghost.x,0,ghost.y
-   );
+        if (enemies.length && s.cooldown === 0) {
+            const target =
+                enemies[Math.floor(Math.random() * enemies.length)];
 
-   apparition.rotation.y=Math.atan2(
-    player.x-ghost.x,
-    player.y-ghost.y
-   );
-  }
+            if (Math.random() < .68) {
+                attack(id,target);
+            }
+        }
 
-  // Цветокоррекция
+        if (gameEnded) return;
+    }
+}
 
-  let filter=
-   "contrast(1.06) saturate(.94)";
+// ======================================================
+// СЛУЧАЙНЫЕ СОБЫТИЯ
+// ======================================================
 
-  if(drug>0){
+function randomEvent() {
+    if (gameEnded) return;
 
-   if(drugType===0){
+    const s = states[player];
 
-    filter=
-     "contrast(1.08) "+
-     "saturate(.6) "+
-     "hue-rotate(26deg) "+
-     "blur(1.2px)";
-   }
+    const events = [
+        () => {
+            s.money += 180;
+            addLog("Рост экономики. Казна получила 180 средств.","green");
+        },
+        () => {
+            s.equipment += 120;
+            addLog("Заводы перевыполнили производственный план.","green");
+        },
+        () => {
+            s.stability = Math.max(10,s.stability - 6);
+            addLog("Внутренние протесты снизили стабильность.","red");
+        },
+        () => {
+            s.science += 70;
+            addLog("Научный прорыв! Получено 70 очков науки.","green");
+        },
+        () => {
+            s.manpower += 65;
+            addLog("В армию прибыли добровольцы.","green");
+        },
+        () => {
+            s.money = Math.max(0,s.money - 120);
+            addLog("Экономический кризис. Потеряно 120 средств.","red");
+        }
+    ];
 
-   if(drugType===1){
+    events[Math.floor(Math.random() * events.length)]();
+}
 
-    filter=
-     "brightness(1.12) "+
-     "saturate(1.28) "+
-     "contrast(1.04)";
-   }
+// ======================================================
+// ИНТЕРФЕЙС
+// ======================================================
 
-   if(drugType===2){
+function updateUI() {
+    if (!gameStarted) return;
 
-    filter=
-     "saturate(2.3) "+
-     "contrast(1.12) "+
-     "hue-rotate("+
-     Math.round(
-      Math.sin(time*.8)*35
-     )+"deg)";
-   }
+    const s = states[player];
+    const n = nations[player];
 
-  }else if(diagnosis===1){
+    $("flag").textContent = n.flag;
+    $("nationName").textContent = n.name;
+    $("date").textContent = formattedDate();
 
-   filter+=
-    " hue-rotate("+
-    Math.round(
-     Math.sin(time*.45)*9
-    )+"deg)";
+    const resources = [
+        ["Казна",Math.floor(s.money),"◆"],
+        ["Резервы",Math.floor(s.manpower) + "к","♟"],
+        ["Заводы",totalFactories(player),"⚙"],
+        ["Оружие",Math.floor(s.equipment),"▣"],
+        ["Дивизии",s.army,"⚔"],
+        ["Наука",Math.floor(s.science),"⚛"],
+        ["Стабильность",s.stability + "%","★"]
+    ];
 
-  }else if(
-   diagnosis===2&&
-   Math.sin(time*.23)>.9
-  ){
+    $("resources").innerHTML = resources.map(r => `
+        <div class="resource">
+            <small>${r[0]}</small>
+            <strong>${r[2]} ${r[1]}</strong>
+        </div>
+    `).join("");
 
-   filter+=" blur(.8px)";
-  }
+    if (currentPanel) renderPanel();
 
-  if(player.mind<22){
-   filter+=" saturate(.6)";
-  }
+    if (selectedTerritory !== null) {
+        renderCountryPanel();
+    }
+}
 
-  if(filter!==lastFilter){
+function refresh() {
+    updateUI();
+    renderMap();
+}
 
-   renderer.domElement.style.filter=filter;
-   lastFilter=filter;
-  }
+function openPanel(type) {
+    if (!gameStarted) return;
 
-  renderer.render(scene,camera);
+    if (currentPanel === type) {
+        closePanel();
+        return;
+    }
 
- }catch(error){
+    currentPanel = type;
 
-  console.error(error);
+    $("panel").style.display = "block";
+    $("log").style.display = "none";
 
-  renderer.domElement.style.display="none";
+    renderPanel();
+}
 
-  canvas.style.opacity="1";
+function closePanel() {
+    currentPanel = null;
 
-  quality.style.display="none";
+    $("panel").style.display = "none";
+    $("log").style.display = "block";
+}
 
-  render=oldRender;
+function stat(label,value) {
+    return `<div class="stat">
+        <span>${label}</span><b>${value}</b>
+    </div>`;
+}
 
-  oldRender();
- }
-};
+function renderPanel() {
+    const s = states[player];
+    const n = nations[player];
 
-// Восстановление WebGL
+    let title = "";
+    let html = "";
 
-renderer.domElement.addEventListener(
- "webglcontextlost",
- e=>{
+    if (currentPanel === "state") {
+        title = "ГОСУДАРСТВО";
 
-  e.preventDefault();
+        html = `
+            <div class="card">
+                <h3>${n.flag} ${n.name}</h3>
 
-  say(
-   "Видеосистема перегружена. Попробуйте уменьшить качество.",
-   5
-  );
- }
-);
+                ${stat("Территории",ownedTerritories(player).length)}
+                ${stat("Стабильность",s.stability + "%")}
+                ${stat("Войны",s.wars.length)}
+                ${stat("Заводы",totalFactories(player))}
+                ${stat("Оборона",s.defense + "/5")}
+            </div>
 
-})();
+            <div class="card">
+                <h3>Цель кампании</h3>
+
+                <p>Объедините под своей властью 15 территорий.</p>
+
+                ${stat("Прогресс",
+                    ownedTerritories(player).length + " / 15")}
+            </div>
+
+            <div class="card">
+                <h3>Мобилизация</h3>
+                <p>+100 тыс. резервистов.<br>
+                Стоимость: 100 средств и 12% стабильности.</p>
+
+                <button onclick="mobilize()">Провести мобилизацию</button>
+            </div>
+        `;
+    }
+
+    if (currentPanel === "army") {
+        title = "СУХОПУТНЫЕ ВОЙСКА";
+
+        html = `
+            <div class="card">
+                <h3>Генеральный штаб</h3>
+
+                ${stat("Дивизии",s.army)}
+                ${stat("Вооружение",Math.floor(s.equipment))}
+                ${stat("Боевая мощь",combatPower(player).toFixed(1))}
+                ${stat("Оборона",combatPower(player,true).toFixed(1))}
+                ${stat("Подготовка",s.cooldown + " дн.")}
+            </div>
+
+            <div class="card">
+                <h3>Пехотные дивизии</h3>
+                <p>
+                    Формирование двух дивизий.<br>
+                    60 средств • 75 оружия • 20 тыс. человек
+                </p>
+
+                <button class="success" onclick="recruit()">
+                    Сформировать 2 дивизии
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>Оборонительные сооружения</h3>
+                <p>Каждый уровень увеличивает защиту на 10%.</p>
+
+                ${stat("Уровень",s.defense + "/5")}
+
+                <button onclick="buildDefense()"
+                    ${s.defense >= 5 ? "disabled" : ""}>
+                    Улучшить — 200 ◆ / 80 ▣
+                </button>
+            </div>
+        `;
+    }
+
+    if (currentPanel === "industry") {
+        title = "ПРОМЫШЛЕННОСТЬ";
+
+        const f = totalFactories(player);
+        const multiplier = 1 + s.industryTech * .15;
+
+        html = `
+            <div class="card">
+                <h3>Экономика</h3>
+
+                ${stat("Предприятия",f)}
+                ${stat("Доход в день",
+                    "+" + ((f * .85 + 2) * multiplier).toFixed(1))}
+                ${stat("Оружие в день",
+                    "+" + (f * .55 * multiplier).toFixed(1))}
+                ${stat("Наука в день",
+                    "+" + (1 + f * .08).toFixed(1))}
+            </div>
+
+            <div class="card">
+                <h3>Промышленный комплекс</h3>
+
+                <p>
+                    Увеличивает ежедневный доход,
+                    производство вооружения и темпы исследований.
+                </p>
+
+                <button onclick="buildFactory()">
+                    Построить завод — ${180 + f * 8} ◆
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>Подконтрольные территории</h3>
+
+                ${ownedTerritories(player).map(id =>
+                    stat(nations[id].name,states[id].factories + " ⚙")
+                ).join("")}
+            </div>
+        `;
+    }
+
+    if (currentPanel === "research") {
+        title = "ИССЛЕДОВАНИЯ";
+
+        const techs = [
+            ["attackTech","Вооружение","+15% к атаке"],
+            ["defenseTech","Военная доктрина","+15% к защите"],
+            ["industryTech","Промышленные технологии","+15% к производству"]
+        ];
+
+        html = `
+            <div class="card">
+                ${stat("Очки науки",Math.floor(s.science))}
+            </div>
+        `;
+
+        techs.forEach(([key,name,description]) => {
+            const level = s[key];
+            const cost = 100 + level * 80;
+
+            html += `
+                <div class="card">
+                    <h3>${name}</h3>
+                    <p>${description} за уровень</p>
+
+                    ${stat("Уровень",level + " / 5")}
+
+                    <div style="display:flex;gap:4px;margin:10px 0">
+                        ${Array.from({length:5},(_,i) => `
+                            <div style="
+                                flex:1;
+                                height:7px;
+                                background:${i < level ? "#a6b77b" : "#39413d"}
+                            "></div>
+                        `).join("")}
+                    </div>
+
+                    <button onclick="research('${key}')"
+                        ${level >= 5 ? "disabled" : ""}>
+                        ${level >= 5
+                            ? "Полностью изучено"
+                            : "Изучить — " + cost + " ⚛ / 60 ◆"}
+                    </button>
+                </div>
+            `;
+        });
+    }
+
+    if (currentPanel === "diplomacy") {
+        title = "ДИПЛОМАТИЯ";
+
+        html = `
+            <div class="card">
+                <h3>Внешняя политика</h3>
+
+                ${stat("Соседние державы",neighborsOf(player).length)}
+                ${stat("Текущие войны",s.wars.length)}
+                ${stat("Пакты",
+                    independentStates().filter(id =>
+                        hasPact(player,id)
+                    ).length)}
+            </div>
+        `;
+
+        neighborsOf(player).forEach(id => {
+            const country = nations[id];
+
+            const status = atWar(player,id)
+                ? '<span class="red">Война</span>'
+                : hasPact(player,id)
+                    ? '<span class="green">Пакт</span>'
+                    : 'Нейтралитет';
+
+            html += `
+                <div class="card">
+                    <h3>${country.flag} ${country.name}</h3>
+
+                    ${stat("Отношения",status)}
+                    ${stat("Дивизии",states[id].army)}
+
+                    <button onclick="selectTerritory(${id})">
+                        Переговоры
+                    </button>
+                </div>
+            `;
+        });
+    }
+
+    if (currentPanel === "settings") {
+        title = "МЕНЮ ИГРЫ";
+
+        html = `
+            <div class="card">
+                <h3>Управление</h3>
+
+                <button onclick="saveGame()">Сохранить игру</button>
+                <button onclick="loadGame()">Загрузить игру</button>
+                <button onclick="setSpeed(0)">Поставить на паузу</button>
+                <button onclick="toggleMusic()">Музыка: ${
+                    musicEnabled ? "Вкл." : "Выкл."
+                }</button>
+
+                <button onclick="location.reload()">
+                    Главное меню
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>Горячие клавиши</h3>
+                <p>
+                    Пробел — пауза<br>
+                    1, 2, 3, 5 — скорость<br>
+                    Esc — закрыть окна<br>
+                    M — музыка<br>
+                    S — сохранить
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>IRON FRONT</h3>
+                <p>
+                    Версия 0.1<br>
+                    Сценарий: Европа 2036<br>
+                    Геоданные: Natural Earth / World Atlas<br>
+                    Графика карты: D3.js
+                </p>
+            </div>
+        `;
+    }
+
+    $("panel").innerHTML = `
+        <div class="panel-header">
+            <h2>${title}</h2>
+            <button class="close" onclick="closePanel()">✕</button>
+        </div>
+
+        <div class="panel-body">${html}</div>
+    `;
+}
+
+// ======================================================
+// ВЫБОР СТРАНЫ НА КАРТЕ
+// ======================================================
+
+function selectTerritory(id) {
+    if (!gameStarted || !states[id]) return;
+
+    selectedTerritory = id;
+    $("countryPanel").style.display = "block";
+
+    renderCountryPanel();
+    renderMap();
+}
+
+function closeCountry() {
+    selectedTerritory = null;
+    $("countryPanel").style.display = "none";
+
+    renderMap();
+}
+
+function renderCountryPanel() {
+    const id = selectedTerritory;
+
+    if (id === null) return;
+
+    const territory = states[id];
+    const owner = territory.owner;
+
+    const n = nations[owner];
+    const s = states[owner];
+
+    const own = owner === player;
+    const war = atWar(player,owner);
+    const pact = hasPact(player,owner);
+    const adjacent = neighborsOf(player).includes(owner);
+
+    let actions = "";
+
+    if (own) {
+        actions = `
+            <div class="card">
+                <h3 class="green">Ваша территория</h3>
+
+                <p>Население и предприятия территории работают
+                на экономику вашей державы.</p>
+            </div>
+
+            <button onclick="openPanel('industry')">
+                Промышленность
+            </button>
+
+            <button onclick="openPanel('army')">
+                Управление армией
+            </button>
+        `;
+    } else if (war) {
+        actions = `
+            <div class="card">
+                <h3 style="color:#d87565">Состояние войны</h3>
+
+                ${stat("Ваша атака",combatPower(player).toFixed(1))}
+                ${stat("Их защита",combatPower(owner,true).toFixed(1))}
+
+                <p>
+                    Стоимость операции: 25 оружия.<br>
+                    Восстановление армии: 6 дней.
+                </p>
+            </div>
+
+            <button class="danger"
+                onclick="attack(player,${owner})"
+                ${!adjacent || states[player].cooldown > 0
+                    ? "disabled" : ""}>
+                ${states[player].cooldown > 0
+                    ? "Подготовка: " + states[player].cooldown + " дн."
+                    : "Начать наступление"}
+            </button>
+
+            <button onclick="makePeace(${owner})">
+                Заключить мир — 200 ◆
+            </button>
+        `;
+    } else {
+        actions = `
+            <div class="card">
+                <h3>${pact ? "Пакт о ненападении" : "Нейтралитет"}</h3>
+
+                <p>
+                    ${pact
+                        ? "Осталось дней: " + (states[player].pacts[owner] - day)
+                        : adjacent
+                            ? "Доступно направление для наступления."
+                            : "Нет общей границы или морского маршрута."}
+                </p>
+            </div>
+
+            <button class="danger"
+                onclick="declareWar(player,${owner})"
+                ${pact || !adjacent ? "disabled" : ""}>
+                Объявить войну
+            </button>
+
+            <button onclick="proposePact(${owner})"
+                ${pact ? "disabled" : ""}>
+                Пакт на 180 дней — 120 ◆
+            </button>
+        `;
+    }
+
+    $("countryPanel").innerHTML = `
+        <div class="panel-header">
+            <h2>${n.flag} ${n.name}</h2>
+            <button class="close" onclick="closeCountry()">✕</button>
+        </div>
+
+        <div class="panel-body">
+
+            <div class="card">
+                <h3>${nations[id].name}</h3>
+
+                ${stat("Владелец",n.name)}
+                ${stat("Дивизии",s.army)}
+                ${stat("Заводы державы",totalFactories(owner))}
+                ${stat("Стабильность",s.stability + "%")}
+                ${stat("Территории",ownedTerritories(owner).length)}
+                ${stat("Уровень обороны",s.defense)}
+            </div>
+
+            ${actions}
+
+        </div>
+    `;
+}
+
+// ======================================================
+// СОХРАНЕНИЕ И ЗАГРУЗКА
+// ======================================================
+
+function saveGame(silent = false) {
+    if (!gameStarted) return;
+
+    try {
+        const data = {
+            version:1,
+            states,
+            player,
+            day,
+            logs,
+            mapMode
+        };
+
+        localStorage.setItem(
+            "iron_front_save_v1",
+            JSON.stringify(data)
+        );
+
+        if (!silent) {
+            notify("Игра успешно сохранена.");
+        }
+    } catch (error) {
+        if (!silent) notify("Не удалось сохранить игру.");
+    }
+}
+
+function loadGame() {
+    if (!mapReady) return;
+
+    try {
+        const raw = localStorage.getItem("iron_front_save_v1");
+
+        if (!raw) {
+            alert("Сохранение не найдено.");
+            return;
+        }
+
+        const data = JSON.parse(raw);
+
+        if (data.version !== 1 || !data.states ||
+            !available.includes(data.player) ||
+            !available.every(id => data.states[id])) {
+            throw new Error("Несовместимое сохранение");
+        }
+
+        clearInterval(timer);
+
+        states = data.states;
+        player = data.player;
+        day = data.day;
+        logs = data.logs || [];
+        mapMode = data.mapMode || 0;
+
+        gameStarted = true;
+        gameEnded = false;
+
+        $("menu").style.display = "none";
+        $("endScreen").style.display = "none";
+
+        selectedTerritory = null;
+        $("countryPanel").style.display = "none";
+
+        closePanel();
+
+        $("mapMode").textContent = [
+            "Политическая карта",
+            "Дипломатия",
+            "Военная мощь"
+        ][mapMode];
+
+        addLog("Сохранение загружено.","gold");
+
+        playMusic();
+        refresh();
+        setSpeed(0);
+
+        checkVictory();
+
+    } catch (error) {
+        alert("Не удалось загрузить сохранение.");
+    }
+}
+
+// ======================================================
+// ПОБЕДА И ПОРАЖЕНИЕ
+// ======================================================
+
+function checkVictory() {
+    if (gameEnded || !gameStarted) return;
+
+    if (states[player].owner !== player) {
+        endGame(
+            "ПОРАЖЕНИЕ",
+            "Ваше государство капитулировало. Кампания завершена."
+        );
+        return;
+    }
+
+    if (ownedTerritories(player).length >= 15) {
+        endGame(
+            "ПОБЕДА",
+            "Вы создали величайшую державу Европы и выполнили цель кампании."
+        );
+    }
+}
+
+function endGame(title,text) {
+    setSpeed(0);
+
+    gameEnded = true;
+
+    $("endTitle").textContent = title;
+    $("endText").textContent = text;
+
+    $("endScreen").style.display = "flex";
+}
+
+// ======================================================
+// ГОРЯЧИЕ КЛАВИШИ
+// ======================================================
+
+document.addEventListener("keydown",event => {
+    if (!gameStarted || gameEnded) return;
+
+    if (event.code === "Space") {
+        event.preventDefault();
+        setSpeed(speed === 0 ? 1 : 0);
+    }
+
+    if (["1","2","3","5"].includes(event.key)) {
+        setSpeed(Number(event.key));
+    }
+
+    if (event.code === "Escape") {
+        closePanel();
+        closeCountry();
+    }
+
+    if (event.code === "KeyM") toggleMusic();
+    if (event.code === "KeyS" && !event.ctrlKey) saveGame();
+});
+
+initializeMap();
 </script>
+
+</body>
+</html>
