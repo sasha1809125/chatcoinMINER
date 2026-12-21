@@ -3,57 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport"
-content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#060e19">
-<title>Линия фронта 0.3 — Звёздное командование</title>
+ content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070e19">
+<title>Линия фронта 0.4 — Планетарная война</title>
 
 <style>
 :root{
  --bg:#050b14;
- --panel:#0a1726;
- --border:#233e55;
- --blue:#51ceff;
- --red:#ff6278;
- --gold:#ffcb70;
- --green:#60e7b4;
- --muted:#89a5bc;
- --text:#e0edf9;
+ --panel:#0b1828;
+ --border:#24435c;
+ --blue:#57d2ff;
+ --red:#ff6679;
+ --gold:#ffd078;
+ --green:#59e4b0;
+ --text:#e2effb;
+ --muted:#8ca8bf;
 }
 *{box-sizing:border-box}
 body{
- margin:0;
- background:var(--bg);
- color:var(--text);
+ margin:0;background:var(--bg);color:var(--text);
  font-family:Segoe UI,Arial,sans-serif;
  min-height:100dvh;
 }
-button{
- color:var(--text);
- background:#10263b;
- border:1px solid #2b4f6b;
- border-radius:6px;
- padding:11px 13px;
- cursor:pointer;
- font:inherit;
- font-size:13px;
- touch-action:manipulation;
- transition:background .15s,border-color .15s;
+button,select{
+ background:#10283e;color:var(--text);
+ border:1px solid #31536e;border-radius:7px;
+ padding:12px 15px;font:inherit;font-size:13px;
+ cursor:pointer;touch-action:manipulation;
+ min-height:42px;
 }
-button:hover{background:#193d58;border-color:var(--blue)}
+button:hover{border-color:var(--blue);background:#1a405e}
 button:active{transform:scale(.97)}
 button:disabled{opacity:.35;cursor:default}
 button.primary{
- background:#087ca6;
- border-color:#4ed5ff;
- font-weight:700;
- color:white;
+ background:#087fa9;border-color:#52d1ff;
+ color:white;font-weight:700;
 }
 button.active{
- color:var(--gold);
- border-color:var(--gold);
- background:#3a3020;
+ border-color:var(--gold);color:var(--gold);
+ background:#382d1c;
 }
-button.small{padding:8px 11px;font-size:12px}
+button.small{padding:8px 12px;min-height:36px;font-size:12px}
 button.danger{color:var(--red)}
 button.wide{width:100%}
 h1,h2,h3,p{margin:0}
@@ -65,567 +55,379 @@ h1,h2,h3,p{margin:0}
 .muted{color:var(--muted)}
 .mono{font-family:Consolas,monospace}
 .eyebrow{
- font-size:10px;
- color:var(--blue);
- letter-spacing:3px;
- font-weight:700;
+ font-size:10px;color:var(--blue);
+ letter-spacing:3px;font-weight:700;
 }
 #menu{
- min-height:100dvh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:35px 16px;
+ min-height:100dvh;display:flex;align-items:center;
+ justify-content:center;padding:30px 16px;
  background:
- radial-gradient(ellipse at 30% 25%,#153953,transparent 65%),
+ radial-gradient(ellipse at 30% 25%,#173a56,transparent 65%),
  repeating-linear-gradient(90deg,#ffffff03 0 1px,transparent 1px 45px),
  repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 45px);
 }
-.menuInner{width:min(100%,900px)}
+.menuInner{width:min(900px,100%)}
 .logo{
- font-size:clamp(35px,7vw,75px);
- line-height:1.05;
- font-weight:900;
- letter-spacing:2px;
- text-shadow:0 0 40px #4acaff33;
- margin:14px 0;
+ font-weight:900;font-size:clamp(35px,7vw,76px);
+ line-height:1.04;margin:15px 0;
+ text-shadow:0 0 40px #51d1ff35;
 }
-.subtitle{
- font-size:15px;
- color:#91afc6;
- line-height:1.6;
- max-width:650px;
-}
-.menuButtons{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
-.missionGrid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
+.subtitle{color:#9ebacf;line-height:1.7;font-size:15px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.menuButtons{margin:20px 0}
+.missions{
+ display:grid;grid-template-columns:1fr 1fr;gap:11px;
 }
 .mission{
- text-align:left;
- padding:19px;
- background:#0b1a2be8;
- min-height:150px;
+ text-align:left;min-height:145px;
+ background:#0a1929ed;padding:18px;
 }
 .mission:last-child{grid-column:1/-1}
-.mission strong{
- display:block;
- font-size:20px;
- margin:10px 0;
-}
-.mission p{font-size:13px;color:#9db6ca;line-height:1.55}
+.mission strong{display:block;font-size:19px;margin:9px 0}
+.mission p{color:#96b1c7;font-size:13px;line-height:1.5}
 .missionTop{display:flex;justify-content:space-between;font-size:11px}
 .version{
- text-align:center;
- margin-top:25px;
- font-size:11px;
- color:#56768f;
- letter-spacing:2px;
+ text-align:center;letter-spacing:2px;
+ margin-top:25px;color:#58738b;font-size:11px;
 }
-#game{max-width:1850px;margin:auto;padding:10px}
+#game{max-width:1900px;margin:auto;padding:10px}
 header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- background:var(--panel);
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;background:var(--panel);
  border:1px solid var(--border);
- border-radius:8px 8px 0 0;
- padding:13px 16px;
+ padding:13px 16px;border-radius:9px 9px 0 0;
 }
 header h2{font-size:19px;margin-top:5px}
-.headerButtons{
- display:flex;
- gap:7px;
- align-items:center;
- flex-wrap:wrap;
-}
-#turnText{font-size:21px;color:var(--blue);white-space:nowrap}
+#turn{font-size:21px;color:var(--blue);white-space:nowrap}
 .stats{
- display:flex;
- justify-content:space-between;
- flex-wrap:wrap;
- gap:10px;
- border:1px solid var(--border);
- border-top:0;
- background:#091321;
- padding:11px 15px;
- font-size:13px;
+ padding:12px 15px;display:flex;
+ justify-content:space-between;gap:10px;flex-wrap:wrap;
+ font-size:13px;background:#091321;
+ border:1px solid var(--border);border-top:0;
 }
 .stats b{margin-left:4px}
-.workspace{
- display:grid;
- grid-template-columns:minmax(0,1fr) 320px;
- gap:10px;
- margin-top:10px;
+.layout{
+ display:grid;grid-template-columns:minmax(0,1fr) 335px;
+ gap:10px;margin-top:10px;
 }
-.mainColumn{min-width:0}
+.left{min-width:0}
 .mapFrame{
- position:relative;
  border:1px solid var(--border);
- background:#040b14;
- border-radius:8px;
- overflow:hidden;
+ border-radius:9px;overflow:hidden;
+ position:relative;background:#040c17;
 }
+.mapHeader{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:6px;
+ padding:10px;background:#0b1b2c;
+ flex-wrap:wrap;
+}
+#mapTitle{font-size:13px;color:var(--blue);font-weight:bold}
 #map{
- width:100%;
- height:clamp(420px,65vh,870px);
- display:block;
- touch-action:none;
- user-select:none;
- cursor:grab;
+ width:100%;height:clamp(430px,68vh,900px);
+ display:block;touch-action:none;
+ cursor:grab;user-select:none;
 }
 #map:active{cursor:grabbing}
-.mapTop{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:5px;
- background:#0a1929;
- padding:9px 12px;
- color:#89a9c2;
- font-size:11px;
- letter-spacing:1px;
+.tools{
+ position:absolute;right:10px;top:72px;
+ display:flex;flex-direction:column;gap:6px;z-index:4;
 }
-#phaseName{color:var(--green)}
-.mapTools{
- position:absolute;
- top:51px;
- right:10px;
- z-index:3;
- display:flex;
- flex-direction:column;
- gap:6px;
+.tools button{
+ width:43px;height:43px;padding:0;
+ background:#0c2239ed;font-size:20px;
 }
-.mapTools button{
- background:#0b2036e8;
- padding:0;
- width:39px;
- height:39px;
- font-size:19px;
+#zoom{
+ font-size:11px;color:#8ec7ed;text-align:center;
+ background:#07192ad9;padding:5px;border-radius:4px;
 }
-#zoomText{
- color:#91bad8;
- font-size:11px;
- text-align:center;
- background:#071728cc;
- padding:4px;
- border-radius:4px;
+#battleBar{
+ position:absolute;left:10px;right:10px;bottom:85px;
+ background:#061422ee;border:1px solid #426983;
+ border-radius:8px;padding:10px;
+ display:flex;align-items:center;gap:8px;
+ flex-wrap:wrap;z-index:5;
 }
-#battleControls{
- position:absolute;
- bottom:50px;
- right:10px;
- left:10px;
- display:flex;
- flex-wrap:wrap;
- gap:6px;
- align-items:center;
- background:#061525eb;
- border:1px solid #3a637d;
- padding:9px;
- border-radius:7px;
-}
-#battleControls button{font-size:12px;padding:9px}
-#battleStatus{flex:1;min-width:120px;font-size:12px;color:var(--gold)}
-#progress{
- height:4px;
- background:#102a40;
-}
-#progressFill{
- width:0;
- height:100%;
- background:var(--blue);
- box-shadow:0 0 10px var(--blue);
-}
+#battleText{flex:1;min-width:150px;color:var(--gold);font-size:13px}
+#battleBar button{padding:9px 12px;font-size:12px}
+#progress{height:4px;background:#142e45}
+#progressFill{height:100%;width:0;background:var(--blue)}
 #hint{
- min-height:44px;
- padding:11px 13px;
- background:#0a1d2f;
- font-size:13px;
- color:var(--blue);
- line-height:1.5;
+ background:#0c2235;color:var(--blue);padding:12px 14px;
+ font-size:13px;line-height:1.45;min-height:45px;
 }
 .legend{
- display:flex;
- gap:13px;
- flex-wrap:wrap;
- padding:9px 12px;
- color:#8faac0;
- font-size:11px;
- border-top:1px solid var(--border);
+ display:flex;flex-wrap:wrap;gap:12px;
+ font-size:11px;padding:10px 13px;
+ color:#92adc4;border-top:1px solid var(--border);
 }
+.sidebar{display:flex;flex-direction:column;gap:9px;min-width:0}
 .panel{
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:8px;
- padding:13px;
- min-width:0;
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:8px;padding:14px;min-width:0;
 }
 .panel h3{
- font-size:11px;
- letter-spacing:1.6px;
- color:#83a4bd;
- margin-bottom:11px;
+ font-size:11px;letter-spacing:1.5px;
+ color:#84a6bf;margin-bottom:11px;
 }
-.sidebar{
- display:flex;
- flex-direction:column;
- gap:9px;
- min-width:0;
+#objective{font-size:13px;line-height:1.55}
+#objectiveProgress{margin-top:8px;color:var(--gold);font-size:12px}
+#planetInfo,#unitInfo{font-size:13px;line-height:1.55}
+.title{font-size:18px;font-weight:bold;margin-bottom:4px}
+.buttons{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:7px;margin-top:10px;
 }
-#objective{font-size:13px;line-height:1.5}
-#objectiveProgress{margin-top:7px;font-size:12px;color:var(--gold)}
-#selection{font-size:13px;line-height:1.5}
-.selTitle{font-size:17px;font-weight:700;margin-bottom:5px}
-.barLabel{
- display:flex;
- justify-content:space-between;
- margin-top:9px;
- margin-bottom:4px;
- font-size:12px;
+.buttons button{font-size:12px;padding:10px 5px}
+#localUnits{
+ display:flex;flex-direction:column;gap:5px;
+ margin-top:9px;max-height:170px;overflow:auto;
+}
+.unit{
+ display:flex;align-items:center;justify-content:space-between;
+ text-align:left;padding:10px;gap:8px;font-size:12px;
+}
+.unit.selected{background:#174965;border-color:var(--blue)}
+#roster{
+ display:flex;flex-direction:column;gap:5px;
+ max-height:260px;overflow:auto;
 }
 .bar{
- height:6px;
- background:#182f43;
- border-radius:5px;
- overflow:hidden;
+ height:7px;background:#172e43;border-radius:6px;
+ overflow:hidden;margin-top:5px;margin-bottom:10px;
 }
-.bar div{height:100%;border-radius:5px}
-.details{
- color:#93aec3;
- font-size:12px;
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:7px;
- margin:12px 0;
-}
-.details b{display:block;color:#d6e9f9}
+.bar div{height:100%;border-radius:6px}
 .order{
- margin-top:10px;
- padding:9px;
+ padding:10px;background:#102c42;
  border-left:2px solid var(--blue);
- background:#0c2236;
- font-size:12px;
+ margin-top:10px;font-size:12px;
 }
-.commands{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:6px;
- margin-top:10px;
+.turnPanel{
+ position:sticky;bottom:7px;z-index:8;
+ background:#0b1929fa;
 }
-.commands button{padding:10px 5px;font-size:12px}
-#roster{
- display:flex;
- flex-direction:column;
- gap:5px;
- max-height:245px;
- overflow:auto;
-}
-.rosterUnit{
- display:flex;
- justify-content:space-between;
- align-items:center;
- text-align:left;
- gap:6px;
- font-size:12px;
- padding:10px;
-}
-.rosterUnit.selected{border-color:var(--blue);background:#144462}
-.turnPanel{position:sticky;bottom:7px;z-index:4}
-.lock{
- text-align:center;
- color:#82d3b7;
- font-size:11px;
- margin-bottom:9px;
- line-height:1.5;
-}
-#endTurn{width:100%;padding:15px;font-size:15px}
-.cameraPanel{margin-top:10px;padding:0;overflow:hidden}
-.cameraHeader{
- display:flex;
- align-items:center;
- justify-content:space-between;
- flex-wrap:wrap;
- gap:7px;
- padding:10px 13px;
-}
-#cameraTitle{font-size:12px;letter-spacing:1px;color:var(--blue)}
-#camera{
- display:block;
- width:100%;
- aspect-ratio:2.4;
- max-height:420px;
- background:#07111d;
-}
-.cameraInfo{
- padding:10px 13px;
- font-size:12px;
- color:#adc9dd;
- border-top:1px solid var(--border);
-}
-#cameraPanel.full{
- position:fixed;
- inset:0;
- z-index:90;
- background:#020812;
- display:flex;
- flex-direction:column;
- justify-content:center;
- margin:0;
- border-radius:0;
-}
-#cameraPanel.full #camera{
- max-height:none;
- flex:1;
- aspect-ratio:auto;
- min-height:0;
+#endTurn{width:100%;font-weight:bold;font-size:16px;padding:16px}
+#lock{
+ text-align:center;font-size:11px;
+ color:#7fd8ba;margin-bottom:9px;
 }
 .logPanel{margin-top:10px}
-#log{
- height:160px;
- overflow:auto;
- font:12px/1.7 Consolas,monospace;
-}
-.logLine{padding:3px;border-bottom:1px solid #ffffff08}
-.logLine time{color:#55778f;margin-right:9px}
+#log{height:160px;overflow:auto;font:12px/1.7 Consolas,monospace}
+.logLine{border-bottom:1px solid #ffffff08;padding:4px}
+.logLine time{color:#537894;margin-right:8px}
 #modal{
- position:fixed;
- inset:0;
- z-index:200;
- background:#020711dd;
- backdrop-filter:blur(6px);
- display:flex;
- align-items:center;
- justify-content:center;
+ position:fixed;inset:0;z-index:100;
+ background:#020710df;backdrop-filter:blur(6px);
+ display:flex;justify-content:center;align-items:center;
  padding:15px;
 }
 .dialog{
- width:min(100%,540px);
- max-height:90dvh;
- overflow:auto;
- border:1px solid #365770;
- background:#0b1a2b;
- border-radius:12px;
- padding:23px;
+ width:min(100%,560px);max-height:90dvh;overflow:auto;
+ background:#0c1c2d;border:1px solid #42637f;
+ border-radius:12px;padding:23px;
  box-shadow:0 30px 120px #000a;
 }
-.dialog h2{margin:12px 0 16px;font-size:23px}
-.dialog p{line-height:1.6;color:#a9c3d8;margin-bottom:12px;font-size:14px}
-.dialogActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.dialog h2{margin:12px 0 16px}
+.dialog p{font-size:14px;color:#a9c4d9;line-height:1.6;margin-bottom:13px}
+.dialogActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
 .dialogActions button{flex:1;min-width:100px}
-.shop{
- display:flex;
- flex-direction:column;
- gap:7px;
+.shop{display:flex;flex-direction:column;gap:7px}
+.shop button{display:flex;text-align:left;justify-content:space-between;gap:8px}
+.shop small{display:block;margin-top:4px;color:#8faec8}
+.tag{
+ display:inline-block;padding:4px 7px;
+ background:#162f46;border-radius:5px;
+ color:#9bc3dd;font-size:11px;margin:3px 3px 0 0;
 }
-.shop button{
- text-align:left;
- width:100%;
- display:flex;
- justify-content:space-between;
- gap:12px;
+#mapFrame:fullscreen{
+ display:flex;flex-direction:column;
+ background:#040c17;border-radius:0;
 }
-.shop small{display:block;color:#90afc9;margin-top:4px}
-hr{border:0;border-top:1px solid var(--border);margin:12px 0}
-
+#mapFrame:fullscreen #map{
+ flex:1;height:auto;min-height:0;
+}
 @media(max-width:1000px){
- .workspace{grid-template-columns:minmax(0,1fr) 270px}
+ .layout{grid-template-columns:minmax(0,1fr) 285px}
  .panel{padding:11px}
- .cameraPanel{padding:0}
 }
 @media(max-width:760px){
  #game{padding:5px}
- header{padding:10px;gap:6px}
+ header{padding:10px;gap:5px}
  header h2{font-size:15px}
  .eyebrow{font-size:9px;letter-spacing:1.5px}
- .headerButtons{gap:5px}
- #turnText{font-size:16px}
- .stats{padding:10px;font-size:11px;gap:7px}
- .workspace{display:flex;flex-direction:column;gap:7px;margin-top:7px}
- #map{height:clamp(330px,54dvh,590px)}
- .mapTools{top:47px;right:7px}
- .mapTools button{width:36px;height:36px;font-size:17px}
- .mapTop{font-size:10px;padding:9px}
- #hint{font-size:12px;padding:9px}
- .legend{font-size:10px;gap:9px}
+ #turn{font-size:16px}
+ header button.small{padding:7px 9px}
+ .stats{font-size:11px;padding:10px;gap:8px}
+ .layout{display:flex;flex-direction:column;gap:7px;margin-top:7px}
  .sidebar{gap:7px}
- .commands{grid-template-columns:repeat(3,1fr)}
- .commands button{font-size:11px;min-height:44px}
- #roster{display:grid;grid-template-columns:1fr 1fr}
- .rosterUnit{padding:10px 6px;font-size:11px}
- .turnPanel{bottom:4px;background:#0b1a2bfa}
- .missionGrid{grid-template-columns:1fr}
+ #map{height:clamp(340px,56dvh,620px)}
+ .mapHeader{padding:7px}
+ #mapTitle{font-size:11px}
+ .mapHeader button{font-size:11px;padding:8px}
+ .tools{top:69px;right:6px}
+ .tools button{width:38px;height:38px;font-size:18px}
+ #hint{padding:10px;font-size:12px}
+ .legend{gap:8px;font-size:10px}
+ .buttons{grid-template-columns:repeat(3,1fr)}
+ .buttons button{font-size:11px;min-height:44px}
+ #roster,#localUnits{display:grid;grid-template-columns:1fr 1fr}
+ .unit{font-size:11px;padding:9px 6px}
+ .turnPanel{bottom:4px}
+ .missions{grid-template-columns:1fr}
  .mission{min-height:120px}
- #camera{aspect-ratio:1.85}
- .cameraHeader{padding:8px}
- .cameraInfo{font-size:11px}
  .dialog{padding:18px}
- .details{grid-template-columns:repeat(4,1fr)}
+ #battleBar{bottom:92px;padding:7px;gap:5px}
+ #battleBar button{padding:7px 10px}
+ #battleText{font-size:11px}
 }
-@media(max-width:375px){
- .details{grid-template-columns:1fr 1fr}
- #roster{grid-template-columns:1fr}
+@media(max-width:365px){
+ #roster,#localUnits{grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
 
 <section id="menu">
- <div class="menuInner">
-  <div class="eyebrow">ВОЙНЫ ЛЕГИОНОВ / СТРАТЕГИЧЕСКИЙ СИМУЛЯТОР</div>
-  <div class="logo">ЛИНИЯ <span class="blue">ФРОНТА</span></div>
-  <p class="subtitle">
-   ЗВЁЗДНОЕ КОМАНДОВАНИЕ<br>
-   Возглавьте экспедиционные силы Республики.
-   Предугадывайте действия противника и измените ход войны.
-  </p>
+<div class="menuInner">
+ <div class="eyebrow">ВОЙНЫ ЛЕГИОНОВ / СТРАТЕГИЧЕСКИЙ СИМУЛЯТОР</div>
+ <div class="logo">ЛИНИЯ <span class="blue">ФРОНТА</span></div>
+ <p class="subtitle">ПЛАНЕТАРНАЯ ВОЙНА<br>
+ Командуйте армией Республики. Управляйте флотом.
+ Наблюдайте за сражениями на поверхности планет.</p>
 
-  <div class="menuButtons">
-   <button class="primary" id="continueBtn">▶ Продолжить</button>
-   <button onclick="help()">Как играть</button>
-   <button id="soundMenu" onclick="toggleSound()">Звук: выкл.</button>
-  </div>
-
-  <div class="missionGrid" id="missions"></div>
-  <div class="version">FRONTLINE 0.3 // STELLAR COMMAND</div>
+ <div class="row menuButtons">
+  <button id="continueBtn" class="primary">▶ Продолжить</button>
+  <button onclick="help()">Как играть</button>
+  <select id="difficulty">
+   <option value="0">🟢 Курсант</option>
+   <option value="1" selected>🔵 Командир</option>
+   <option value="2">🟠 Генерал</option>
+  </select>
+  <button id="menuSound" onclick="toggleSound()">Звук: выкл.</button>
  </div>
+
+ <div class="missions" id="missions"></div>
+ <div class="version">FRONTLINE 0.4 // PLANETARY WAR</div>
+</div>
 </section>
 
 <main id="game" class="hidden">
-
 <header>
  <div>
-  <div class="eyebrow">РЕСПУБЛИКА / КОМАНДНЫЙ ЦЕНТР</div>
+  <div class="eyebrow">РЕСПУБЛИКА / ШТАБ КОМАНДОВАНИЯ</div>
   <h2 id="missionName"></h2>
  </div>
- <div class="headerButtons">
-  <span id="turnText" class="mono"></span>
-  <button class="small" id="soundGame"
-   onclick="toggleSound()">Звук</button>
+ <div class="row">
+  <span id="turn" class="mono"></span>
+  <button id="soundBtn" class="small" onclick="toggleSound()">🔇</button>
   <button class="small" onclick="help()">?</button>
-  <button class="small" id="menuBtn"
-   onclick="goMenu()">☰</button>
+  <button id="menuBtn" class="small" onclick="goMenu()">☰</button>
  </div>
 </header>
 
-<div class="stats">
- <span>Кредиты <b class="gold" id="credits"></b></span>
- <span>Доход <b class="green" id="income"></b></span>
- <span>Дивизии <b class="blue" id="armyCount"></b></span>
- <span>Флот <b class="blue" id="fleetCount"></b></span>
- <span>Разведка <b class="gold" id="scans"></b></span>
- <span>Контроль <b id="territory"></b></span>
- <span>Приказы <b id="ordersCount"></b></span>
-</div>
+<div class="stats" id="stats"></div>
 
-<div class="workspace">
+<div class="layout">
+<div class="left">
 
- <div class="mainColumn">
+<section class="mapFrame" id="mapFrame">
 
-  <section class="mapFrame">
-
-   <div class="mapTop">
-    <span id="sectorName">ТАКТИЧЕСКАЯ КАРТА</span>
-    <span id="phaseName">ПЛАНИРОВАНИЕ</span>
-   </div>
-
-   <canvas id="map"></canvas>
-
-   <div class="mapTools">
-    <button onclick="zoomCamera(1.35)">+</button>
-    <button onclick="zoomCamera(.74)">−</button>
-    <button onclick="resetCamera()">⌂</button>
-    <button onclick="focusSelection()">◎</button>
-    <div id="zoomText">100%</div>
-   </div>
-
-   <div id="battleControls" class="hidden">
-    <span id="battleStatus">Исполнение приказов</span>
-    <button id="speedBtn" onclick="changeSpeed()">×1</button>
-    <button id="autoBtn" onclick="toggleAuto()">Авто</button>
-    <button onclick="skipAnimation=true">Пропустить</button>
-   </div>
-
-   <div id="progress"><div id="progressFill"></div></div>
-
-   <div id="hint">Выберите соединение.</div>
-
-   <div class="legend">
-    <span class="blue">■ Республика</span>
-    <span class="red">■ Автоматоны</span>
-    <span>▧ Старый контакт</span>
-    <span class="gold">★ Цель</span>
-    <span>--- Рубеж</span>
-   </div>
-
-  </section>
-
-  <section id="cameraPanel" class="panel cameraPanel">
-   <div class="cameraHeader">
-    <span id="cameraTitle">ТАКТИЧЕСКАЯ КАМЕРА</span>
-    <div>
-     <button class="small" onclick="cycleCamera(-1)">◀</button>
-     <button class="small" onclick="cycleCamera(1)">▶</button>
-     <button class="small" onclick="fullCamera()">⛶ Экран</button>
-    </div>
-   </div>
-
-   <canvas id="camera"></canvas>
-
-   <div class="cameraInfo" id="cameraInfo">
-    Выберите планету для наблюдения.
-   </div>
-  </section>
-
+ <div class="mapHeader">
+  <span id="mapTitle">КАРТА СЕКТОРА</span>
+  <div class="row">
+   <button class="small" id="viewBtn" onclick="toggleView()">🌍 Поверхность</button>
+   <button class="small" onclick="fullscreen()">⛶</button>
+  </div>
  </div>
 
- <aside class="sidebar">
+ <canvas id="map"></canvas>
 
-  <section class="panel">
-   <h3>ЗАДАЧА ОПЕРАЦИИ</h3>
-   <div id="objective"></div>
-   <div id="objectiveProgress"></div>
-  </section>
+ <div class="tools">
+  <button onclick="zoomBy(1.35)">+</button>
+  <button onclick="zoomBy(.74)">−</button>
+  <button onclick="resetCam()">⌂</button>
+  <button onclick="focusUnit()">◎</button>
+  <div id="zoom">100%</div>
+ </div>
 
-  <section class="panel">
-   <h3>КОМАНДОВАНИЕ</h3>
-   <div id="selection"></div>
+ <div id="battleBar" class="hidden">
+  <span id="battleText"></span>
+  <button id="speedBtn" onclick="changeSpeed()">×1</button>
+  <button id="autoBtn" onclick="toggleAuto()">Авто</button>
+  <button onclick="skip=true">Пропустить</button>
+ </div>
 
-   <div class="commands">
-    <button id="defendBtn" onclick="defend()">⬡ Оборона</button>
-    <button id="cancelBtn" onclick="cancelOrder()">× Отмена</button>
-    <button id="scanBtn" onclick="setMode('scan')">⌖ Разведка</button>
-    <button id="buildBtn" onclick="buildMenu()">⚒ Строить</button>
-    <button id="fleetBtn" onclick="fleetMenu()">✦ Верфь</button>
-    <button id="supportBtn" onclick="setMode('support')">☄ Поддержка</button>
-    <button id="evacBtn" onclick="setMode('evac')">↩ Эвакуация</button>
-    <button onclick="focusSelection()">◎ Найти</button>
-   </div>
-  </section>
+ <div id="progress"><div id="progressFill"></div></div>
 
-  <section class="panel turnPanel">
-   <div class="lock" id="lock">
-    ● Приказы противника зафиксированы
-   </div>
-   <button class="primary" id="endTurn"
-    onclick="endTurn()">ЗАВЕРШИТЬ ХОД ▶</button>
-  </section>
+ <div id="hint">Выберите планету или соединение.</div>
 
-  <section class="panel">
-   <h3>АРМИЯ И ФЛОТ</h3>
-   <div id="roster"></div>
-  </section>
+ <div class="legend" id="legend">
+  <span class="blue">■ Республика</span>
+  <span class="red">■ Противник</span>
+  <span>▧ Старый контакт</span>
+  <span class="gold">★ Цель</span>
+  <span>--- Линия фронта</span>
+ </div>
 
- </aside>
-</div>
+</section>
 
 <section class="panel logPanel">
  <h3>ЖУРНАЛ БОЕВЫХ ДЕЙСТВИЙ</h3>
  <div id="log"></div>
 </section>
 
+</div>
+
+<aside class="sidebar">
+
+<section class="panel">
+ <h3>ЗАДАЧА ОПЕРАЦИИ</h3>
+ <div id="objective"></div>
+ <div id="objectiveProgress"></div>
+</section>
+
+<section class="panel">
+ <h3>ВЫБРАННАЯ ПЛАНЕТА</h3>
+ <div id="planetInfo"></div>
+ <div id="localUnits"></div>
+ <div class="buttons">
+  <button id="surfaceBtn" onclick="openSurface()">🌍 Осмотреть</button>
+  <button id="buildBtn" onclick="shop('build')">⚒ Строить</button>
+  <button id="recruitBtn" onclick="shop('army')">＋ Войска</button>
+  <button id="shipBtn" onclick="shop('fleet')">✦ Верфь</button>
+  <button id="scanBtn" onclick="action('scan')">⌖ Разведка</button>
+  <button id="replayBtn" onclick="replay()">▶ Повтор</button>
+ </div>
+</section>
+
+<section class="panel">
+ <h3>ПРИКАЗЫ СОЕДИНЕНИЮ</h3>
+ <div id="unitInfo"></div>
+ <div class="buttons">
+  <button id="moveBtn" onclick="action('move')">➜ Двигаться</button>
+  <button id="defendBtn" onclick="defend()">⬡ Оборона</button>
+  <button id="supportBtn" onclick="action('support')">☄ Поддержка</button>
+  <button id="evacBtn" onclick="action('evac')">↩ Эвакуация</button>
+  <button id="findBtn" onclick="focusUnit()">◎ Найти</button>
+  <button id="cancelBtn" class="danger" onclick="cancel()">× Отмена</button>
+ </div>
+</section>
+
+<section class="panel turnPanel">
+ <div id="lock">● Приказы противника зафиксированы</div>
+ <button class="primary" id="endTurn" onclick="confirmTurn()">
+  ЗАВЕРШИТЬ ХОД ▶
+ </button>
+</section>
+
+<section class="panel">
+ <h3>ВСЕ СОЕДИНЕНИЯ</h3>
+ <div id="roster"></div>
+</section>
+
+</aside>
+</div>
 </main>
 
 <div id="modal" class="hidden">
@@ -633,7 +435,7 @@ hr{border:0;border-top:1px solid var(--border);margin:12px 0}
   <div class="eyebrow">КОМАНДНЫЙ ЦЕНТР</div>
   <h2 id="modalTitle"></h2>
   <div id="modalBody"></div>
-  <div class="dialogActions" id="modalActions"></div>
+  <div id="modalActions" class="dialogActions"></div>
  </div>
 </div>
 
@@ -641,93 +443,60 @@ hr{border:0;border-top:1px solid var(--border);margin:12px 0}
 "use strict";
 
 const $=id=>document.getElementById(id);
+const canvas=$("map");
+const c=canvas.getContext("2d");
 
-const BLUE="#51ceff";
-const RED="#ff6278";
-const GOLD="#ffcb70";
-const GREEN="#60e7b4";
-const WHITE="#dceafa";
-
-const SAVE="frontline03_save";
-const WINS="frontline03_wins";
-
-const map=$("map");
-const ctx=map.getContext("2d");
-const camera=$("camera");
-const view=camera.getContext("2d");
-
+const BLUE="#57d2ff",RED="#ff6679",GOLD="#ffd078";
+const GREEN="#59e4b0",WHITE="#e2effb";
 const TAU=Math.PI*2;
+const SAVE="frontline04_save";
+const WINS="frontline04_wins";
+
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>t*t*(3-2*t);
+const fmt=n=>Math.round(n).toLocaleString("ru-RU");
 
 const missions=[
- {
-  name:"Первый рубеж",
-  sector:"АРКОН",
-  turns:10,rows:5,cols:3,
-  armies:4,enemies:5,
-  fleet:1,enemyFleet:1,
-  money:400,
-  text:"До конца 10-го хода удерживайте штаб и минимум две из трёх крепостей."
- },
- {
-  name:"Раскол",
-  sector:"ВЕЙРА",
-  turns:14,rows:5,cols:4,
-  armies:6,enemies:7,
-  fleet:2,enemyFleet:2,
-  money:500,
-  text:"Захватите промышленный комплекс и удерживайте его три хода подряд."
- },
- {
-  name:"Мёртвая зона",
-  sector:"ЭРДАН",
-  turns:16,rows:6,cols:4,
-  armies:7,enemies:9,
-  fleet:2,enemyFleet:3,
-  money:550,
-  text:"Установите одновременный контроль над обеими станциями связи."
- },
- {
-  name:"Стальное кольцо",
-  sector:"КОРДАН",
-  turns:18,rows:6,cols:4,
-  armies:9,enemies:12,
-  fleet:3,enemyFleet:3,
-  money:650,
-  text:"Спасите минимум две окружённые дивизии. Удерживайте коридор снабжения два хода."
- },
- {
-  name:"Последний бастион",
-  sector:"СОЛАРИС",
-  turns:24,rows:6,cols:5,
-  armies:12,enemies:17,
-  fleet:4,enemyFleet:5,
-  money:850,
-  text:"Не потеряйте столицу. После 8-го хода контролируйте минимум 60% сектора."
- }
+ {name:"Первый рубеж",sector:"АРКОН",r:5,k:3,
+  blue:6,red:4,bf:2,rf:1,turns:12,money:700,
+  text:"Удержите штаб и минимум две из трёх крепостей до конца 12-го хода."},
+ {name:"Раскол",sector:"ВЕЙРА",r:5,k:4,
+  blue:7,red:6,bf:2,rf:2,turns:16,money:800,
+  text:"Захватите промышленный комплекс и удерживайте три хода подряд."},
+ {name:"Мёртвая зона",sector:"ЭРДАН",r:6,k:4,
+  blue:8,red:7,bf:3,rf:2,turns:18,money:900,
+  text:"Одновременно захватите обе станции связи."},
+ {name:"Стальное кольцо",sector:"КОРДАН",r:6,k:4,
+  blue:10,red:9,bf:3,rf:3,turns:21,money:1000,
+  text:"Спасите две окружённые дивизии и удерживайте коридор два хода."},
+ {name:"Последний бастион",sector:"СОЛАРИС",r:6,k:5,
+  blue:13,red:13,bf:5,rf:4,turns:26,money:1200,
+  text:"Сохраните столицу и после восьмого хода контролируйте 60% сектора."}
 ];
 
 const types={
- line:{name:"Линейная дивизия",a:76,d:82,space:22},
- assault:{name:"Штурмовая дивизия",a:98,d:67,space:25},
- armor:{name:"Бронетанковая дивизия",a:105,d:90,space:27},
- scout:{name:"Разведывательная дивизия",a:57,d:55,space:20},
- guard:{name:"Гарнизонная дивизия",a:52,d:112,space:18},
- frigate:{name:"Фрегат",a:22,d:18,space:90,price:160},
- cruiser:{name:"Крейсер",a:32,d:26,space:125,price:250},
- carrier:{name:"Авианосец",a:39,d:30,space:140,price:320},
- battleship:{name:"Линкор",a:48,d:36,space:180,price:420}
+ line:{name:"Линейная дивизия",a:78,d:84,s:23,cost:120},
+ assault:{name:"Штурмовая дивизия",a:102,d:69,s:24,cost:160},
+ armor:{name:"Бронетанковая дивизия",a:110,d:95,s:29,cost:210},
+ scout:{name:"Разведывательная дивизия",a:64,d:62,s:22,cost:95},
+ guard:{name:"Гарнизонная дивизия",a:55,d:116,s:19,cost:110},
+ frigate:{name:"Фрегат",a:24,d:20,s:88,cost:140,fleet:true},
+ cruiser:{name:"Крейсер",a:34,d:28,s:126,cost:220,fleet:true},
+ carrier:{name:"Авианосец",a:42,d:32,s:145,cost:290,fleet:true},
+ battleship:{name:"Линкор",a:52,d:40,s:185,cost:370,fleet:true}
 };
 
-const buildings={
- fort:{name:"Укрепления",cost:100,time:1,desc:"+25% обороны"},
- barracks:{name:"Казармы",cost:150,time:2,desc:"+8% восстановления"},
- factory:{name:"Завод",cost:200,time:2,desc:"+45 кредитов за ход"},
- shield:{name:"Генератор щита",cost:250,time:2,desc:"Снижает потери обороны"},
- radar:{name:"Радиолокатор",cost:180,time:1,desc:"Разведка соседних позиций"},
- yard:{name:"Космическая верфь",cost:300,time:3,desc:"Строительство кораблей"}
+const structures={
+ fort:{name:"Укрепления",cost:80,time:1,desc:"+25% обороны"},
+ barracks:{name:"Казармы",cost:110,time:1,desc:"Восстановление и набор войск"},
+ factory:{name:"Завод",cost:150,time:2,desc:"+55 кредитов за ход"},
+ shield:{name:"Генератор щита",cost:190,time:2,desc:"Снижение потерь обороны"},
+ radar:{name:"Радиолокатор",cost:130,time:1,desc:"Наблюдение на две позиции"},
+ yard:{name:"Космическая верфь",cost:230,time:2,desc:"Заказ и ремонт кораблей"}
 };
 
-const planetNames=[
+const names=[
  "Норис","Талос","Келла","Вестар","Гелион",
  "Мирен","Астер","Лира","Тарос","Вельт",
  "Ортис","Кордан","Эйра","Дельта","Кира",
@@ -736,42 +505,27 @@ const planetNames=[
  "Атлас","Аркон","Люмен","Немос","Орион"
 ];
 
-const terrain={
- planet:"Планета",
- fort:"Крепость",
- base:"Военная база",
- factory:"Промышленный комплекс",
- radar:"Станция связи",
- rocks:"Астероидное поле",
- hq:"Командный штаб"
-};
+const biomes=[
+ {name:"Пустынная",sky:"#604239",ground:"#a17b50",rock:"#735237",accent:"#e1ca91"},
+ {name:"Лесистая",sky:"#173c43",ground:"#426a4d",rock:"#294c39",accent:"#88b877"},
+ {name:"Ледяная",sky:"#315875",ground:"#8baabd",rock:"#58758b",accent:"#ddf5ff"},
+ {name:"Вулканическая",sky:"#3e202a",ground:"#593a3c",rock:"#302931",accent:"#ff7742"},
+ {name:"Промышленная",sky:"#1b3348",ground:"#4b5d69",rock:"#263b4b",accent:"#83a3b9"},
+ {name:"Каменистая",sky:"#252c3b",ground:"#64606a",rock:"#41414d",accent:"#ae9e91"}
+];
 
-let S=null;
-let selected=null;
-let inspected=null;
-let cameraNode=null;
-let mode="";
-let busy=false;
-let animation=null;
-let speed=1;
-let autoCamera=true;
-let skipAnimation=false;
-let currentScene=null;
-let sound=false;
-let audio=null;
-let lastEffect=0;
-let visible=true;
-
+let S=null,selected=null,planet=null,mode="";
+let view="sector",busy=false,auto=true,skip=false,speed=1;
+let cinematic=null,replaying=false;
+let audio=null,sound=false;
+let W=800,H=600;
 let cam={x:500,y:380,z:1};
-let mapSize={w:800,h:600};
-let viewSize={w:800,h:330};
+let hitUnits=[];
+let pointer=null,pinch=null;
+let lastTap={id:null,t:0};
+const fingers=new Map();
 
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const lerp=(a,b,t)=>a+(b-a)*t;
-const smooth=t=>t*t*(3-2*t);
-const fmt=n=>Math.round(n).toLocaleString("ru-RU");
-
-function visualRand(i){
+function visual(i){
  const n=Math.sin(i*127.1+311.7)*43758.5453;
  return n-Math.floor(n);
 }
@@ -787,29 +541,25 @@ function choose(list){
 
 function read(key,fallback){
  try{
-  const raw=localStorage.getItem(key);
-  return raw?JSON.parse(raw):fallback;
- }catch(e){
-  return fallback;
- }
+  const data=localStorage.getItem(key);
+  return data?JSON.parse(data):fallback;
+ }catch(e){return fallback}
 }
 
 function write(key,value){
  try{
   localStorage.setItem(key,JSON.stringify(value));
   return true;
- }catch(e){
-  return false;
- }
+ }catch(e){return false}
 }
 
 function save(){
  if(S&&!busy&&!write(SAVE,S)){
-  $("hint").textContent="Браузер заблокировал сохранение. Игра работает без него.";
+  hint("Сохранение недоступно. Проверьте разрешения браузера.");
  }
 }
 
-function mission(){return missions[S.mission]}
+function M(){return missions[S.mission]}
 function N(id){return S.nodes[id]}
 function U(id){return S.units.find(u=>u.id===id)}
 function alive(side){
@@ -818,29 +568,25 @@ function alive(side){
 function at(id,side){
  return alive(side).filter(u=>u.pos===id);
 }
-function ownUnit(){
+function own(){
  const u=U(selected);
  return u&&u.hp>0&&u.side==="blue"?u:null;
 }
-function color(side){
- return side==="blue"?BLUE:side==="red"?RED:"#8299ae";
+function col(side){
+ return side==="blue"?BLUE:side==="red"?RED:"#92a8bf";
 }
-function has(n,b){
- return n.buildings.includes(b);
-}
-function connected(a,b){
- return N(a).links.includes(b);
-}
-function hint(text){
- $("hint").textContent=text;
-}
-function log(text,cls=""){
+function has(n,key){return n.buildings.includes(key)}
+function linked(a,b){return N(a).links.includes(b)}
+function hint(text){$("hint").textContent=text}
+function report(text,cls=""){
  S.log.unshift({turn:S.turn,text,cls});
  S.log=S.log.slice(0,120);
 }
+
 function closeDialog(){
  $("modal").classList.add("hidden");
 }
+
 function dialog(title,body,actions){
  $("modalTitle").textContent=title;
  $("modalBody").innerHTML=body;
@@ -856,11 +602,27 @@ function dialog(title,body,actions){
   };
   $("modalActions").appendChild(b);
  }
+
  $("modal").classList.remove("hidden");
 }
 
-function makeMenu(){
+function help(){
+ dialog("Как управлять игрой",`
+ <p><b>Карта сектора.</b> Нажатие на планету только открывает её информацию. Для перемещения выберите соединение и нажмите «Двигаться».</p>
+ <p><b>Быстрый приказ.</b> Перетащите синий маркер соединения к соседней планете.</p>
+ <p><b>Поверхность.</b> Двойное нажатие на планету или кнопка «Осмотреть». Движение камеры — мышью или пальцем. Масштаб — колёсиком либо двумя пальцами.</p>
+ <p><b>Строительство.</b> Выберите свою позицию. Казармы позволяют нанимать дивизии, верфь — корабли.</p>
+ <p><b>Разведка.</b> Выберите район после нажатия кнопки разведки. Полупрозрачные маркеры показывают устаревшую информацию.</p>
+ <p><b>Время боя.</b> Переключайте автоматическую и ручную камеру. Можно пропустить анимацию без изменения результата.</p>
+ <p><b>Повтор.</b> После боя выберите планету и нажмите «Повтор».</p>
+ <p>Пробел — завершить ход. Esc — отменить режим. ПКМ — отменить приказ. WASD — камера. Клавиша F — поверхность.</p>`,
+ [{text:"Понятно",cls:"primary"}]);
+}
+
+function menu(){
  const wins=read(WINS,[]);
+ const diff=Number($("difficulty").value);
+
  $("missions").innerHTML=missions.map((m,i)=>`
  <button class="mission" onclick="briefing(${i})">
   <div class="missionTop">
@@ -869,281 +631,289 @@ function makeMenu(){
   </div>
   <strong>${m.name}</strong>
   <p>${m.text}</p>
-  <p style="margin-top:10px">${m.armies} див. · ${m.fleet} кораб. · ${m.turns} ходов</p>
+  <p style="margin-top:9px">
+   <span class="blue">${m.blue+(diff===0?2:0)} наших див.</span>
+   · <span class="red">${m.red+(diff===2?2:0)} вражеских</span>
+   · ${m.turns} ходов
+  </p>
  </button>`).join("");
 
  const saved=read(SAVE,null);
- $("continueBtn").disabled=!saved||saved.version!==3||saved.finished;
+ $("continueBtn").disabled=!saved||saved.finished||saved.version!==4;
 }
+
+$("difficulty").onchange=menu;
 
 function briefing(i){
  const m=missions[i];
- dialog(
-  `Операция «${m.name}»`,
-  `<p>Сектор: ${m.sector}</p>
-   <p>${m.text}</p>
-   <p>Дивизии: ${m.armies}<br>
-   Флот: ${m.fleet}<br>
-   Кредиты: ${m.money}<br>
-   Срок: ${m.turns} ходов.</p>
-   <p>Текущее сохранение будет заменено.</p>`,
-  [
-   {text:"Назад"},
-   {text:"Начать",cls:"primary",action:()=>start(i)}
-  ]
- );
-}
+ const d=Number($("difficulty").value);
 
-function help(){
- dialog("Руководство командующего",`
- <p><b>Камера.</b> Перетаскивайте пустую область карты. Используйте колёсико мыши или два пальца для масштабирования. Кнопка ⌂ возвращает общий вид.</p>
- <p><b>Перемещение.</b> Выберите синее соединение на карте или в списке. Нажмите на соседнюю планету либо перетащите туда маркер подразделения.</p>
- <p><b>Наблюдение.</b> Нажмите на центр планеты. Двойное нажатие приближает её. Нижняя камера показывает поверхность. Кнопка ⛶ открывает её на весь экран.</p>
- <p><b>Оборона.</b> Приказ обороны усиливает соединение и постепенно повышает его укреплённость.</p>
- <p><b>Флот.</b> Корабли летают независимо от дивизий, поддерживают сражения и блокируют одинокие вражеские позиции. Захватывать территорию может только пехота.</p>
- <p><b>Поддержка.</b> Выберите корабль и назначьте огневую поддержку своей или соседней планеты.</p>
- <p><b>Эвакуация.</b> Выберите дивизию и соседнюю дружественную позицию. Эвакуация стоит 30 кредитов.</p>
- <p><b>Строительство.</b> Выберите свою планету и откройте строительство. Верфь позволяет заказывать новые корабли.</p>
- <p><b>Разведка.</b> Сканирование раскрывает район на текущий ход. Полупрозрачные маркеры соответствуют старым данным.</p>
- <p><b>Исполнение.</b> ИИ выбирает свои приказы до вашего планирования. Все перемещения выполняются одновременно.</p>
- <p>ПК: пробел — завершить ход, Esc — снять выбор, ПКМ — отменить приказ, WASD — движение камеры.</p>`,
- [{text:"Понятно",cls:"primary"}]);
+ dialog(`Операция «${m.name}»`,`
+ <p>Сектор ${m.sector}. ${["Курсант","Командир","Генерал"][d]}.</p>
+ <p>${m.text}</p>
+ <p>Ваши силы: ${m.blue+(d===0?2:0)} дивизий и ${m.bf} кораблей.<br>
+ Бюджет: ${m.money+(d===0?400:0)} кредитов.<br>
+ Продолжительность: ${m.turns} ходов.</p>
+ <p>Приказы ИИ будут зафиксированы до вашего планирования.</p>
+ <p>Новая операция заменит текущее сохранение.</p>`,
+ [
+  {text:"Назад"},
+  {text:"Начать",cls:"primary",action:()=>start(i,d)}
+ ]);
 }
 
 function goMenu(){
  if(busy)return;
  save();
- $("cameraPanel").classList.remove("full");
  $("game").classList.add("hidden");
  $("menu").classList.remove("hidden");
- makeMenu();
+ menu();
  window.scrollTo(0,0);
 }
 
 function openGame(){
- $("menu").classList.add("hidden");
  $("game").classList.remove("hidden");
- selected=null;
- inspected=S.hq;
- cameraNode=S.hq;
- mode="";
- busy=false;
- animation=null;
- currentScene=null;
- $("battleControls").classList.add("hidden");
- $("progressFill").style.width="0%";
- resize();
- resetCamera();
- renderUI();
+ $("menu").classList.add("hidden");
+ selected=null;planet=S.hq;mode="";
+ busy=false;cinematic=null;replaying=false;
+ view="sector";
+ resetCam();resize();ui();
  window.scrollTo(0,0);
 }
 
 $("continueBtn").onclick=()=>{
  const saved=read(SAVE,null);
- if(!saved||saved.finished||saved.version!==3)return;
+ if(!saved||saved.version!==4||saved.finished)return;
  S=saved;
- // Сохранённые приказы противника не пересчитываются.
  openGame();
- hint("Операция восстановлена. Планы противника сохранены.");
+ hint("Сохранение загружено. Приказы противника не изменены.");
 };
 
-function addUnit(side,pos,type,fleet=false){
- const index=S.nextId++;
+function addUnit(side,pos,type){
+ const i=S.next++;
  const u={
-  id:"U"+index,
-  side,pos,type,fleet,
-  number:side==="blue"?17+index*3:12+index*3,
-  hp:100,morale:95,fort:0
+  id:"u"+i,number:side==="blue"?17+i*3:12+i*3,
+  side,pos,type,hp:100,morale:95,fort:0,
+  fleet:!!types[type].fleet
  };
  S.units.push(u);
  return u;
 }
 
-function start(i){
- S={
-  version:3,mission:i,turn:1,
-  seed:(Date.now()^43821)>>>0,
-  nodes:[],units:[],nextId:0,
-  orders:{},enemyOrders:{},
-  memory:{},enemyMemory:{},
-  scouts:[],scans:3,
-  money:missions[i].money,
-  log:[],progress:0,targets:[],
-  trapped:[],history:[],
-  losses:{blue:0,red:0},
-  shipsLost:{blue:0,red:0},
-  plan:null,finished:false
- };
+/* Генерация отдельного ландшафта каждой планеты */
 
- buildMap();
- deploy();
+function makeSurface(seed,biome){
+ const features=[];
+ const towns=[];
+ const craters=[];
 
- for(const u of alive()){
-  const memory=u.side==="red"?S.memory:S.enemyMemory;
-  memory[u.id]={
-   pos:u.pos,hp:u.hp,turn:0,
-   type:u.type,number:u.number,fleet:u.fleet
-  };
+ for(let i=0;i<58;i++){
+  const x=30+visual(seed+i*3)*940;
+  const y=110+visual(seed+i*3+1)*510;
+  const size=7+visual(seed+i*3+2)*25;
+  if(y>260&&y<480&&x>130&&x<870)continue;
+
+  const kind=biome===1&&i%3!==0?"tree":
+   biome===4&&i%4===0?"tower":"rock";
+
+  features.push({x,y,size,kind});
  }
 
- updateIntel();
- lockEnemyOrders();
- log("Начата операция «"+mission().name+"».","blue");
- log("Получены первоначальные разведданные.");
- log("Противник зафиксировал свои приказы.","green");
- openGame();
- hint("Выберите дивизию или корабль. ИИ уже принял решение.");
- save();
+ for(let i=0;i<4;i++){
+  towns.push({
+   x:145+i*235+visual(seed+i+405)*50,
+   y:145+visual(seed+i+504)*68,
+   houses:3+Math.floor(visual(seed+i+71)*5)
+  });
+ }
+
+ return {
+  seed,features,towns,craters,
+  road:visual(seed+123)*65,
+  river:biome===1||biome===2,
+  lastBattle:null
+ };
 }
 
-function buildMap(){
- const m=mission();
- const R=m.rows,C=m.cols;
- const id=(r,c)=>r*C+c;
+function start(i,d){
+ const m=missions[i];
+
+ S={
+  version:4,mission:i,difficulty:d,
+  turn:1,seed:(Date.now()^43931)>>>0,
+  nodes:[],units:[],next:0,
+  orders:{},enemyOrders:{},
+  money:m.money+(d===0?400:0),
+  scans:d===0?6:4,scanned:[],
+  memory:{},enemyMemory:{},
+  targets:[],trapped:[],progress:0,
+  losses:{blue:0,red:0},
+  shipLoss:{blue:0,red:0},
+  log:[],plan:null,finished:false
+ };
+
+ const R=m.r,C=m.k;
+ const id=(r,k)=>r*C+k;
 
  for(let r=0;r<R;r++){
-  for(let c=0;c<C;c++){
-   const i=id(r,c);
-   const kind=choose(["planet","planet","planet","base","rocks","fort"]);
+  for(let k=0;k<C;k++){
+   const index=id(r,k);
+   const biome=Math.floor(rand()*6);
+   const seed=Math.floor(rand()*100000);
+
    S.nodes.push({
-    id:i,r,c,
-    x:105+c*790/(C-1)+(rand()-.5)*20,
-    y:80+r*600/(R-1)+(rand()-.5)*14,
-    name:planetNames[(i+S.mission*3)%planetNames.length],
-    kind,
+    id:index,r,k,
+    x:100+k*800/(C-1)+(rand()-.5)*20,
+    y:85+r*590/(R-1)+(rand()-.5)*15,
+    name:names[(index+i*3)%names.length],
     owner:r<Math.floor(R/2)?"red":
      r>=Math.ceil(R/2)?"blue":"neutral",
-    links:[],buildings:[],job:null,
-    scars:0,biome:Math.floor(rand()*4)
+    kind:"planet",biome,links:[],
+    buildings:[],job:null,
+    surface:makeSurface(seed,biome)
    });
   }
  }
 
  function link(a,b){
-  if(!connected(a,b)){
+  if(!linked(a,b)){
    N(a).links.push(b);
    N(b).links.push(a);
   }
  }
 
  for(let r=0;r<R;r++){
-  for(let c=0;c<C;c++){
-   if(c+1<C)link(id(r,c),id(r,c+1));
-   if(r+1<R)link(id(r,c),id(r+1,c));
-   if(r+1<R&&c+1<C&&rand()<.47){
-    link(id(r,c),id(r+1,c+1));
-    if(rand()<.5)link(id(r,c+1),id(r+1,c));
+  for(let k=0;k<C;k++){
+   if(k<C-1)link(id(r,k),id(r,k+1));
+   if(r<R-1)link(id(r,k),id(r+1,k));
+
+   if(r<R-1&&k<C-1&&rand()<.45){
+    link(id(r,k),id(r+1,k+1));
    }
   }
  }
 
  for(let r=0;r<R-1;r+=2){
-  const c=Math.floor((C-1)/2);
-  link(id(r,c),id(r+1,c+1));
-  link(id(r,c+1),id(r+1,c));
+  const k=Math.floor((C-1)/2);
+  link(id(r,k),id(r+1,k+1));
+  link(id(r,k+1),id(r+1,k));
  }
 
  S.hq=id(R-1,Math.floor(C/2));
  S.enemyHQ=id(0,Math.floor((C-1)/2));
 
  Object.assign(N(S.hq),{
-  kind:"hq",name:S.mission===4?"СТОЛИЦА":"ШТАБ",
-  owner:"blue",buildings:["yard","barracks"]
+  kind:"hq",name:i===4?"СТОЛИЦА":"ШТАБ",
+  owner:"blue",buildings:["yard","barracks","fort"]
  });
 
  Object.assign(N(S.enemyHQ),{
-  kind:"hq",name:"ЦИТАДЕЛЬ",
-  owner:"red",buildings:["yard"]
+  kind:"hq",name:"ЦИТАДЕЛЬ",owner:"red",
+  buildings:["yard"]
  });
 
- if(S.mission===0){
+ if(i===0){
   S.targets=[9,10,11];
-  for(const p of S.targets){
-   N(p).kind="fort";
+  S.targets.forEach(p=>{
    N(p).owner="blue";
-  }
- }
-
- if(S.mission===1){
-  const p=id(2,1);
-  S.targets=[p];
-  Object.assign(N(p),{
-   name:"ЗАВОД",kind:"factory",
-   owner:"red",buildings:["factory"]
+   N(p).kind="fort";
+   N(p).buildings=["fort"];
   });
  }
 
- if(S.mission===2){
-  S.targets=[id(1,0),id(1,3)];
-  for(const p of S.targets){
-   Object.assign(N(p),{
-    kind:"radar",owner:"red",buildings:["radar"]
-   });
-  }
- }
-
- if(S.mission===3){
+ if(i===1){
   S.targets=[id(2,1)];
-  for(let c=0;c<C;c++)N(id(3,c)).owner="red";
   Object.assign(N(S.targets[0]),{
-   kind:"fort",name:"ГАРНИЗОН",
-   owner:"blue",buildings:["fort"]
+   owner:"red",kind:"factory",name:"ЗАВОД",
+   buildings:["factory"]
   });
  }
 
- if(S.mission===4){
+ if(i===2){
+  S.targets=[id(1,0),id(1,C-1)];
+  S.targets.forEach(p=>{
+   N(p).kind="radar";
+   N(p).buildings=["radar"];
+  });
+ }
+
+ if(i===3){
+  S.targets=[id(2,1)];
+  for(let k=0;k<C;k++)N(id(3,k)).owner="red";
+
+  Object.assign(N(S.targets[0]),{
+   owner:"blue",kind:"fort",name:"ГАРНИЗОН",
+   buildings:["fort","barracks"]
+  });
+ }
+
+ if(i===4){
   S.targets=[S.hq];
   N(S.hq).buildings.push("shield");
  }
-}
 
-function deploy(){
- const m=mission();
-
- const blue=S.nodes.filter(n=>
-  n.owner==="blue"&&n.id!==S.hq&&
-  !(S.mission===3&&S.targets.includes(n.id))
+ const blue=S.nodes.filter(n=>n.owner==="blue"&&
+  n.id!==S.hq&&!(i===3&&S.targets.includes(n.id))
  ).sort((a,b)=>a.r-b.r);
 
- const red=S.nodes.filter(n=>
-  n.owner==="red"&&n.id!==S.enemyHQ
- ).sort((a,b)=>b.r-a.r);
+ const red=S.nodes.filter(n=>n.owner==="red"&&n.id!==S.enemyHQ)
+  .sort((a,b)=>b.r-a.r);
 
  const army=["line","assault","armor","line","scout","guard"];
  const fleet=["frigate","cruiser","carrier","battleship"];
 
  let offset=0;
-
- if(S.mission===3){
-  for(let i=0;i<3;i++){
-   const u=addUnit("blue",S.targets[0],army[i]);
-   S.trapped.push(u.id);
+ if(i===3){
+  for(let j=0;j<3;j++){
+   S.trapped.push(addUnit("blue",S.targets[0],army[j]).id);
   }
   offset=3;
  }
 
- for(let i=offset;i<m.armies;i++){
-  const p=i===m.armies-1?S.hq:blue[(i-offset)%blue.length].id;
-  addUnit("blue",p,army[i%army.length]);
+ const count=m.blue+(d===0?2:0);
+
+ for(let j=offset;j<count;j++){
+  const p=j===count-1?S.hq:blue[(j-offset)%blue.length].id;
+  addUnit("blue",p,army[j%army.length]);
  }
 
- for(let i=0;i<m.enemies;i++){
-  const p=i===m.enemies-1?S.enemyHQ:red[i%red.length].id;
-  const u=addUnit("red",p,army[(i+1)%army.length]);
-  u.morale=87;
-  u.hp=94;
+ for(let j=0;j<m.red+(d===2?2:0);j++){
+  const p=j===m.red+(d===2?2:0)-1?S.enemyHQ:red[j%red.length].id;
+  const u=addUnit("red",p,army[j%army.length]);
+  u.hp=d===0?85:95;
+  u.morale=d===0?75:88;
  }
 
- for(let i=0;i<m.fleet;i++){
-  addUnit("blue",i===0?S.hq:blue[i%blue.length].id,fleet[i%4],true);
+ for(let j=0;j<m.bf;j++){
+  addUnit("blue",j===0?S.hq:blue[j%blue.length].id,fleet[j%4]);
  }
 
- for(let i=0;i<m.enemyFleet;i++){
-  addUnit("red",i===0?S.enemyHQ:red[i%red.length].id,fleet[i%4],true);
+ for(let j=0;j<m.rf;j++){
+  addUnit("red",j===0?S.enemyHQ:red[j%red.length].id,fleet[j%4]);
  }
+
+ for(const u of alive()){
+  const mem=u.side==="red"?S.memory:S.enemyMemory;
+
+  mem[u.id]={
+   pos:u.pos,hp:u.hp,number:u.number,
+   type:u.type,turn:0,fleet:u.fleet
+  };
+ }
+
+ intel();
+ planEnemy();
+
+ report("Операция «"+m.name+"» началась.","blue");
+ report("Получены исходные данные о противнике.");
+ report("Вражеские приказы зафиксированы.","green");
+
+ openGame();
+ hint("Нажмите на планету для информации. Двойное нажатие — поверхность.");
+ save();
 }
 
-/* Разведка и снабжение */
+/* Разведка */
 
 function area(start,radius){
  const seen=new Set([start]);
@@ -1154,8 +924,7 @@ function area(start,radius){
   for(const p of edge){
    for(const q of N(p).links){
     if(!seen.has(q)){
-     seen.add(q);
-     next.push(q);
+     seen.add(q);next.push(q);
     }
    }
   }
@@ -1168,11 +937,12 @@ function sight(side){
  const seen=new Set();
 
  for(const u of alive(side)){
-  const range=u.type==="scout"?2:1;
-  for(const id of area(u.pos,range)){
-   if(S.mission===2&&N(id).kind==="rocks"&&
-     id!==u.pos&&u.type!=="scout")continue;
-   seen.add(id);
+  const radius=u.type==="scout"?2:1;
+
+  for(const p of area(u.pos,radius)){
+   if(S.mission===2&&N(p).biome===5&&
+    p!==u.pos&&u.type!=="scout")continue;
+   seen.add(p);
   }
  }
 
@@ -1182,7 +952,7 @@ function sight(side){
   }
  }
 
- if(side==="blue")S.scouts.forEach(p=>seen.add(p));
+ if(side==="blue")S.scanned.forEach(p=>seen.add(p));
 
  return seen;
 }
@@ -1190,34 +960,36 @@ function sight(side){
 function updateMemory(side){
  const enemy=side==="blue"?"red":"blue";
  const mem=side==="blue"?S.memory:S.enemyMemory;
- const seen=sight(side);
+ const visible=sight(side);
 
  for(const id of Object.keys(mem)){
   const u=U(id);
-  if(seen.has(mem[id].pos)&&
-    (!u||u.hp<=0||u.pos!==mem[id].pos)){
+
+  if(visible.has(mem[id].pos)&&
+   (!u||u.hp<=0||u.pos!==mem[id].pos)){
    delete mem[id];
   }
  }
 
  for(const u of alive(enemy)){
-  if(seen.has(u.pos)){
+  if(visible.has(u.pos)){
    mem[u.id]={
-    pos:u.pos,hp:u.hp,type:u.type,
-    number:u.number,fleet:u.fleet,turn:S.turn
+    pos:u.pos,hp:u.hp,type:u.type,number:u.number,
+    fleet:u.fleet,turn:S.turn
    };
   }
  }
 }
 
-function updateIntel(){
+function intel(){
  updateMemory("blue");
  updateMemory("red");
 }
 
-function blockaded(n){
+function blockade(n){
  if(n.owner==="neutral")return false;
  const enemy=n.owner==="blue"?"red":"blue";
+
  return at(n.id,enemy).some(u=>u.fleet)&&
   !at(n.id,n.owner).some(u=>u.fleet);
 }
@@ -1225,8 +997,7 @@ function blockaded(n){
 function supply(side){
  const root=side==="blue"?S.hq:S.enemyHQ;
  const result=new Set();
-
- if(N(root).owner!==side||blockaded(N(root)))return result;
+ if(N(root).owner!==side||blockade(N(root)))return result;
 
  result.add(root);
  const queue=[root];
@@ -1234,22 +1005,22 @@ function supply(side){
  while(queue.length){
   const p=queue.shift();
   for(const q of N(p).links){
-   if(!result.has(q)&&N(q).owner===side&&!blockaded(N(q))){
-    result.add(q);
-    queue.push(q);
+   if(!result.has(q)&&N(q).owner===side&&!blockade(N(q))){
+    result.add(q);queue.push(q);
    }
   }
  }
  return result;
 }
 
-function getIncome(){
- const supplied=supply("blue");
- let total=45;
+function income(){
+ const connected=supply("blue");
+ let total=S.difficulty===0?110:80;
+
  for(const n of S.nodes){
-  if(n.owner==="blue"&&supplied.has(n.id)){
-   total+=8;
-   if(has(n,"factory"))total+=45;
+  if(n.owner==="blue"&&connected.has(n.id)){
+   total+=11;
+   if(has(n,"factory"))total+=55;
   }
  }
  return total;
@@ -1257,8 +1028,7 @@ function getIncome(){
 
 function distance(a,b){
  if(a===b)return 0;
- let edge=[a];
- let d=0;
+ let edge=[a],d=0;
  const seen=new Set(edge);
 
  while(edge.length){
@@ -1267,10 +1037,7 @@ function distance(a,b){
   for(const p of edge){
    for(const q of N(p).links){
     if(q===b)return d;
-    if(!seen.has(q)){
-     seen.add(q);
-     next.push(q);
-    }
+    if(!seen.has(q)){seen.add(q);next.push(q)}
    }
   }
   edge=next;
@@ -1278,28 +1045,23 @@ function distance(a,b){
  return 99;
 }
 
-/* Независимое планирование ИИ.
-   Не читает S.orders и не вызывается при приказах игрока. */
+/* ИИ принимает решение только до планирования игрока */
 
-function lockEnemyOrders(){
- const m=mission();
+function planEnemy(){
+ const m=M();
  const fixed={};
- const concentrations={};
- const known=Object.values(S.enemyMemory);
+ const concentration={};
+ const memory=Object.values(S.enemyMemory);
 
  if(!S.plan||S.turn>S.plan.until){
-  const style=choose([
-   "center","left","right","reserve","objective"
-  ]);
-
-  const col=style==="left"?0:
-   style==="right"?m.cols-1:
-   Math.floor(m.cols/2);
+  const style=choose(["center","left","right","reserve","objective"]);
+  const k=style==="left"?0:
+   style==="right"?m.k-1:Math.floor(m.k/2);
 
   S.plan={
    style,
    target:style==="objective"&&S.targets.length?
-    choose(S.targets):(m.rows-2)*m.cols+col,
+    choose(S.targets):(m.r-2)*m.k+k,
    until:S.turn+2+Math.floor(rand()*3)
   };
  }
@@ -1308,7 +1070,7 @@ function lockEnemyOrders(){
   let target=S.plan.target;
   if(N(target).owner==="red")target=S.hq;
 
-  if(u.pos===S.enemyHQ&&!u.fleet&&rand()<.72){
+  if(u.pos===S.enemyHQ&&!u.fleet&&rand()<.7){
    fixed[u.id]={kind:"defend",to:u.pos};
    continue;
   }
@@ -1317,317 +1079,265 @@ function lockEnemyOrders(){
 
   for(const p of [u.pos,...N(u.pos).links]){
    const n=N(p);
-   let score=rand()*15;
+   let score=rand()*(S.difficulty===0?25:14);
 
-   score+=(distance(u.pos,target)-distance(p,target))*17;
-   score+=(n.r-N(u.pos).r)*5;
-   if(n.owner!=="red")score+=8;
-   if(S.targets.includes(p))score+=10;
-   if(p===S.hq)score+=35;
+   score+=(distance(u.pos,target)-distance(p,target))*
+    [10,15,19][S.difficulty];
+
+   score+=(n.r-N(u.pos).r)*4;
+   if(n.owner!=="red")score+=7;
+   if(S.targets.includes(p))score+=9;
+   if(p===S.hq)score+=28;
 
    let threat=0;
-   for(const k of known){
+
+   for(const k of memory){
     if(k.pos===p){
      threat+=k.hp*Math.pow(.65,S.turn-k.turn);
     }
    }
 
-   score-=threat*(u.fleet?.035:.095);
+   score-=threat*(u.fleet?.035:.08);
 
    if(p===u.pos){
-    score+=5;
-    if(u.hp<45)score+=20;
-    if(n.kind==="fort")score+=6;
-    if(S.plan.style==="reserve"&&n.r<2)score+=14;
+    score+=S.difficulty===0?12:5;
+    if(u.hp<42)score+=16;
+    if(has(n,"fort"))score+=4;
+    if(S.plan.style==="reserve"&&n.r<2)score+=13;
    }
 
-   if(u.fleet&&n.owner==="blue")score+=13;
+   const count=concentration[p]||0;
+   score+=count===1?3:-count*5;
 
-   const count=concentrations[p]||0;
-   score+=count===1?4:-count*5;
-
-   if(score>bestScore){
-    bestScore=score;
-    best=p;
-   }
+   if(score>bestScore){bestScore=score;best=p}
   }
 
   fixed[u.id]=Object.freeze({
-   kind:best===u.pos?"defend":"move",
-   to:best
+   kind:best===u.pos?"defend":"move",to:best
   });
 
-  concentrations[best]=(concentrations[best]||0)+1;
+  concentration[best]=(concentration[best]||0)+1;
  }
 
  S.enemyOrders=Object.freeze(fixed);
 }
 
-/* Управление */
+/* Приказы и управление */
+
+function inspect(id){
+ planet=id;
+ if(!busy){selected=null;mode=""}
+ if(view==="surface")resetCam();
+ hint(`${N(id).name}. ${biomes[N(id).biome].name} планета.`);
+ ui();
+}
 
 function selectUnit(id,focus=false){
- if(busy||S.finished)return;
+ if(busy)return;
  const u=U(id);
  if(!u||u.side!=="blue"||u.hp<=0)return;
 
- selected=id;
- inspected=u.pos;
- cameraNode=u.pos;
- mode="move";
+ selected=id;planet=u.pos;mode="";
+ if(focus)focusUnit();
 
- if(focus){
-  cam.x=N(u.pos).x;
-  cam.y=N(u.pos).y;
- }
-
- hint(`${u.number}-е соединение: выберите соседнюю позицию.`);
- renderUI();
+ hint(`Выбрано: ${u.number} · ${types[u.type].name}. Выберите приказ.`);
+ ui();
 }
 
-function inspectNode(id){
- inspected=id;
- cameraNode=id;
- selected=null;
- mode="";
- const n=N(id);
- const seen=sight("blue").has(id);
+function action(kind){
+ if(busy)return;
+ const u=own();
 
- hint(`${n.name} — ${terrain[n.kind]}. ${
-  seen?"Район наблюдается.":"Нет актуальных разведданных."
- }`);
+ if(kind!=="scan"&&!u)return;
+ if(kind==="support"&&!u.fleet)return;
+ if(kind==="evac"&&u.fleet)return;
+ if(kind==="scan"&&S.scans<=0)return;
 
- renderUI();
-}
+ mode=mode===kind?"":kind;
 
-function chooseNode(id){
- if(busy){
-  cameraNode=id;
-  autoCamera=false;
-  currentScene=animation?.events?.find(e=>e.pos===id)||null;
-  $("autoBtn").textContent="Ручная";
-  return;
+ if(view!=="sector"){
+  view="sector";resetCam();
  }
 
- const u=ownUnit();
+ const messages={
+  move:"Выберите подсвеченную соседнюю планету.",
+  scan:"Выберите район для разведки.",
+  support:"Выберите свою или соседнюю позицию для поддержки.",
+  evac:"Выберите соседнюю дружественную позицию. Цена: 20 кредитов."
+ };
+
+ hint(messages[mode]||"Режим отменён.");
+ ui();
+
+ if(window.innerWidth<760){
+  $("mapFrame").scrollIntoView({behavior:"smooth",block:"start"});
+ }
+}
+
+function refund(id){
+ if(S.orders[id]?.kind==="evac")S.money+=20;
+}
+
+function target(id){
+ if(busy)return;
 
  if(mode==="scan"){
   if(S.scans<=0)return;
   const zone=area(id,S.mission===2?0:1);
-  S.scouts=[...new Set([...S.scouts,...zone])];
+  S.scanned=[...new Set([...S.scanned,...zone])];
   S.scans--;
+
   updateMemory("blue");
-  const count=alive("red").filter(v=>zone.has(v.pos)).length;
-  log(`Разведка: ${N(id).name}. Обнаружено соединений: ${count}.`,"gold");
-  hint(`Разведка завершена. Обнаружено соединений: ${count}.`);
-  mode="";
-  inspected=id;
-  cameraNode=id;
-  soundEffect("scan");
-  save();
-  renderUI();
+
+  const count=alive("red").filter(u=>zone.has(u.pos)).length;
+  report(`${N(id).name}: обнаружено соединений — ${count}.`,"gold");
+  hint(`Разведка завершена. Обнаружено: ${count}.`);
+  planet=id;mode="";
+  soundFx("scan");
+  ui();save();
   return;
  }
 
- if(!u||!mode){
-  inspectNode(id);
-  return;
- }
-
- const nearby=connected(u.pos,id);
+ const u=own();
+ if(!u||!mode){inspect(id);return}
 
  if(mode==="support"){
-  if(!u.fleet||(!nearby&&id!==u.pos)){
-   hint("Поддержка доступна на своей или соседней позиции.");
+  if(!u.fleet||(!linked(u.pos,id)&&u.pos!==id)){
+   hint("Огневая поддержка доступна только в пределах одного перехода.");
    return;
   }
-
-  S.orders[u.id]={kind:"support",to:id};
-  hint(`Огневая поддержка: ${N(id).name}.`);
- }else if(mode==="evac"){
-  if(u.fleet||!nearby||N(id).owner!=="blue"){
-   hint("Для эвакуации выберите соседнюю дружественную позицию.");
-   return;
-  }
-
-  const previous=S.orders[u.id];
-  if(previous?.kind!=="evac"&&S.money<30){
-   hint("Недостаточно кредитов.");
-   return;
-  }
-
-  if(previous?.kind!=="evac")S.money-=30;
-  S.orders[u.id]={kind:"evac",to:id};
-  hint(`Эвакуация к ${N(id).name}.`);
- }else{
-  if(id===u.pos){
-   inspectNode(id);
-   return;
-  }
-
-  if(!nearby){
-   hint("Требуется соседняя позиция, соединённая маршрутом.");
-   return;
-  }
-
-  refundOrder(u.id);
-  S.orders[u.id]={kind:"move",to:id};
-  hint(`Маршрут назначен: ${N(u.pos).name} → ${N(id).name}.`);
+ }else if(!linked(u.pos,id)){
+  hint("Недоступная позиция. Выберите соседнюю планету.");
+  return;
  }
 
- mode="move";
- soundEffect("click");
- save();
- renderUI();
-}
+ if(mode==="evac"){
+  if(N(id).owner!=="blue"||u.fleet){
+   hint("Эвакуация доступна только на свою планету.");
+   return;
+  }
 
-function refundOrder(id){
- if(S.orders[id]?.kind==="evac")S.money+=30;
+  if(S.orders[u.id]?.kind!=="evac"&&S.money<20){
+   hint("Недостаточно кредитов.");return;
+  }
+ }
+
+ refund(u.id);
+ if(mode==="evac")S.money-=20;
+
+ S.orders[u.id]={kind:mode,to:id};
+ hint(`${u.number}: ${orderText(u)}. Приказ принят.`);
+ mode="";
+ soundFx("click");
+ ui();save();
 }
 
 function defend(){
- const u=ownUnit();
+ const u=own();
  if(!u||busy)return;
- refundOrder(u.id);
+
+ refund(u.id);
  S.orders[u.id]={kind:"defend",to:u.pos};
- hint("Соединение будет удерживать позицию.");
- mode="move";
- save();
- renderUI();
+ mode="";
+ hint("Соединение будет удерживать и укреплять позицию.");
+ ui();save();
 }
 
-function cancelOrder(){
+function cancel(){
  if(busy)return;
 
- if(mode==="scan"||mode==="support"||mode==="evac"){
-  mode=selected?"move":"";
-  hint("Режим отменён.");
+ if(mode){
+  mode="";
+  hint("Выбор действия отменён.");
  }else if(selected){
-  refundOrder(selected);
+  refund(selected);
   delete S.orders[selected];
   hint("Приказ отменён.");
+ }else{
+  hint("Нет выбранного соединения.");
  }
 
- save();
- renderUI();
+ ui();save();
 }
 
-function setMode(value){
- if(busy)return;
- const u=ownUnit();
-
- if(value==="support"&&!u?.fleet)return;
- if(value==="evac"&&(!u||u.fleet))return;
- if(value==="scan"&&S.scans<=0)return;
-
- mode=mode===value?(selected?"move":""):value;
-
- const messages={
-  scan:"Выберите район для орбитального сканирования.",
-  support:"Выберите планету для огневой поддержки.",
-  evac:"Выберите соседнюю свою планету. Стоимость — 30 кредитов."
- };
-
- hint(messages[mode]||"Режим отменён.");
- renderUI();
+function orderText(u){
+ const o=S.orders[u.id];
+ if(!o)return "Удерживать позицию";
+ if(o.kind==="defend")return "Усиленная оборона";
+ const labels={move:"Движение",evac:"Эвакуация",support:"Поддержка"};
+ return `${labels[o.kind]} → ${N(o.to).name}`;
 }
 
-/* Экономика */
+/* Строительство и пополнение */
 
-function buildMenu(){
- if(busy||inspected===null)return;
- const n=N(inspected);
+function shop(kind){
+ if(busy||planet===null)return;
+ const n=N(planet);
 
- if(n.owner!=="blue"){
-  hint("Строить можно только на своих планетах.");
-  return;
+ if(n.owner!=="blue"){hint("Необходимо контролировать планету.");return}
+ if(n.job){hint("Очередь производства занята.");return}
+
+ if(kind==="army"&&!has(n,"barracks")){
+  hint("Сначала постройте казармы.");return;
+ }
+ if(kind==="fleet"&&!has(n,"yard")){
+  hint("Сначала постройте верфь.");return;
  }
 
- if(n.job){
-  hint("На позиции уже выполняется строительный заказ.");
-  return;
- }
+ let html=`<p>${n.name}. В наличии: ${S.money} кредитов.</p><div class="shop">`;
 
- let html=`<p>${n.name}. Доступно: ${S.money} кредитов.</p><div class="shop">`;
+ const list=kind==="build"?structures:types;
 
- for(const [key,b] of Object.entries(buildings)){
-  const disabled=has(n,key)||S.money<b.cost;
+ for(const [key,t] of Object.entries(list)){
+  if(kind==="army"&&t.fleet)continue;
+  if(kind==="fleet"&&!t.fleet)continue;
+
+  const exists=kind==="build"&&has(n,key);
+  const disabled=exists||S.money<t.cost;
+
+  const desc=kind==="build"?
+   `${t.desc} · ${t.time} ход.`:
+   kind==="army"?
+    `Атака ${t.a} · Оборона ${t.d} · 1 ход`:
+    `Мощь ${t.s} · 2 хода`;
+
   html+=`
   <button ${disabled?"disabled":""}
-   onclick="startBuild('${key}')">
-   <span>${b.name}<small>${b.desc} · ${b.time} ход.</small></span>
-   <span class="gold">${has(n,key)?"✓":b.cost}</span>
+   onclick="purchase('${kind}','${key}')">
+   <span>${t.name}<small>${desc}</small></span>
+   <span class="gold">${exists?"✓":t.cost}</span>
   </button>`;
  }
 
  html+="</div>";
 
- dialog("Строительство",html,[{text:"Закрыть"}]);
+ dialog(kind==="build"?"Строительство":
+  kind==="army"?"Новые дивизии":"Космическая верфь",
+  html,[{text:"Закрыть"}]);
 }
 
-function startBuild(key){
- const n=N(inspected);
- const b=buildings[key];
+function purchase(kind,key){
+ if(busy)return;
+ const n=N(planet);
+ const t=kind==="build"?structures[key]:types[key];
 
- if(busy||!b||n.owner!=="blue"||n.job||
-   has(n,key)||S.money<b.cost)return;
+ if(!t||n.owner!=="blue"||n.job||S.money<t.cost)return;
+ if(kind==="build"&&has(n,key))return;
+ if(kind==="army"&&!has(n,"barracks"))return;
+ if(kind==="fleet"&&!has(n,"yard"))return;
 
- S.money-=b.cost;
- n.job={kind:"building",key,remaining:b.time,total:b.time};
- log(`${n.name}: начато строительство — ${b.name}.`,"blue");
+ const duration=kind==="build"?t.time:kind==="army"?1:2;
+
+ S.money-=t.cost;
+ n.job={kind,key,remaining:duration,total:duration};
+ report(`${n.name}: заказано — ${t.name}.`,"blue");
  closeDialog();
- hint("Инженеры приступили к строительству.");
- save();
- renderUI();
+
+ hint("Заказ принят. Производство началось.");
+ ui();save();
 }
 
-function fleetMenu(){
- if(busy||inspected===null)return;
- const n=N(inspected);
-
- if(n.owner!=="blue"||!has(n,"yard")){
-  hint("Необходима собственная космическая верфь.");
-  return;
- }
-
- if(n.job){
-  hint("Верфь или строительная площадка занята.");
-  return;
- }
-
- let html=`<p>${n.name}. Заказ выполняется два хода.</p><div class="shop">`;
-
- for(const [key,t] of Object.entries(types)){
-  if(!t.price)continue;
-
-  html+=`
-  <button ${S.money<t.price?"disabled":""}
-   onclick="orderShip('${key}')">
-   <span>${t.name}<small>Космическая мощь: ${t.space}</small></span>
-   <span class="gold">${t.price}</span>
-  </button>`;
- }
-
- html+="</div>";
-
- dialog("Космическая верфь",html,[{text:"Закрыть"}]);
-}
-
-function orderShip(key){
- const n=N(inspected);
- const t=types[key];
-
- if(busy||!t?.price||n.owner!=="blue"||
-   n.job||!has(n,"yard")||S.money<t.price)return;
-
- S.money-=t.price;
- n.job={kind:"ship",key,remaining:2,total:2};
- log(`${n.name}: заказан ${t.name}.`,"blue");
- closeDialog();
- save();
- renderUI();
-}
-
-function processEconomy(){
+function economy(){
  const supplied=supply("blue");
 
  for(const n of S.nodes){
@@ -1636,524 +1346,447 @@ function processEconomy(){
   n.job.remaining--;
 
   if(n.job.remaining<=0){
-   const j=n.job;
-   if(j.kind==="building"){
-    n.buildings.push(j.key);
-    log(`${n.name}: построено — ${buildings[j.key].name}.`,"green");
+   const job=n.job;
+
+   if(job.kind==="build"){
+    n.buildings.push(job.key);
+    report(`${n.name}: построено — ${structures[job.key].name}.`,"green");
    }else{
-    addUnit("blue",n.id,j.key,true);
-    log(`${n.name}: прибыл новый ${types[j.key].name}.`,"green");
+    addUnit("blue",n.id,job.key);
+    report(`${n.name}: прибыло подкрепление — ${types[job.key].name}.`,"green");
    }
+
    n.job=null;
   }
  }
 
- const income=getIncome();
- S.money+=income;
- log(`Поступление в бюджет: +${income} кредитов.`,"gold");
+ const money=income();
+ S.money+=money;
+ report(`Получено ${money} кредитов.`,"gold");
 }
 
-/* Интерфейс */
-
-function orderText(u){
- const o=S.orders[u.id];
- if(!o)return "Ожидание";
- if(o.kind==="defend")return "Оборона";
- const labels={move:"Перелёт",support:"Поддержка",evac:"Эвакуация"};
- return `${labels[o.kind]} → ${N(o.to).name}`;
-}
+/* Формирование интерфейса */
 
 function progressText(){
- const controlled=S.targets.filter(p=>N(p).owner==="blue").length;
+ const count=S.targets.filter(p=>N(p).owner==="blue").length;
 
- if(S.mission===0)return `Крепости: ${controlled}/3. Необходимо 2.`;
- if(S.mission===1)return `Удержание завода: ${S.progress}/3.`;
- if(S.mission===2)return `Станции связи: ${controlled}/2.`;
+ if(S.mission===0)return `Удерживается крепостей: ${count}/3.`;
+ if(S.mission===1)return `Удержание завода: ${S.progress}/3 хода.`;
+ if(S.mission===2)return `Станции: ${count}/2.`;
  if(S.mission===3)return `Коридор: ${S.progress}/2. Гарнизон: ${
   S.trapped.filter(id=>U(id)?.hp>0).length
  }/3.`;
 
- return `Контроль: ${Math.floor(
+ return "Контроль: "+Math.floor(
   S.nodes.filter(n=>n.owner==="blue").length/S.nodes.length*100
- )}%.`;
+ )+"%.";
 }
 
-function renderUI(){
+function unitCard(u){
+ return `<button class="unit ${selected===u.id?"selected":""}"
+  onclick="selectUnit('${u.id}',true)">
+  <span>${u.fleet?"✦":"■"} ${u.number} · ${
+   u.fleet?types[u.type].name:"див."
+  } ${S.orders[u.id]?"✓":""}</span>
+  <b style="color:${u.hp>60?GREEN:u.hp>30?GOLD:RED}">${u.hp}%</b>
+ </button>`;
+}
+
+function ui(){
  if(!S)return;
 
- const own=alive("blue");
- const armies=own.filter(u=>!u.fleet);
- const fleet=own.filter(u=>u.fleet);
- const n=inspected!==null?N(inspected):null;
- const u=ownUnit();
+ const m=M(),n=N(planet),u=own();
+ const army=alive("blue");
+ const visible=sight("blue").has(n.id)||n.owner==="blue";
 
- $("missionName").textContent=mission().name;
- $("sectorName").textContent="СЕКТОР "+mission().sector;
- $("turnText").textContent=`${S.turn}/${mission().turns}`;
- $("credits").textContent=fmt(S.money);
- $("income").textContent="+"+getIncome();
- $("armyCount").textContent=armies.length;
- $("fleetCount").textContent=fleet.length;
- $("scans").textContent=S.scans;
+ $("missionName").textContent=m.name;
+ $("turn").textContent=`${S.turn}/${m.turns}`;
 
- $("territory").textContent=
-  S.nodes.filter(n=>n.owner==="blue").length+"/"+S.nodes.length;
+ $("stats").innerHTML=`
+ <span>Кредиты <b class="gold">${fmt(S.money)}</b></span>
+ <span>Доход <b class="green">+${income()}</b></span>
+ <span>Дивизии <b class="blue">${army.filter(a=>!a.fleet).length}</b></span>
+ <span>Флот <b class="blue">${army.filter(a=>a.fleet).length}</b></span>
+ <span>Разведка <b class="gold">${S.scans}</b></span>
+ <span>Приказы <b>${Object.keys(S.orders).length}/${army.length}</b></span>`;
 
- $("ordersCount").textContent=
-  Object.keys(S.orders).length+"/"+own.length;
-
- $("objective").textContent=mission().text;
+ $("objective").textContent=m.text;
  $("objectiveProgress").textContent=progressText();
 
- $("phaseName").textContent=busy?"ИСПОЛНЕНИЕ":"ПЛАНИРОВАНИЕ";
- $("lock").textContent=busy?
-  "Выполнение приказов":
-  "● Приказы противника зафиксированы";
+ $("mapTitle").textContent=view==="sector"?
+  "СЕКТОР "+m.sector:
+  "ПОВЕРХНОСТЬ / "+n.name;
 
- $("endTurn").disabled=busy||S.finished;
- $("menuBtn").disabled=busy;
- $("defendBtn").disabled=busy||!u;
- $("cancelBtn").disabled=busy||(!u&&mode!=="scan");
- $("scanBtn").disabled=busy||S.scans<=0;
- $("buildBtn").disabled=busy||!n||n.owner!=="blue";
- $("fleetBtn").disabled=busy||!n||n.owner!=="blue"||!has(n,"yard");
- $("supportBtn").disabled=busy||!u?.fleet;
- $("evacBtn").disabled=busy||!u||u.fleet;
+ $("viewBtn").textContent=view==="sector"?"🌍 Поверхность":"← В космос";
 
- for(const [id,key] of [
-  ["scanBtn","scan"],["supportBtn","support"],["evacBtn","evac"]
- ]){
-  $(id).classList.toggle("active",mode===key);
+ let html=`<div class="title" style="color:${col(n.owner)}">${n.name}</div>
+ <div class="muted">${biomes[n.biome].name} планета</div>
+ <div>${n.owner==="blue"?"Республика":n.owner==="red"?
+  "Конфедерация автоматонов":"Нейтральная территория"}</div>`;
+
+ if(visible){
+  html+=n.buildings.map(key=>
+   `<span class="tag">${structures[key].name}</span>`
+  ).join("");
+
+  if(n.owner==="blue"){
+   const supplied=supply("blue").has(n.id);
+   html+=`<div class="${supplied?"green":"red"}">
+    ${supplied?"Снабжение доступно":"Нет снабжения"}
+   </div>`;
+  }
+
+  if(blockade(n))html+=`<div class="red">Орбитальная блокада</div>`;
+
+  if(n.job&&n.owner==="blue"){
+   const j=n.job;
+   html+=`<div class="order">${
+    j.kind==="build"?structures[j.key].name:types[j.key].name
+   } · Осталось: ${j.remaining} ход.</div>`;
+  }
+
+  const enemies=at(n.id,"red");
+  if(enemies.length){
+   html+=`<div class="red">Противник: ${enemies.length} соедин.</div>`;
+  }
+ }else{
+  html+=`<div class="muted">Нет свежих разведданных.</div>`;
  }
 
- let html="";
+ $("planetInfo").innerHTML=html;
+ $("localUnits").innerHTML=at(n.id,"blue").map(unitCard).join("");
 
  if(u){
   const t=types[u.type];
 
-  html=`
-  <div class="selTitle blue">${u.number} · ${t.name}</div>
-  <div class="muted">${N(u.pos).name}</div>
-  <div class="barLabel">
-   <span>${u.fleet?"Целостность":"Личный состав"}</span>
-   <b>${u.fleet?u.hp+"%":fmt(u.hp*100)}</b>
-  </div>
-  <div class="bar"><div style="width:${u.hp}%;background:${
-   u.hp>60?GREEN:u.hp>30?GOLD:RED
-  }"></div></div>
-  <div class="barLabel"><span>Боевой дух</span><b>${u.morale}%</b></div>
-  <div class="bar"><div style="width:${u.morale}%;background:${BLUE}"></div></div>
-  <div class="details">
-   <div>Атака<b>${t.a}</b></div>
-   <div>Оборона<b>${t.d}</b></div>
-   <div>Космос<b>${t.space}</b></div>
-   <div>Укрепления<b>+${Math.round(u.fort*100)}%</b></div>
-  </div>
-  <div class="order">${orderText(u)}</div>`;
- }else if(n){
-  const seen=sight("blue").has(n.id)||n.owner==="blue";
-  const buildingText=n.buildings.map(k=>buildings[k].name).join(", ");
-
-  html=`
-  <div class="selTitle" style="color:${color(n.owner)}">${n.name}</div>
-  <div class="muted">${terrain[n.kind]}</div>
-  <p style="margin-top:8px">${
-   n.owner==="blue"?"Республика":
-   n.owner==="red"?"Автоматоны":"Нейтральная территория"
-  }</p>`;
-
-  if(seen){
-   html+=`<p style="margin-top:8px;font-size:12px">
-   Постройки: ${buildingText||"нет"}.</p>`;
-
-   if(n.job&&n.owner==="blue"){
-    const j=n.job;
-    html+=`<div class="order">${
-     j.kind==="building"?buildings[j.key].name:types[j.key].name
-    }: осталось ${j.remaining} ход.</div>`;
-   }
-
-   if(blockaded(n))html+=`<p class="red">Орбитальная блокада!</p>`;
-
-   if(n.owner==="blue"){
-    html+=`<p class="${supply("blue").has(n.id)?"green":"red"}">
-    ${supply("blue").has(n.id)?"Снабжение доступно":"Нет снабжения"}</p>`;
-   }
-
-   for(const a of at(n.id,"blue")){
-    html+=`<button class="wide small" style="margin-top:5px"
-     onclick="selectUnit('${a.id}')">${a.number} · ${types[a.type].name}</button>`;
-   }
-  }else{
-   html+=`<p class="muted" style="margin-top:8px">Нет свежих разведданных.</p>`;
-  }
+  $("unitInfo").innerHTML=`
+   <div class="title blue">${u.number} · ${t.name}</div>
+   <div class="muted">${N(u.pos).name}</div>
+   <div style="margin-top:8px">
+    ${u.fleet?"Целостность":"Личный состав"}:
+    <b>${u.fleet?u.hp+"%":fmt(u.hp*100)}</b>
+   </div>
+   <div class="bar"><div style="width:${u.hp}%;background:${
+    u.hp>60?GREEN:u.hp>30?GOLD:RED
+   }"></div></div>
+   <div>Боевой дух: ${u.morale}%</div>
+   <div class="bar"><div style="width:${u.morale}%;background:${BLUE}"></div></div>
+   <div class="muted">Атака: ${t.a} · Оборона: ${t.d} · Космос: ${t.s}</div>
+   <div class="order">${orderText(u)}</div>`;
  }else{
-  html=`<div class="muted">Выберите планету или соединение.</div>`;
+  $("unitInfo").innerHTML=`<div class="muted">
+   Выберите соединение на карте или в списке.
+  </div>`;
  }
 
- $("selection").innerHTML=html;
+ $("roster").innerHTML=army.map(unitCard).join("");
 
- $("roster").innerHTML=own.map(a=>`
- <button class="rosterUnit ${selected===a.id?"selected":""}"
-  onclick="selectUnit('${a.id}',true)">
-  <span>${a.fleet?"✦":"■"} ${a.number} · ${
-   a.fleet?types[a.type].name:"див."
-  } ${S.orders[a.id]?"✓":""}</span>
-  <span style="color:${a.hp>60?GREEN:a.hp>30?GOLD:RED}">${a.hp}%</span>
- </button>`).join("");
+ $("surfaceBtn").disabled=!visible;
+ $("buildBtn").disabled=busy||n.owner!=="blue"||!!n.job;
+ $("recruitBtn").disabled=busy||n.owner!=="blue"||!has(n,"barracks")||!!n.job;
+ $("shipBtn").disabled=busy||n.owner!=="blue"||!has(n,"yard")||!!n.job;
+ $("scanBtn").disabled=busy||S.scans<=0;
+ $("replayBtn").disabled=busy||!n.surface.lastBattle;
+
+ $("moveBtn").disabled=busy||!u;
+ $("defendBtn").disabled=busy||!u;
+ $("supportBtn").disabled=busy||!u?.fleet;
+ $("evacBtn").disabled=busy||!u||u.fleet;
+ $("cancelBtn").disabled=busy||(!u&&!mode);
+ $("findBtn").disabled=!u;
+ $("endTurn").disabled=busy||S.finished;
+ $("menuBtn").disabled=busy;
+
+ for(const [id,key] of [
+  ["moveBtn","move"],["scanBtn","scan"],
+  ["supportBtn","support"],["evacBtn","evac"]
+ ]){
+  $(id).classList.toggle("active",mode===key);
+ }
+
+ $("lock").textContent=busy?
+  "Исполнение приказов":
+  "● Вражеские приказы зафиксированы";
 
  $("log").innerHTML=S.log.map(l=>`
- <div class="logLine ${l.cls}">
-  <time>ХОД ${l.turn}</time>${l.text}
- </div>`).join("");
-
- updateCameraLabel();
+  <div class="logLine ${l.cls}">
+   <time>ХОД ${l.turn}</time>${l.text}
+  </div>`).join("");
 }
 
-function updateCameraLabel(){
- if(!S||cameraNode===null)return;
- const n=N(cameraNode);
-
- $("cameraTitle").textContent="КАМЕРА / "+n.name;
-
- const seen=sight("blue").has(n.id)||n.owner==="blue";
-
- $("cameraInfo").textContent=currentScene?.label||
-  (seen?
-   `${terrain[n.kind]} · Наши соединения: ${at(n.id,"blue").length} · ${
-    n.job&&n.owner==="blue"?"Идёт строительство":"Наблюдение"
-   }`:
-   "Нет прямой связи с поверхностью. Проведите разведку.");
-}
-
-/* Звуковой движок Web Audio */
+/* Звуки */
 
 function toggleSound(){
  sound=!sound;
 
  if(sound){
   try{
-   const Audio=window.AudioContext||window.webkitAudioContext;
-   if(!Audio)throw new Error();
-   if(!audio)audio=new Audio();
+   const A=window.AudioContext||window.webkitAudioContext;
+   if(!A)throw Error();
+   if(!audio)audio=new A();
    audio.resume();
-   soundEffect("click");
-  }catch(e){
-   sound=false;
-  }
+   soundFx("click");
+  }catch(e){sound=false}
  }
 
- $("soundMenu").textContent=sound?"Звук: вкл.":"Звук: выкл.";
- $("soundGame").textContent=sound?"🔊":"🔇";
+ $("menuSound").textContent=sound?"Звук: вкл.":"Звук: выкл.";
+ $("soundBtn").textContent=sound?"🔊":"🔇";
 }
 
-function soundEffect(kind){
+function soundFx(kind){
  if(!sound||!audio)return;
- const now=audio.currentTime;
-
- const oscillator=audio.createOscillator();
- const gain=audio.createGain();
-
  const presets={
-  click:[650,950,.07,.035,"sine"],
-  shot:[1150,90,.11,.027,"sawtooth"],
-  boom:[115,25,.38,.065,"triangle"],
-  engine:[65,180,.45,.03,"sawtooth"],
-  scan:[350,1600,.22,.035,"sine"]
+  click:[650,920,.07,.025,"sine"],
+  shot:[1200,100,.11,.021,"sawtooth"],
+  boom:[115,26,.35,.055,"triangle"],
+  engine:[70,170,.55,.025,"sawtooth"],
+  scan:[350,1450,.24,.035,"sine"]
  };
 
  const p=presets[kind]||presets.click;
+ const o=audio.createOscillator();
+ const g=audio.createGain();
+ const t=audio.currentTime;
 
- oscillator.type=p[4];
- oscillator.frequency.setValueAtTime(p[0],now);
- oscillator.frequency.exponentialRampToValueAtTime(p[1],now+p[2]);
+ o.type=p[4];
+ o.frequency.setValueAtTime(p[0],t);
+ o.frequency.exponentialRampToValueAtTime(p[1],t+p[2]);
+ g.gain.setValueAtTime(p[3],t);
+ g.gain.exponentialRampToValueAtTime(.0001,t+p[2]);
 
- gain.gain.setValueAtTime(p[3],now);
- gain.gain.exponentialRampToValueAtTime(.0001,now+p[2]);
-
- oscillator.connect(gain);
- gain.connect(audio.destination);
- oscillator.start(now);
- oscillator.stop(now+p[2]);
+ o.connect(g);g.connect(audio.destination);
+ o.start(t);o.stop(t+p[2]);
 }
 
-/* Canvas и свободная камера */
-
-function fitCanvas(canvas,context){
- const rect=canvas.getBoundingClientRect();
- const ratio=Math.min(window.devicePixelRatio||1,1.8);
-
- canvas.width=Math.max(1,Math.round(rect.width*ratio));
- canvas.height=Math.max(1,Math.round(rect.height*ratio));
- context.setTransform(ratio,0,0,ratio,0,0);
-
- return {w:rect.width,h:rect.height};
-}
+/* Свободная камера */
 
 function resize(){
- mapSize=fitCanvas(map,ctx);
- viewSize=fitCanvas(camera,view);
+ const r=canvas.getBoundingClientRect();
+ const d=Math.min(devicePixelRatio||1,1.7);
+
+ W=r.width;H=r.height;
+ canvas.width=Math.max(1,Math.round(W*d));
+ canvas.height=Math.max(1,Math.round(H*d));
+ c.setTransform(d,0,0,d,0,0);
 }
 
-function baseZoom(){
- return Math.min(mapSize.w/1000,mapSize.h/760);
+function base(){
+ return Math.min(W/1000,H/(view==="sector"?760:650))||1;
 }
 
-function worldToScreen(x,y){
- const z=baseZoom()*cam.z;
- return {
-  x:(x-cam.x)*z+mapSize.w/2,
-  y:(y-cam.y)*z+mapSize.h/2
- };
+function screen(x,y){
+ const z=base()*cam.z;
+ return {x:(x-cam.x)*z+W/2,y:(y-cam.y)*z+H/2};
 }
 
-function screenToWorld(x,y){
- const z=baseZoom()*cam.z||1;
- return {
-  x:(x-mapSize.w/2)/z+cam.x,
-  y:(y-mapSize.h/2)/z+cam.y
- };
+function world(x,y){
+ const z=base()*cam.z;
+ return {x:(x-W/2)/z+cam.x,y:(y-H/2)/z+cam.y};
 }
 
-function limitCamera(){
- cam.x=clamp(cam.x,-100,1100);
- cam.y=clamp(cam.y,-100,860);
+function resetCam(){
+ cam={x:500,y:view==="sector"?380:325,z:1};
+ $("zoom").textContent="100%";
 }
 
-function zoomCamera(factor,x=mapSize.w/2,y=mapSize.h/2){
- const before=screenToWorld(x,y);
- cam.z=clamp(cam.z*factor,.65,5);
- const after=screenToWorld(x,y);
+function zoomBy(f,x=W/2,y=H/2){
+ const a=world(x,y);
+ cam.z=clamp(cam.z*f,.7,5);
+ const b=world(x,y);
 
- cam.x+=before.x-after.x;
- cam.y+=before.y-after.y;
+ cam.x+=a.x-b.x;
+ cam.y+=a.y-b.y;
 
- limitCamera();
- $("zoomText").textContent=Math.round(cam.z*100)+"%";
-
- if(busy)autoCamera=false;
+ $("zoom").textContent=Math.round(cam.z*100)+"%";
+ if(busy){auto=false;$("autoBtn").textContent="Ручная"}
 }
 
-function resetCamera(){
- cam={x:500,y:380,z:1};
- $("zoomText").textContent="100%";
+function focusUnit(){
+ const u=own();
+ if(!u)return;
+
+ if(view==="surface"){
+  planet=u.pos;resetCam();
+ }else{
+  cam.x=N(u.pos).x;
+  cam.y=N(u.pos).y;
+  cam.z=Math.max(cam.z,1.5);
+  $("zoom").textContent=Math.round(cam.z*100)+"%";
+ }
 }
 
-function focusSelection(){
- if(!S)return;
- const u=ownUnit();
- const id=u?u.pos:inspected;
+function openSurface(id=planet){
  if(id===null)return;
- cam.x=N(id).x;
- cam.y=N(id).y;
- cam.z=Math.max(cam.z,1.65);
- $("zoomText").textContent=Math.round(cam.z*100)+"%";
-}
+ const n=N(id);
+ const participating=cinematic?.battles?.some(b=>b.pos===id);
 
-function fullCamera(){
- $("cameraPanel").classList.toggle("full");
- requestAnimationFrame(resize);
-}
-
-function cycleCamera(step){
- if(!S)return;
-
- const ids=S.nodes.filter(n=>
-  n.owner==="blue"||sight("blue").has(n.id)
- ).map(n=>n.id);
-
- if(!ids.length)return;
-
- const i=ids.indexOf(cameraNode);
- cameraNode=ids[(i+step+ids.length)%ids.length];
- currentScene=animation?.events?.find(e=>e.pos===cameraNode)||null;
-
- if(busy){
-  autoCamera=false;
-  $("autoBtn").textContent="Ручная";
+ if(!sight("blue").has(id)&&n.owner!=="blue"&&!participating&&
+   !replaying){
+  hint("Поверхность скрыта. Проведите разведку.");
+  return;
  }
 
- updateCameraLabel();
+ planet=id;view="surface";mode="";
+ resetCam();ui();
+
+ hint("Поверхность "+n.name+
+  ". Перемещайте камеру и приближайте солдат.");
 }
 
-function toggleAuto(){
- autoCamera=!autoCamera;
- $("autoBtn").textContent=autoCamera?"Авто":"Ручная";
+function toggleView(){
+ if(busy){auto=false;$("autoBtn").textContent="Ручная"}
+
+ if(view==="sector"){
+  openSurface();
+ }else{
+  view="sector";
+  resetCam();ui();
+  hint("Стратегическая карта сектора.");
+ }
 }
 
-function changeSpeed(){
- speed=speed===1?2:speed===2?4:1;
- $("speedBtn").textContent="×"+speed;
+async function fullscreen(){
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else await $("mapFrame").requestFullscreen();
+ }catch(e){
+  hint("Полноэкранный режим недоступен в этом браузере.");
+ }
 }
 
 window.addEventListener("resize",resize);
+document.addEventListener("fullscreenchange",()=>requestAnimationFrame(resize));
 
-const pointers=new Map();
-let gesture=null;
-let pinch=null;
-let lastTap={at:0,id:null};
-let hitUnits=[];
-
-function pointerPoint(e){
- const r=map.getBoundingClientRect();
+function point(e){
+ const r=canvas.getBoundingClientRect();
  return {x:e.clientX-r.left,y:e.clientY-r.top};
 }
 
-function nearestNode(p,max=34){
+function nearest(p,max=35){
  let best=null,min=max;
  for(const n of S.nodes){
-  const q=worldToScreen(n.x,n.y);
+  const q=screen(n.x,n.y);
   const d=Math.hypot(q.x-p.x,q.y-p.y);
-  if(d<min){min=d;best=n;}
+  if(d<min){min=d;best=n}
  }
  return best;
 }
 
-map.addEventListener("pointerdown",e=>{
+canvas.addEventListener("pointerdown",e=>{
  if(!S||e.button!==0)return;
  e.preventDefault();
 
- const p=pointerPoint(e);
- pointers.set(e.pointerId,p);
- map.setPointerCapture(e.pointerId);
+ const p=point(e);
+ fingers.set(e.pointerId,p);
+ canvas.setPointerCapture(e.pointerId);
 
- if(pointers.size===2){
-  const [a,b]=[...pointers.values()];
-  pinch={
-   d:Math.hypot(a.x-b.x,a.y-b.y),
-   x:(a.x+b.x)/2,y:(a.y+b.y)/2
-  };
-  gesture=null;
-  return;
+ if(fingers.size===2){
+  const [a,b]=[...fingers.values()];
+  pinch={d:Math.hypot(a.x-b.x,a.y-b.y)};
+  pointer=null;return;
  }
 
- const marker=hitUnits.find(h=>
-  Math.abs(h.x-p.x)<h.w/2+4&&Math.abs(h.y-p.y)<h.h/2+4
- );
+ const marker=view==="sector"&&!busy&&!mode?
+  hitUnits.find(h=>Math.abs(h.x-p.x)<h.w/2+3&&
+   Math.abs(h.y-p.y)<h.h/2+3):null;
 
- gesture={
-  id:e.pointerId,start:p,last:p,
-  unit:!busy&&mode!=="scan"&&marker?.side==="blue"?marker.id:null,
-  marker,
-  moved:false
- };
+ pointer={id:e.pointerId,start:p,last:p,marker,moved:false};
 });
 
-map.addEventListener("pointermove",e=>{
- if(!pointers.has(e.pointerId))return;
- const p=pointerPoint(e);
- pointers.set(e.pointerId,p);
+canvas.addEventListener("pointermove",e=>{
+ if(!fingers.has(e.pointerId))return;
+ const p=point(e);
+ fingers.set(e.pointerId,p);
 
- if(pointers.size===2&&pinch){
-  const [a,b]=[...pointers.values()];
+ if(fingers.size===2&&pinch){
+  const [a,b]=[...fingers.values()];
   const d=Math.hypot(a.x-b.x,a.y-b.y);
-  const x=(a.x+b.x)/2,y=(a.y+b.y)/2;
 
-  if(pinch.d>5)zoomCamera(d/pinch.d,x,y);
-
-  const z=baseZoom()*cam.z||1;
-  cam.x-=(x-pinch.x)/z;
-  cam.y-=(y-pinch.y)/z;
-  pinch={d,x,y};
-  limitCamera();
-  return;
+  if(pinch.d>5)zoomBy(d/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);
+  pinch.d=d;return;
  }
 
- if(!gesture||gesture.id!==e.pointerId)return;
+ if(!pointer||pointer.id!==e.pointerId)return;
 
- if(Math.hypot(p.x-gesture.start.x,p.y-gesture.start.y)>6){
-  gesture.moved=true;
+ if(Math.hypot(p.x-pointer.start.x,p.y-pointer.start.y)>6){
+  pointer.moved=true;
  }
 
- if(gesture.moved&&!gesture.unit){
-  const z=baseZoom()*cam.z||1;
-  cam.x-=(p.x-gesture.last.x)/z;
-  cam.y-=(p.y-gesture.last.y)/z;
-  limitCamera();
-  if(busy){
-   autoCamera=false;
-   $("autoBtn").textContent="Ручная";
-  }
+ if(pointer.moved&&!pointer.marker){
+  const z=base()*cam.z;
+
+  cam.x=clamp(cam.x-(p.x-pointer.last.x)/z,-100,1100);
+  cam.y=clamp(cam.y-(p.y-pointer.last.y)/z,-100,850);
+
+  if(busy){auto=false;$("autoBtn").textContent="Ручная"}
  }
 
- gesture.last=p;
+ pointer.last=p;
 });
 
-map.addEventListener("pointerup",e=>{
- const p=pointerPoint(e);
- pointers.delete(e.pointerId);
+canvas.addEventListener("pointerup",e=>{
+ const p=point(e);
+ fingers.delete(e.pointerId);
 
- if(pinch){
-  pinch=null;
-  gesture=null;
-  return;
- }
+ if(pinch){pinch=null;pointer=null;return}
 
- const g=gesture;
- gesture=null;
+ const g=pointer;
+ pointer=null;
+
  if(!g||g.id!==e.pointerId)return;
 
- if(g.unit){
-  selectUnit(g.unit);
+ if(g.marker&&!busy){
+  selectUnit(g.marker.id);
+
   if(g.moved){
-   const n=nearestNode(p,48);
-   if(n)chooseNode(n.id);
+   const n=nearest(p,50);
+   if(n){
+    mode="move";
+    target(n.id);
+   }else{
+    hint("Перетащите маркер к центру соседней планеты.");
+   }
   }
   return;
  }
 
  if(g.moved)return;
 
- if(g.marker&&!busy){
-  const u=U(g.marker.id);
-  if(u&&u.side==="red"){
-   if(ownUnit()||mode==="scan"){
-    chooseNode(u.pos);
-   }else{
-    inspectNode(u.pos);
-    hint(`Контакт: ${u.number} · ${types[u.type].name}.`);
-   }
-   return;
-  }
+ if(view==="surface")return;
+
+ const n=nearest(p,34);
+ if(!n)return;
+
+ if(busy){
+  auto=false;$("autoBtn").textContent="Ручная";
+  openSurface(n.id);return;
  }
 
- const n=nearestNode(p,32);
+ if(mode){target(n.id);return}
 
- if(n){
-  const now=performance.now();
-  if(lastTap.id===n.id&&now-lastTap.at<350){
-   cam.x=n.x;cam.y=n.y;
-   cam.z=Math.max(cam.z,2.2);
-   $("zoomText").textContent=Math.round(cam.z*100)+"%";
-   cameraNode=n.id;
-  }else{
-   chooseNode(n.id);
-  }
-  lastTap={at:now,id:n.id};
- }else if(!busy){
-  selected=null;
-  inspected=null;
-  mode="";
-  hint("Свободная камера. Выберите соединение.");
-  renderUI();
+ const now=performance.now();
+
+ if(lastTap.id===n.id&&now-lastTap.t<400){
+  openSurface(n.id);
+  lastTap.id=null;
+ }else{
+  inspect(n.id);
+  lastTap={id:n.id,t:now};
  }
 });
 
-map.addEventListener("pointercancel",e=>{
- pointers.delete(e.pointerId);
- gesture=null;
- pinch=null;
+canvas.addEventListener("pointercancel",e=>{
+ fingers.delete(e.pointerId);pointer=null;pinch=null;
 });
 
-map.addEventListener("wheel",e=>{
+canvas.addEventListener("wheel",e=>{
  e.preventDefault();
- const p=pointerPoint(e);
- zoomCamera(Math.exp(-e.deltaY*.0014),p.x,p.y);
+ const p=point(e);
+ zoomBy(Math.exp(-e.deltaY*.0014),p.x,p.y);
 },{passive:false});
 
-map.addEventListener("contextmenu",e=>{
- e.preventDefault();
- cancelOrder();
+canvas.addEventListener("contextmenu",e=>{
+ e.preventDefault();cancel();
 });
 
 document.addEventListener("keydown",e=>{
@@ -2161,346 +1794,476 @@ document.addEventListener("keydown",e=>{
 
  if(e.key==="Escape"){
   if(!$("modal").classList.contains("hidden")){
-   closeDialog();
-   return;
+   closeDialog();return;
   }
-  if($("cameraPanel").classList.contains("full")){
-   fullCamera();return;
-  }
-  selected=null;
-  mode="";
-  renderUI();
+  if(view==="surface"){toggleView();return}
+  mode="";selected=null;ui();return;
  }
 
  if(!$("modal").classList.contains("hidden"))return;
 
  if(e.code==="Space"&&!e.repeat){
   e.preventDefault();
-  if(busy)skipAnimation=true;
-  else endTurn();
+  if(busy)skip=true;else confirmTurn();
  }
 
- const amount=65/cam.z;
+ if(e.code==="KeyF")toggleView();
 
- if(e.code==="KeyW")cam.y-=amount;
- if(e.code==="KeyS")cam.y+=amount;
- if(e.code==="KeyA")cam.x-=amount;
- if(e.code==="KeyD")cam.x+=amount;
-
- limitCamera();
+ const step=65/cam.z;
+ if(e.code==="KeyW")cam.y-=step;
+ if(e.code==="KeyS")cam.y+=step;
+ if(e.code==="KeyA")cam.x-=step;
+ if(e.code==="KeyD")cam.x+=step;
 });
 
-/* Базовые графические примитивы */
+/* Графические примитивы */
 
-function circle(c,x,y,r,fill,stroke=null,width=1){
+function rect(x,y,w,h,color){
+ c.fillStyle=color;c.fillRect(x,y,w,h);
+}
+
+function line(x1,y1,x2,y2,color,width=1){
+ c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);
+ c.strokeStyle=color;c.lineWidth=width;c.stroke();
+}
+
+function circle(x,y,r,fill,stroke=null,width=1){
  if(r<=0)return;
- c.beginPath();
- c.arc(x,y,r,0,TAU);
- if(fill){c.fillStyle=fill;c.fill();}
- if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}
+ c.beginPath();c.arc(x,y,r,0,TAU);
+ if(fill){c.fillStyle=fill;c.fill()}
+ if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
 }
 
-function line(c,x1,y1,x2,y2,col,w=1){
- c.beginPath();
- c.moveTo(x1,y1);
- c.lineTo(x2,y2);
- c.strokeStyle=col;
- c.lineWidth=w;
- c.stroke();
+function ellipse(x,y,rx,ry,color){
+ c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);
+ c.fillStyle=color;c.fill();
 }
 
-function rect(c,x,y,w,h,col){
- c.fillStyle=col;
- c.fillRect(x,y,w,h);
-}
-
-function poly(c,points,fill,stroke=null){
+function poly(points,fill,stroke=null){
  c.beginPath();
  points.forEach((p,i)=>{
   if(i)c.lineTo(p[0],p[1]);
   else c.moveTo(p[0],p[1]);
  });
  c.closePath();
- if(fill){c.fillStyle=fill;c.fill();}
- if(stroke){c.strokeStyle=stroke;c.lineWidth=1.2;c.stroke();}
+ if(fill){c.fillStyle=fill;c.fill()}
+ if(stroke){c.strokeStyle=stroke;c.lineWidth=1.3;c.stroke()}
 }
 
-function text(c,str,x,y,col,size=12,align="center"){
+function text(str,x,y,color,size=12,align="center"){
  c.font=`600 ${size}px Segoe UI,Arial`;
- c.textAlign=align;
- c.textBaseline="middle";
- c.fillStyle=col;
- c.fillText(str,x,y);
+ c.textBaseline="middle";c.textAlign=align;
+ c.fillStyle=color;c.fillText(String(str),x,y);
 }
 
-function glow(c,x,y,r,col,alpha=.4){
- c.save();
- c.globalAlpha*=alpha;
+function glow(x,y,r,color,alpha=.35){
+ c.save();c.globalAlpha*=alpha;
  const g=c.createRadialGradient(x,y,0,x,y,r);
- g.addColorStop(0,col);
- g.addColorStop(1,"transparent");
- circle(c,x,y,r,g);
- c.restore();
+ g.addColorStop(0,color);g.addColorStop(1,"transparent");
+ circle(x,y,r,g);c.restore();
 }
 
-function stars(c,w,h,time,count=110){
- const g=c.createLinearGradient(0,0,w,h);
- g.addColorStop(0,"#07101e");
- g.addColorStop(.5,"#0c2036");
- g.addColorStop(1,"#030913");
- rect(c,0,0,w,h,g);
+function stars(time){
+ const g=c.createLinearGradient(0,0,W,H);
+ g.addColorStop(0,"#071221");
+ g.addColorStop(.5,"#102842");
+ g.addColorStop(1,"#040b15");
 
- for(let i=0;i<count;i++){
-  const x=visualRand(i+12)*w;
-  const y=visualRand(i+72)*h;
-  const a=.18+.28*Math.abs(Math.sin(time*.45+i));
-  circle(c,x,y,.5+visualRand(i)*.9,`rgba(191,229,255,${a})`);
+ rect(0,0,W,H,g);
+
+ for(let i=0;i<145;i++){
+  const x=visual(i+17)*W,y=visual(i+82)*H;
+  const alpha=.15+.35*Math.abs(Math.sin(time*.4+i));
+
+  circle(x,y,.5+visual(i)*.9,`rgba(198,234,255,${alpha})`);
  }
 }
 
-/* Модели кораблей */
-
-function ship(c,x,y,side,s,angle,type,time){
+function ship(x,y,side,scale,angle,type,time){
  const blue=side==="blue";
+ const hull=blue?"#d9e7f1":"#a38c81";
+ const dark=blue?"#526d88":"#4e3d42";
+ const accent=blue?"#258bd1":"#c33c46";
+ const light=blue?"#74e8ff":"#ff635a";
 
- const hull=blue?"#d5e5ef":"#a08a81";
- const dark=blue?"#506b86":"#493d43";
- const accent=blue?"#2588c5":"#c13c4b";
- const light=blue?"#7ceaff":"#ff6559";
+ c.save();c.translate(x,y);c.rotate(angle);c.scale(scale,scale);
 
- c.save();
- c.translate(x,y);
- c.rotate(angle);
- c.scale(s,s);
+ const flame=15+Math.sin(time*19+x)*4;
 
- const flame=15+Math.sin(time*20+x)*4;
-
- poly(c,[[-24,-8],[-24-flame,-5],[-24,-2]],light);
- poly(c,[[-24,2],[-24-flame,5],[-24,8]],light);
- glow(c,-27,0,20,light,.55);
+ poly([[-24,-8],[-24-flame,-5],[-24,-2]],light);
+ poly([[-24,2],[-24-flame,5],[-24,8]],light);
+ glow(-27,0,20,light,.5);
 
  if(type==="fighter"){
-  poly(c,[[-17,0],[-23,-17],[7,-6],[28,0],[7,6],[-23,17]],hull,dark);
-  poly(c,[[-12,-4],[15,0],[-12,4]],accent);
-  circle(c,7,0,3,light);
+  poly([[-17,0],[-23,-17],[7,-6],[28,0],[7,6],[-23,17]],hull,dark);
+  poly([[-12,-4],[15,0],[-12,4]],accent);
+  circle(7,0,3,light);
  }else if(type==="carrier"){
-  poly(c,[[-38,-23],[20,-22],[42,-9],[42,9],[20,22],[-38,23]],hull,dark);
-  rect(c,-31,-16,58,12,dark);
-  rect(c,-31,4,58,12,dark);
-  rect(c,-33,-3,64,6,accent);
-  for(let i=0;i<5;i++)rect(c,-25+i*11,-12,6,3,light);
- }else if(type==="battleship"||type==="cruiser"||type==="frigate"){
-  poly(c,[[-36,-12],[-21,-20],[10,-15],[45,0],[10,15],[-21,20],[-36,12]],hull,dark);
-  poly(c,[[-29,-11],[32,0],[-29,11]],dark);
-  rect(c,-18,-10,22,20,hull);
-  rect(c,-12,-10,6,20,accent);
-  rect(c,12,-3,10,6,light);
+  poly([[-38,-23],[20,-22],[42,-9],[42,9],[20,22],[-38,23]],hull,dark);
+  rect(-31,-16,58,12,dark);rect(-31,4,58,12,dark);
+  rect(-33,-3,64,6,accent);
+  for(let i=0;i<5;i++)rect(-25+i*11,-12,6,3,light);
+ }else if(["frigate","cruiser","battleship"].includes(type)){
+  poly([[-36,-12],[-21,-20],[10,-15],[45,0],
+   [10,15],[-21,20],[-36,12]],hull,dark);
+  poly([[-29,-11],[32,0],[-29,11]],dark);
+  rect(-18,-10,22,20,hull);
+  rect(-12,-10,6,20,accent);
+  rect(12,-3,10,6,light);
 
   if(type==="battleship"){
-   for(let j of [-1,1]){
-    rect(c,-26,14*j-4,40,8,dark);
-    rect(c,8,14*j-2,20,4,hull);
+   for(const j of [-1,1]){
+    rect(-26,14*j-4,40,8,dark);
+    rect(8,14*j-2,20,4,hull);
    }
   }
  }else if(blue){
-  poly(c,[[-28,-12],[-17,-21],[17,-14],[36,0],[17,14],[-17,21],[-28,12]],hull,dark);
-  poly(c,[[-18,-6],[-28,-27],[-4,-20],[12,-8]],dark);
-  poly(c,[[-18,6],[-28,27],[-4,20],[12,8]],dark);
-  rect(c,-23,-10,38,20,hull);
-  rect(c,-17,-10,6,20,accent);
-  rect(c,-5,-10,5,20,accent);
-  poly(c,[[15,-7],[28,-3],[28,3],[15,7]],light);
+  poly([[-28,-12],[-17,-21],[17,-14],[36,0],
+   [17,14],[-17,21],[-28,12]],hull,dark);
+  poly([[-18,-6],[-28,-27],[-4,-20],[12,-8]],dark);
+  poly([[-18,6],[-28,27],[-4,20],[12,8]],dark);
+  rect(-23,-10,38,20,hull);
+  rect(-17,-10,6,20,accent);
+  rect(-5,-10,5,20,accent);
+  poly([[15,-7],[28,-3],[28,3],[15,7]],light);
  }else{
-  poly(c,[[-33,-8],[-22,-24],[5,-20],[36,-12],[12,-2],[-12,0]],hull,dark);
-  poly(c,[[-33,8],[-22,24],[5,20],[36,12],[12,2],[-12,0]],hull,dark);
-  circle(c,-5,0,13,dark,accent,2);
-  poly(c,[[-18,-5],[24,0],[-18,5]],accent);
-  circle(c,10,0,3,light);
+  poly([[-33,-8],[-22,-24],[5,-20],[36,-12],
+   [12,-2],[-12,0]],hull,dark);
+  poly([[-33,8],[-22,24],[5,20],[36,12],
+   [12,2],[-12,0]],hull,dark);
+  circle(-5,0,13,dark,accent,2);
+  poly([[-18,-5],[24,0],[-18,5]],accent);
+  circle(10,0,3,light);
  }
 
  c.restore();
 }
 
-/* Миниатюрные бойцы */
-
-function soldier(c,x,y,side,s,action,time,direction=null){
- const blue=side==="blue";
- const armor=blue?"#e3edf5":"#bfa886";
- const shadow=blue?"#8195aa":"#746047";
- const stripe=blue?"#329ee4":"#d53a41";
- const facing=direction??(blue?1:-1);
-
- const moving=action==="walk";
- const shooting=action==="shoot";
- const build=action==="build";
-
- const swing=moving?Math.sin(time*12)*5:0;
- const bob=moving?Math.abs(Math.sin(time*12))*1.8:0;
-
- c.save();
- c.translate(x,y);
- c.scale(s*facing,s);
-
- c.globalAlpha*=.95;
- circle(c,0,0,4,"#101822");
- c.translate(0,-bob);
-
- c.lineCap="round";
- line(c,-3,-10,-4-swing,-2,shadow,4);
- line(c,3,-10,4+swing,-2,armor,4);
-
- rect(c,-6-swing,-3,7,3,"#253440");
- rect(c,2+swing,-3,7,3,"#253440");
-
- rect(c,-5,-19,11,11,armor);
- rect(c,-5,-10,11,3,"#34414e");
- rect(c,-7,-18,5,6,stripe);
-
- if(blue){
-  circle(c,0,-25,6,armor,shadow);
-  rect(c,-4,-26,10,3,"#142839");
-  rect(c,0,-24,2,5,"#142839");
-  rect(c,-2,-31,5,2,stripe);
- }else{
-  rect(c,-4,-29,10,11,armor);
-  rect(c,1,-26,7,3,"#ff4048");
-  line(c,-3,-27,-7,-33,shadow,1.5);
- }
-
- c.save();
- c.translate(0,-15);
- if(build)c.rotate(-.5+Math.sin(time*10)*.7);
-
- line(c,-3,0,4,4,shadow,3);
- line(c,3,0,10,0,armor,4);
-
- if(build){
-  rect(c,8,-9,3,14,"#a5b5c2");
-  rect(c,5,-10,10,5,"#5b738c");
- }else{
-  const recoil=shooting?Math.max(0,Math.sin(time*20))*2:0;
-  rect(c,3-recoil,-3,15,4,"#23303d");
-  rect(c,14-recoil,-2,blue?7:10,2,"#101a25");
-  rect(c,6,1,3,5,"#162330");
-
-  if(shooting&&Math.sin(time*20)>.5){
-   poly(c,[[21,0],[30,-5],[27,0],[31,4],[22,2]],
-    blue?"#b9f6ff":"#ffba78");
-  }
- }
-
- c.restore();
- c.restore();
-}
-
-function shot(c,x1,y1,x2,y2,p,side,size=1){
+function laser(x1,y1,x2,y2,p,side,size=1){
  if(p<0||p>1)return;
- const col=color(side);
+
+ const color=col(side);
  const x=lerp(x1,x2,p),y=lerp(y1,y2,p);
  const q=Math.max(0,p-.09);
  const tx=lerp(x1,x2,q),ty=lerp(y1,y2,q);
 
- c.save();
- c.globalAlpha=.25;
- line(c,tx,ty,x,y,col,7*size);
+ c.save();c.globalAlpha=.25;
+ line(tx,ty,x,y,color,7*size);
  c.globalAlpha=1;
- line(c,tx,ty,x,y,col,3*size);
- line(c,tx,ty,x,y,"#fff",size);
- circle(c,x,y,2*size,"#fff");
+ line(tx,ty,x,y,color,3*size);
+ line(tx,ty,x,y,"#fff",size);
+ circle(x,y,2*size,"#fff");
  c.restore();
 }
 
-function explosion(c,x,y,p,s=1,seed=1){
+function burst(x,y,p,s=1,seed=1){
  if(p<0||p>1)return;
  const r=(3+Math.sin(p*Math.PI)*24)*s;
 
- c.save();
- c.globalAlpha*=1-p;
- glow(c,x,y,r*2.8,"#ff752b",.8);
- circle(c,x,y,r,"#f77329");
- circle(c,x,y,r*.65,"#ffcf4c");
- circle(c,x,y,r*.3,"#fff4dd");
- circle(c,x,y,r*1.5,null,"#ffbd64",1.6*s);
+ c.save();c.globalAlpha*=1-p;
+ glow(x,y,r*2.8,"#ff752b",.8);
+ circle(x,y,r,"#f77329");
+ circle(x,y,r*.65,"#ffcf4c");
+ circle(x,y,r*.3,"#fff5de");
+ circle(x,y,r*1.5,null,"#ffbf67",1.5*s);
 
  for(let i=0;i<10;i++){
-  const a=visualRand(seed+i)*TAU;
-  const d=(15+visualRand(seed+i*3)*50)*p*s;
+  const a=visual(seed+i)*TAU;
+  const d=(15+visual(seed+i*3)*50)*p*s;
   const dx=Math.cos(a)*d,dy=Math.sin(a)*d;
-  line(c,x+dx*.65,y+dy*.65,x+dx,y+dy,"#ffd075",1.7*s);
+
+  line(x+dx*.65,y+dy*.65,x+dx,y+dy,"#ffd379",1.6*s);
  }
+
+ c.restore();
+}
+
+/* Отдельный рендеринг бойцов */
+
+function soldier(x,y,side,scale,action,time,fall=0,dir=null,flash=false){
+ const blue=side==="blue";
+ const armor=blue?"#e4edf5":"#c0a885";
+ const shadow=blue?"#8095ad":"#755e48";
+ const stripe=blue?"#399de7":"#d94742";
+ const direction=dir??(blue?1:-1);
+
+ const walking=action==="walk";
+ const swing=walking?Math.sin(time*12)*5:0;
+ const bob=walking?Math.abs(Math.sin(time*12))*1.4:0;
+
+ c.save();
+ c.translate(x,y);
+ c.scale(scale*direction,scale);
+
+ ellipse(0,1,10,3,"#10202c66");
+
+ if(fall>0){
+  const f=smooth(clamp(fall,0,1));
+  c.translate(-f*4,0);
+  c.rotate(-f*Math.PI*.49);
+  c.globalAlpha*=1-f*.23;
+ }
+
+ c.translate(0,-bob);
+ c.lineCap="round";
+
+ // Ноги и ботинки
+ line(-3,-12,-4-swing,-5,shadow,4);
+ line(-4-swing,-5,-4-swing,-2,armor,4);
+
+ line(3,-12,4+swing,-6,shadow,4);
+ line(4+swing,-6,4+swing,-2,armor,4);
+
+ rect(-6-swing,-3,7,3,"#273541");
+ rect(2+swing,-3,7,3,"#273541");
+
+ // Туловище
+ rect(-5,-23,11,13,armor);
+ rect(-5,-13,11,3,"#34414d");
+ rect(-6,-22,12,3,shadow);
+ rect(-7,-21,5,7,stripe);
+ rect(2,-20,3,3,stripe);
+
+ // Шлем
+ if(blue){
+  circle(0,-29,7,armor,shadow);
+  rect(-5,-30,11,3,"#10263c");
+  rect(0,-28,2,5,"#10263c");
+  rect(-2,-36,5,3,stripe);
+  rect(-6,-25,12,2,shadow);
+ }else{
+  rect(-5,-34,11,12,armor);
+  poly([[-4,-34],[6,-35],[10,-30],[7,-26],[-3,-27]],armor,shadow);
+  rect(1,-31,8,3,"#ff3d4d");
+  line(-3,-33,-6,-40,shadow,1.5);
+  rect(-3,-25,7,2,shadow);
+ }
+
+ // Руки и оружие
+ c.save();
+ c.translate(0,-18);
+
+ if(action==="build"){
+  c.rotate(-.45+Math.sin(time*10)*.7);
+ }else if(action==="idle"||walking){
+  c.rotate(.28);
+ }
+
+ line(-3,0,4,4,shadow,3.5);
+ line(3,0,10,0,armor,4);
+
+ if(action==="build"){
+  rect(8,-10,3,15,"#becbd3");
+  rect(5,-11,11,5,"#607990");
+ }else{
+  const recoil=flash?2:0;
+  rect(3-recoil,-3,16,5,"#263442");
+  rect(15-recoil,-2,blue?8:11,2,"#111d28");
+  rect(7,1,4,5,"#17212d");
+  rect(8,-5,6,2,"#688299");
+
+  if(flash&&fall===0){
+   poly([[23,0],[34,-5],[30,0],[35,5],[23,2]],
+    blue?"#b9f6ff":"#ffbe75");
+   glow(25,0,12,col(side),.8);
+  }
+ }
+
+ c.restore();
+ c.restore();
+}
+
+/* Транспорт с открывающимся люком */
+
+function transport(x,y,side,scale,door,time,altitude=0){
+ const blue=side==="blue";
+ const hull=blue?"#c9dbe8":"#9f8479";
+ const dark=blue?"#415f78":"#514043";
+ const accent=blue?"#41c8ff":"#ff555e";
+
+ c.save();
+ c.translate(x,y);
+ c.scale(scale,scale);
+
+ ellipse(0,6,92,16,"#080f1b50");
+
+ c.translate(0,-altitude);
+
+ // Посадочные опоры
+ for(const dx of [-63,59]){
+  line(dx,-25,dx,0,"#273541",7);
+  rect(dx-10,-3,20,5,"#18232e");
+ }
+
+ // Корпус
+ poly([[-88,-30],[-71,-71],[-15,-89],
+  [53,-73],[96,-38],[83,-14],[-71,-14]],hull,dark);
+
+ poly([[-70,-56],[-5,-74],[50,-63],[73,-43],
+  [-75,-43]],dark);
+
+ poly([[31,-63],[52,-58],[79,-41],[43,-42]],accent);
+
+ rect(-60,-65,17,43,accent);
+ rect(32,-39,30,15,dark);
+
+ for(let i=0;i<3;i++){
+  rect(36+i*8,-35,5,5,accent);
+ }
+
+ // Грузовой отсек
+ rect(-29,-52,54,39,"#08121c");
+
+ // Половинки люка расходятся в стороны
+ const half=27*(1-door);
+
+ rect(-29,-52,half,39,dark);
+ rect(25-half,-52,half,39,dark);
+
+ if(door>.1){
+  rect(-24,-47,44,3,"#f9d67d");
+  glow(-2,-41,26,"#ffd184",.25);
+ }
+
+ // Выдвижная аппарель
+ poly([
+  [-29,-14],[25,-14],
+  [25+door*14,-14+door*23],
+  [-29-door*14,-14+door*23]
+ ],"#788fa2",dark);
+
+ for(let i=0;i<4;i++){
+  const yy=-12+door*i*5;
+  line(-28,yy,24,yy,"#485d70",1.5);
+ }
+
+ // Посадочные огни
+ circle(-72,-29,3,accent);
+ circle(79,-31,3,accent);
+
+ // Двигатели и пыль
+ const flame=8+Math.sin(time*22)*5;
+
+ poly([[-80,-17],[-68,-17],[-74,flame]],accent);
+ poly([[66,-17],[78,-17],[72,flame]],accent);
+
+ if(altitude>0&&altitude<100){
+  for(let j=0;j<12;j++){
+   const p=(time*.8+j*.13)%1;
+   c.save();c.globalAlpha=(1-p)*.2;
+   ellipse((j%2?1:-1)*(70+80*p),
+    altitude+5-p*12,10+p*24,5+p*8,"#e1cfad");
+   c.restore();
+  }
+ }
+
+ c.restore();
+}
+
+function building(x,y,key,side,time,progress=1){
+ c.save();c.translate(x,y);
+ c.scale(1,Math.max(.08,progress));
+
+ const color=col(side);
+
+ if(key==="fort"){
+  for(let i=0;i<7;i++){
+   const h=19+(i%2)*7;
+   rect(i*14,-h,13,h,"#657d90");
+   rect(i*14,-h,13,3,"#afc2d0");
+   rect(i*14+4,-h+6,5,4,"#283c4d");
+  }
+ }else if(key==="radar"){
+  rect(-8,-70,16,70,"#5a7184");
+  line(0,-60,15,-85,"#bccfdd",3);
+  circle(16,-87,17,"#304d65",color,2);
+  line(16,-87,16+Math.cos(time*2)*15,
+   -87+Math.sin(time*2)*15,color,2);
+ }else if(key==="shield"){
+  rect(-17,-53,34,53,"#4a647a");
+  circle(0,-55,15,"#17405c",BLUE,2);
+  glow(0,-55,29,BLUE,.65);
+ }else{
+  const h=key==="factory"?76:key==="yard"?53:44;
+  rect(-41,-h,82,h,"#344d61");
+  rect(-45,-h-7,90,10,"#758c9e");
+
+  for(let r=0;r<2;r++){
+   for(let i=0;i<5;i++){
+    rect(-33+i*14,-h+11+r*14,8,6,color);
+   }
+  }
+
+  if(key==="factory"){
+   rect(20,-110,15,42,"#657889");
+   circle(27,-114,9+Math.sin(time*2)*2,"#d1dee84d");
+  }
+
+  if(key==="yard"){
+   rect(-30,-40,60,40,"#0d2234");
+   ship(3,-22,side,.55,0,"frigate",time);
+  }
+
+  rect(-10,-21,20,21,"#172a3a");
+ }
+
  c.restore();
 }
 
 /* Стратегическая карта */
 
-function route(c,a,b,col,time){
+function arrow(a,b,color,time){
  const dx=b.x-a.x,dy=b.y-a.y;
- const len=Math.hypot(dx,dy)||1;
- const ux=dx/len,uy=dy/len;
+ const length=Math.hypot(dx,dy)||1;
+ const ux=dx/length,uy=dy/length;
+
  const x=b.x-ux*24,y=b.y-uy*24;
 
  c.save();
- c.setLineDash([9,6]);
- c.lineDashOffset=-time*28;
- line(c,a.x+ux*20,a.y+uy*20,x,y,col,2.5);
+ c.setLineDash([10,7]);c.lineDashOffset=-time*28;
+ line(a.x+ux*20,a.y+uy*20,x,y,color,2.8);
  c.restore();
 
- poly(c,[
-  [x,y],
-  [x-ux*10+uy*5,y-uy*10-ux*5],
-  [x-ux*10-uy*5,y-uy*10+ux*5]
- ],col);
+ poly([[x,y],[x-ux*11+uy*5,y-uy*11-ux*5],
+  [x-ux*11-uy*5,y-uy*11+ux*5]],color);
 }
 
-function drawMap(time){
- const c=ctx,w=mapSize.w,h=mapSize.h;
- if(!w||!h)return;
-
- stars(c,w,h,time,120);
+function drawSector(time){
+ stars(time);
  hitUnits=[];
 
+ const points=S.nodes.map(n=>screen(n.x,n.y));
  const seen=sight("blue");
- const active=ownUnit();
- const points=S.nodes.map(n=>worldToScreen(n.x,n.y));
- const scale=clamp(baseZoom()*cam.z,.58,1.65);
+ const active=own();
+ const scale=clamp(base()*cam.z,.64,1.65);
 
- const spacing=40*cam.z;
- if(spacing>20){
-  const origin=worldToScreen(0,0);
-  for(let x=origin.x%spacing;x<w;x+=spacing){
-   line(c,x,0,x,h,"#16334a",.45);
-  }
-  for(let y=origin.y%spacing;y<h;y+=spacing){
-   line(c,0,y,w,y,"#16334a",.45);
-  }
- }
+ const grid=45*cam.z;
+ const origin=screen(0,0);
+
+ for(let x=origin.x%grid;x<W;x+=grid)line(x,0,x,H,"#17334b",.5);
+ for(let y=origin.y%grid;y<H;y+=grid)line(0,y,W,y,"#17334b",.5);
 
  for(const n of S.nodes){
   const p=points[n.id];
-  if(n.owner!=="neutral")glow(c,p.x,p.y,90*scale,color(n.owner),.1);
- }
+  if(n.owner!=="neutral")glow(p.x,p.y,85*scale,col(n.owner),.12);
 
- for(const n of S.nodes){
-  const a=points[n.id];
+  for(const other of n.links){
+   if(other<n.id)continue;
 
-  for(const id of n.links){
-   if(id<n.id)continue;
+   const q=points[other],b=N(other);
+   const same=n.owner===b.owner&&n.owner!=="neutral";
 
-   const b=points[id],q=N(id);
-   const col=n.owner===q.owner&&n.owner!=="neutral"?
-    n.owner==="blue"?"#286487":"#713a50":"#36526b";
+   line(p.x,p.y,q.x,q.y,same?
+    (n.owner==="blue"?"#2a688b":"#743c50"):"#3b5b75",1.7);
 
-   line(c,a.x,a.y,b.x,b.y,col,1.5);
-
-   if(n.owner!==q.owner&&n.owner!=="neutral"&&q.owner!=="neutral"){
-    const x=(a.x+b.x)/2,y=(a.y+b.y)/2;
-    const dx=b.x-a.x,dy=b.y-a.y;
+   if(n.owner!==b.owner&&n.owner!=="neutral"&&b.owner!=="neutral"){
+    const dx=q.x-p.x,dy=q.y-p.y;
     const len=Math.hypot(dx,dy)||1;
-    const px=-dy/len*15,py=dx/len*15;
+    const x=(p.x+q.x)/2,y=(p.y+q.y)/2;
 
-    c.save();
-    c.setLineDash([4,4]);
-    line(c,x-px,y-py,x+px,y+py,"#fca259",2);
+    c.save();c.setLineDash([4,4]);
+    line(x+dy/len*17,y-dx/len*17,
+     x-dy/len*17,y+dx/len*17,"#ffa364",2);
     c.restore();
    }
   }
@@ -2510,7 +2273,7 @@ function drawMap(time){
   for(const u of alive("blue")){
    const o=S.orders[u.id];
    if(o&&o.to!==u.pos){
-    route(c,points[u.pos],points[o.to],
+    arrow(points[u.pos],points[o.to],
      o.kind==="support"?GOLD:o.kind==="evac"?GREEN:BLUE,time);
    }
   }
@@ -2518,789 +2281,722 @@ function drawMap(time){
 
  for(const n of S.nodes){
   const p=points[n.id],x=p.x,y=p.y;
-  const col=color(n.owner);
-  const visibleNode=seen.has(n.id)||n.owner==="blue";
-  const r=(n.kind==="hq"?20:16)*scale;
-  const focused=inspected===n.id;
+  const b=biomes[n.biome];
+  const radius=(n.kind==="hq"?23:18)*scale;
+  const visible=seen.has(n.id)||n.owner==="blue";
 
-  if(x< -100||x>w+100||y< -100||y>h+100)continue;
-
-  if(!visibleNode)circle(c,x,y,r+9,"#03091499");
+  if(x< -100||y< -100||x>W+100||y>H+100)continue;
 
   if(S.targets.includes(n.id)){
-   c.save();
-   c.setLineDash([4,4]);
-   c.lineDashOffset=-time*6;
-   circle(c,x,y,r+9,null,GOLD,1.5);
+   c.save();c.setLineDash([5,4]);c.lineDashOffset=-time*6;
+   circle(x,y,radius+10,null,GOLD,1.6);c.restore();
+   text("★",x+radius+9,y-radius,GOLD,14);
+  }
+
+  const reachable=active&&linked(active.pos,n.id);
+
+  const eligible=mode==="scan"||
+   (mode==="move"&&reachable)||
+   (mode==="evac"&&reachable&&n.owner==="blue")||
+   (mode==="support"&&(reachable||active?.pos===n.id));
+
+  if(eligible){
+   c.save();c.globalAlpha=.65+.3*Math.sin(time*4);
+   circle(x,y,radius+7,"#57d2ff1a",GOLD,2.7);
    c.restore();
-   text(c,"★",x+r+8,y-r,GOLD,13);
   }
 
-  if(!busy&&(
-    mode==="scan"||
-    active&&connected(active.pos,n.id)
-  )){
-   c.save();
-   c.globalAlpha=.5+.25*Math.sin(time*4);
-   circle(c,x,y,r+6,null,mode==="scan"?GOLD:BLUE,2);
-   c.restore();
+  if(n.id===planet)circle(x,y,radius+13,null,"#dbf1ff",1.5);
+
+  const g=c.createRadialGradient(x-radius*.4,y-radius*.4,
+   1,x,y,radius);
+
+  g.addColorStop(0,b.accent);g.addColorStop(1,b.sky);
+
+  circle(x,y,radius,g,col(n.owner),2.3);
+
+  c.save();c.beginPath();c.arc(x,y,radius,0,TAU);c.clip();
+
+  for(let i=0;i<7;i++){
+   const xx=x+(visual(n.id*17+i)-.5)*radius*1.6;
+   const yy=y+(visual(n.id*23+i)-.5)*radius*1.6;
+   circle(xx,yy,radius*(.1+visual(i+n.id)*.21),"#13233633");
   }
 
-  if(focused)circle(c,x,y,r+12,null,"#e8f8ff",1.1);
-
-  const palettes=[
-   ["#4a9bba","#12344f"],
-   ["#c79263","#513329"],
-   ["#639e84","#173a38"],
-   ["#8d82b8","#302a54"]
-  ];
-
-  const palette=palettes[n.biome];
-  const grad=c.createRadialGradient(x-r*.35,y-r*.4,1,x,y,r);
-  grad.addColorStop(0,palette[0]);
-  grad.addColorStop(1,palette[1]);
-
-  circle(c,x,y,r,grad,col,2);
-
-  c.save();
-  c.beginPath();
-  c.arc(x,y,r-1,0,TAU);
-  c.clip();
-
-  for(let i=0;i<5;i++){
-   const nx=x+(visualRand(n.id*21+i)-.5)*r*1.5;
-   const ny=y+(visualRand(n.id*32+i)-.5)*r*1.5;
-   circle(c,nx,ny,r*(.13+visualRand(i+n.id)*.2),"#d4f0e522");
-  }
   c.restore();
 
-  if(n.kind==="hq")text(c,"★",x,y,WHITE,16*scale);
-  if(n.kind==="fort")text(c,"⬡",x,y,WHITE,17*scale);
-  if(n.kind==="factory")text(c,"▥",x,y,WHITE,14*scale);
-  if(n.kind==="radar")text(c,"⌖",x,y,WHITE,15*scale);
+  if(!visible)circle(x,y,radius,"#030a1599");
 
-  if(visibleNode&&has(n,"shield")){
-   circle(c,x,y,r+4,"#55ceff13","#77e5ff",1.3);
-   c.save();
-   c.globalAlpha=.4+.25*Math.sin(time*2);
-   circle(c,x,y,r+6,null,BLUE,1);
-   c.restore();
+  if(n.kind==="hq")text("★",x,y,WHITE,18*scale);
+  if(n.kind==="fort")text("⬡",x,y,WHITE,17*scale);
+  if(n.kind==="factory")text("▥",x,y,WHITE,15*scale);
+  if(n.kind==="radar")text("⌖",x,y,WHITE,16*scale);
+
+  if(visible&&has(n,"shield")){
+   circle(x,y,radius+4,"#53caff22",BLUE,1.4);
   }
 
-  if(visibleNode&&has(n,"radar")){
-   const q=(time*.35)%1;
-   c.save();
-   c.globalAlpha=1-q;
-   circle(c,x,y,r+q*25,null,col,1.4);
-   c.restore();
+  if(visible&&has(n,"radar")){
+   const q=(time*.32)%1;
+   c.save();c.globalAlpha=1-q;
+   circle(x,y,radius+q*30,null,col(n.owner),1.5);c.restore();
   }
 
-  if(visibleNode&&blockaded(n)){
-   text(c,"БЛОКАДА",x,y+r+26,RED,9);
-  }
+  if(n.owner==="blue"&&n.job)text("⚒",x-radius-12,y,GOLD,16);
 
-  if(n.owner==="blue"&&n.job){
-   text(c,"⚒",x-r-10,y,GOLD,15);
-  }
+  text(n.name,x,y+radius+13,visible?"#d2e7f6":"#8399ae",
+   clamp(12*scale,9,15));
 
-  const labelSize=clamp(12*scale,9,14);
-  text(c,n.name,x,y+r+12,
-   visibleNode?"#cce1f0":"#7893aa",labelSize);
+  if(visible&&blockade(n))text("БЛОКАДА",x,y+radius+27,RED,9);
 
-  if(visibleNode){
-   const local=at(n.id).filter(u=>
-    u.side==="blue"||seen.has(n.id)
-   );
-
-   const soldiers=local.filter(u=>!u.fleet);
-   const fleets=local.filter(u=>u.fleet);
-
-   if(soldiers.length){
-    const side=soldiers[0].side;
-
-    for(let i=0;i<3;i++){
-     const px=x+(i-1)*8*scale+Math.sin(time*.9+i)*2;
-     const action=n.job&&n.owner==="blue"&&i===1?"build":"walk";
-     soldier(c,px,y+r*.7,side,.29*scale,action,time+i);
-    }
-   }
-
-   if(fleets.length){
-    const f=fleets[0];
-    const angle=time*.33+n.id;
-    const sx=x+Math.cos(angle)*(r+14);
-    const sy=y+Math.sin(angle)*(r+7);
-
-    ship(c,sx,sy,f.side,.26*scale,angle+Math.PI/2,f.type,time);
-   }
-  }
- }
-
- /* Метки дивизий */
-
- for(const n of S.nodes){
-  const p=points[n.id];
-
-  const units=at(n.id).filter(u=>
+  const troops=at(n.id).filter(u=>
    u.side==="blue"||seen.has(n.id)
   );
 
-  let displayed=units.slice(0,3);
+  const fleets=troops.filter(u=>u.fleet);
+
+  if(fleets.length){
+   const f=fleets[0],a=time*.4+n.id;
+   ship(x+Math.cos(a)*(radius+18),y+Math.sin(a)*(radius+9),
+    f.side,.29*scale,a+Math.PI/2,f.type,time);
+  }
+
+  const armies=troops.filter(u=>!u.fleet);
+
+  if(armies.length){
+   for(let i=0;i<3;i++){
+    soldier(x+(i-1)*9*scale+Math.sin(time+i)*2,
+     y+radius*.7,armies[0].side,.29*scale,
+     n.job&&i===1?"build":"walk",time+i);
+   }
+  }
+
+  const displayed=troops.slice(0,3);
 
   if(active&&active.pos===n.id&&!displayed.includes(active)){
    displayed[displayed.length-1]=active;
   }
 
   displayed.forEach((u,i)=>{
-   const isMoving=busy&&animation?.paths.some(v=>
-    v.id===u.id&&v.from!==v.to
-   );
+   const w=clamp(38*scale,27,48),h=clamp(23*scale,18,29);
+   const xx=x+(i-(displayed.length-1)/2)*(w+3);
+   const yy=y-36*scale-9;
 
-   const markerWidth=clamp(36*scale,25,44);
-   const markerHeight=clamp(22*scale,17,27);
+   if(busy&&cinematic?.paths?.some(p=>
+    p.id===u.id&&p.from!==p.to
+   ))return;
 
-   const x=p.x+(i-(displayed.length-1)/2)*(markerWidth+3);
-   const y=p.y-34*scale-7;
-   const col=color(u.side);
+   rect(xx-w/2,yy-h/2,w,h,u.side==="blue"?"#0d3852":"#502331");
 
-   c.save();
-   if(isMoving)c.globalAlpha=.21;
+   c.strokeStyle=u.id===selected?"#fff":col(u.side);
+   c.lineWidth=u.id===selected?2.5:1.5;
+   c.strokeRect(xx-w/2,yy-h/2,w,h);
 
-   rect(c,x-markerWidth/2,y-markerHeight/2,
-    markerWidth,markerHeight,u.side==="blue"?"#0d354e":"#491f2e");
+   text((u.fleet?"✦":"")+u.number,xx,yy-2,col(u.side),clamp(w*.3,9,13));
 
-   c.strokeStyle=u.id===selected?"#fff":col;
-   c.lineWidth=u.id===selected?2.4:1.4;
-   c.strokeRect(x-markerWidth/2,y-markerHeight/2,markerWidth,markerHeight);
-
-   text(c,(u.fleet?"✦":"")+u.number,
-    x,y-2,col,clamp(markerWidth*.31,9,12));
-
-   rect(c,x-markerWidth/2+3,y+markerHeight/2-5,markerWidth-6,3,"#03070c");
-
-   rect(c,x-markerWidth/2+3,y+markerHeight/2-5,
-    (markerWidth-6)*u.hp/100,3,
+   rect(xx-w/2+3,yy+h/2-5,w-6,3,"#03070c");
+   rect(xx-w/2+3,yy+h/2-5,(w-6)*u.hp/100,3,
     u.hp>60?GREEN:u.hp>30?GOLD:RED);
 
-   if(u.side==="blue"&&S.orders[u.id]){
-    circle(c,x+markerWidth/2,y-markerHeight/2,3.5,
-     S.orders[u.id].kind==="defend"?GOLD:BLUE);
+   if(u.side==="blue"){
+    hitUnits.push({x:xx,y:yy,w,h,id:u.id});
+    if(S.orders[u.id])circle(xx+w/2,yy-h/2,3.8,GOLD);
    }
-
-   c.restore();
-
-   hitUnits.push({
-    x,y,w:markerWidth,h:markerHeight,id:u.id,side:u.side
-   });
   });
 
-  if(units.length>3){
-   text(c,"+"+(units.length-3),p.x+55*scale,p.y-28*scale,
-    WHITE,11);
+  if(troops.length>3){
+   text("+"+(troops.length-3),x+55*scale,y-30*scale,WHITE,11);
   }
  }
 
  const ghosts={};
 
- for(const [id,k] of Object.entries(S.memory)){
+ for(const k of Object.values(S.memory)){
   if(seen.has(k.pos))continue;
   if(!ghosts[k.pos])ghosts[k.pos]=[];
   ghosts[k.pos].push(k);
  }
 
  for(const [id,list] of Object.entries(ghosts)){
-  const p=points[Number(id)];
-  const g=list[0];
-  const x=p.x,y=p.y-31*scale;
+  const p=points[Number(id)],g=list[0];
+  const x=p.x,y=p.y-34*scale;
 
-  c.save();
-  c.globalAlpha=.62;
-  rect(c,x-20,y-11,40,22,"#3d2430");
-  c.strokeStyle=RED;
-  c.setLineDash([4,3]);
-  c.strokeRect(x-20,y-11,40,22);
-
-  text(c,list.length>1?list.length+" ?":g.number+" ?",x,y,RED,11);
-  text(c,g.turn===0?"исх.":(S.turn-g.turn)+"х",
-   x+26,y-7,"#c57d8f",9);
+  c.save();c.globalAlpha=.65;
+  rect(x-21,y-11,42,22,"#422635");
+  c.strokeStyle=RED;c.setLineDash([4,3]);
+  c.strokeRect(x-21,y-11,42,22);
+  text(list.length>1?list.length+" ?":g.number+" ?",x,y,RED,11);
+  text(g.turn===0?"исх.":(S.turn-g.turn)+"х",x+29,y-6,"#c78ba0",9);
   c.restore();
  }
 
- if(gesture?.unit&&gesture.moved){
-  const u=U(gesture.unit);
-  const a=points[u.pos];
-  const b=gesture.last;
-  route(c,a,b,BLUE,time);
-  circle(c,b.x,b.y,14,"#0c354f",BLUE,2);
-  text(c,String(u.number),b.x,b.y,WHITE,11);
+ if(pointer?.marker&&pointer.moved){
+  const u=U(pointer.marker.id);
+  arrow(points[u.pos],pointer.last,BLUE,time);
+  circle(pointer.last.x,pointer.last.y,16,"#0c3451",BLUE,2);
+  text(u.number,pointer.last.x,pointer.last.y,WHITE,12);
  }
 
- if(busy&&animation)drawBattleMap(time,points);
+ if(busy&&cinematic)drawFlights(time,points);
 }
 
-function drawBattleMap(time,points){
- const a=animation;
- const c=ctx;
+/* Уникальная карта поверхности */
 
- if(!a)return;
+function terrain(n,time){
+ const b=biomes[n.biome],s=n.surface;
 
- const p=a.phase==="flight"?a.p:
-  a.phase==="load"?0:1;
+ const gradient=c.createLinearGradient(0,0,0,650);
+ gradient.addColorStop(0,b.sky);
+ gradient.addColorStop(.36,b.ground);
+ gradient.addColorStop(1,b.rock);
 
- for(const path of a.paths){
-  if(path.from===path.to)continue;
+ rect(0,0,1000,650,gradient);
 
-  const start=points[path.from],end=points[path.to];
-  const intercept=a.intercepts[path.id];
+ circle(810,64,44,"#cee4e944");
+ circle(793,55,39,b.sky);
 
-  let q=p;
+ for(let i=0;i<15;i++){
+  const x=i*82-50;
+  const h=35+visual(s.seed+i)*95;
 
-  if(intercept){
-   if(a.phase==="flight")q=Math.min(p,intercept.t);
-   else if(a.phase==="space")q=intercept.t;
-   else if(a.phase==="return")q=intercept.t*(1-a.p);
-   else if(a.phase==="load")q=0;
-   else q=0;
-  }
-
-  if(path.side==="red"){
-   const fromSeen=a.seen.includes(path.from);
-   const toSeen=a.seen.includes(path.to);
-   const contact=intercept&&Math.abs(q-intercept.t)<.12;
-
-   if(!fromSeen&&!toSeen&&!contact)continue;
-   if(!fromSeen&&q<.65&&!contact)continue;
-   if(!toSeen&&q>.35&&!contact)continue;
-  }
-
-  if(a.phase==="ground"||a.phase==="build")continue;
-
-  const x=lerp(start.x,end.x,q);
-  const y=lerp(start.y,end.y,q);
-
-  const angle=Math.atan2(end.y-start.y,end.x-start.x)+
-   (a.phase==="return"&&intercept?Math.PI:0);
-
-  const col=color(path.side);
-
-  line(c,x-Math.cos(angle)*21,y-Math.sin(angle)*21,x,y,col,2);
-
-  ship(c,x,y,path.side,path.fleet?.38:.31,angle,
-   path.fleet?path.type:"transport",time);
-
-  if(!path.fleet){
-   ship(c,x-Math.sin(angle)*9,y+Math.cos(angle)*9,
-    path.side,.16,angle,"fighter",time);
-  }
+  poly([[x-100,160],[x,160-h],[x+100,160]],b.rock);
  }
 
- if(a.phase==="space"||a.phase==="flight"){
-  for(const b of a.battles){
-   if(a.phase==="flight"&&a.p<b.t)continue;
+ rect(0,158,1000,492,b.ground);
 
-   const p=worldToScreen(b.x,b.y);
-
-   circle(c,p.x,p.y,21,"#ff8d3115","#ffb665",1.4);
-
-   for(let i=0;i<6;i++){
-    shot(c,p.x-16,p.y-9+i*3,p.x+16,p.y+8-i*3,
-     (time*2+i*.17)%1,i%2?"red":"blue",.55);
-   }
-
-   explosion(c,p.x,p.y,(time*1.8)%1,.4,7);
-  }
- }
-
- if(a.phase==="ground"){
-  for(const e of a.events){
-   if(e.kind!=="ground")continue;
-   const p=points[e.pos];
-
-   circle(c,p.x,p.y,25,"#ff9d5022",GOLD,1.5);
-
-   for(let i=0;i<6;i++){
-    shot(c,p.x-22,p.y+i*3-8,p.x+22,p.y+8-i*3,
-     (time*2+i*.25)%1,i%2?"blue":"red",.45);
-   }
-
-   explosion(c,p.x+Math.sin(time*5)*9,p.y,(time*1.6)%1,.5,e.pos);
-  }
- }
-}
-
-/* Поверхность планеты */
-
-function terrainBackground(c,n,time){
- const palettes=[
-  ["#12334e","#22435b","#405765"],
-  ["#553540","#64403a","#825c48"],
-  ["#17404b","#285147","#3f6a53"],
-  ["#282344","#44385b","#655678"]
- ];
-
- const palette=palettes[n.biome];
- const g=c.createLinearGradient(0,0,0,330);
- g.addColorStop(0,palette[0]);
- g.addColorStop(1,palette[1]);
- rect(c,0,0,800,330,g);
-
- circle(c,655,63,41,"#b7d5df55");
- circle(c,642,55,36,palette[0]);
-
- for(let i=0;i<35;i++){
-  circle(c,visualRand(i)*800,visualRand(i+53)*130,
-   .6+visualRand(i+8), "#d6ecff66");
- }
-
- poly(c,[
-  [0,185],[75,84],[165,157],[260,89],[365,170],
-  [460,82],[555,152],[655,74],[800,170],[800,330],[0,330]
- ],palette[1]);
-
- poly(c,[
-  [0,195],[140,168],[320,185],[500,167],
-  [660,181],[800,165],[800,330],[0,330]
- ],palette[2]);
-
- for(let i=0;i<38;i++){
-  const x=visualRand(i+27)*800;
-  const y=190+visualRand(i+300)*135;
-
-  c.save();
-  c.translate(x,y);
-  c.scale(1,.35);
-  circle(c,0,0,3+visualRand(i)*10,"#0a162c44");
-  c.restore();
- }
-
- for(let i=0;i<n.scars;i++){
-  const x=35+visualRand(n.id*14+i)*730;
-  const y=205+visualRand(n.id*8+i)*110;
-
-  c.save();
-  c.translate(x,y);
-  c.scale(1,.42);
-  circle(c,0,0,20,"#1c202688","#1c1b20",2);
-  c.restore();
- }
-}
-
-function buildingModel(c,x,y,key,side,time,progress=1){
- const col=color(side);
+ // Дорога, положение которой зависит от планеты
  c.save();
- c.translate(x,y);
- c.scale(1,Math.max(.08,progress));
+ c.globalAlpha=.42;
+ c.beginPath();
+ c.moveTo(-20,370+s.road);
+ c.bezierCurveTo(250,300,700,500,1020,335+s.road);
+ c.strokeStyle="#b6aa90";
+ c.lineWidth=39;c.stroke();
 
- if(key==="fort"){
+ c.strokeStyle="#ded0af";c.lineWidth=2;
+ c.setLineDash([14,12]);c.stroke();
+ c.restore();
+
+ // Река
+ if(s.river){
+  c.beginPath();
+  c.moveTo(390,140);
+  c.bezierCurveTo(530,270,390,510,540,680);
+  c.lineWidth=28;
+  c.strokeStyle=n.biome===2?"#a9d4dd":"#326f86";
+  c.stroke();
+
+  rect(414,354,98,37,"#53636b");
+  for(let i=0;i<8;i++)rect(417+i*12,355,9,35,"#819097");
+ }
+
+ if(n.biome===3){
   for(let i=0;i<6;i++){
-   const h=15+(i%2)*6;
-   rect(c,i*14,-h,13,h,"#61778a");
-   rect(c,i*14,-h,13,3,"#a1b7ca");
+   const x=60+i*175;
+   line(x,550,x+50,600,"#ff743d",4);
+   line(x+50,600,x+120,645,"#ffad50",3);
   }
- }else if(key==="radar"){
-  rect(c,-8,-60,16,60,"#53687b");
-  line(c,0,-53,15,-78,"#b8d9e7",3);
-  circle(c,16,-80,14,"#34556f",col,2);
-  line(c,16,-80,16+Math.cos(time*2)*13,
-   -80+Math.sin(time*2)*13,col,2);
-  circle(c,16,-80,2,"#fff");
- }else if(key==="shield"){
-  rect(c,-16,-45,32,45,"#4e687c");
-  circle(c,0,-47,13,"#194359",BLUE,2);
-  glow(c,0,-47,28,BLUE,.7);
- }else{
-  const h=key==="factory"?76:key==="yard"?45:37;
-  rect(c,-37,-h,74,h,"#364e63");
-  rect(c,-41,-h-6,82,9,"#708ca1");
-
-  for(let r=0;r<2;r++){
-   for(let i=0;i<5;i++){
-    rect(c,-29+i*13,-h+9+r*13,7,5,col);
-   }
-  }
-
-  if(key==="factory"){
-   rect(c,18,-103,13,40,"#62798b");
-   circle(c,25,-107,8+Math.sin(time*2)*2,"#c7d2df44");
-  }
-
-  if(key==="yard"){
-   rect(c,-27,-35,54,35,"#0c1c29");
-   ship(c,3,-19,side,.4,0,"frigate",time);
-  }
-
-  rect(c,-9,-19,18,19,"#152737");
  }
 
- c.restore();
-}
+ for(let i=0;i<100;i++){
+  const x=visual(s.seed+i*17)*1000;
+  const y=175+visual(s.seed+i*19)*465;
+  ellipse(x,y,3+visual(i)*8,1.5,"#14233122");
+ }
 
-function landingCraft(c,x,y,side,s,doors,time){
- const blue=side==="blue";
- const hull=blue?"#c1d2e1":"#927b73";
- const dark=blue?"#405e78":"#4a3c40";
- const accent=blue?"#41c5ff":"#f45660";
+ for(const t of s.towns){
+  for(let i=0;i<t.houses;i++){
+   const x=t.x+(i%3)*31-42;
+   const y=t.y+Math.floor(i/3)*23;
+   const h=19+visual(t.x+i)*38;
 
- c.save();
- c.translate(x,y);
- c.scale(s,s);
+   rect(x,y-h,27,h,"#40566a");
+   rect(x-2,y-h-3,31,5,"#899eaa");
+   rect(x+4,y-h+6,7,5,"#ffd476");
+   rect(x+15,y-h+6,7,5,"#89c9ec");
+  }
+ }
 
- poly(c,[[-73,-24],[-58,-59],[-10,-73],[46,-60],
-  [83,-30],[74,-10],[-60,-10]],hull,dark);
+ for(const f of s.features){
+  const {x,y,size}=f;
 
- poly(c,[[-58,-45],[-5,-60],[42,-51],[60,-36],[-62,-36]],dark);
- poly(c,[[27,-52],[44,-48],[65,-33],[36,-34]],accent);
+  if(f.kind==="tree"){
+   rect(x-3,y-size,6,size,"#574739");
+   circle(x,y-size,size*.72,"#274b34");
+   circle(x-5,y-size*1.35,size*.48,"#407852");
+   circle(x+5,y-size*1.4,size*.38,"#467c55");
+  }else if(f.kind==="tower"){
+   rect(x-size/3,y-size*2,size*.66,size*2,"#324859");
+   rect(x-size/2,y-size*2,size,6,"#7290a3");
+   circle(x,y-size*2-3,2,"#ff686c");
+  }else{
+   ellipse(x,y+3,size*.83,size*.32,"#141e2844");
 
- rect(c,-52,-53,16,35,accent);
- rect(c,-25,-43,42,31,"#09131d");
- rect(c,-25,-43,42,30*(1-doors),dark);
+   poly([[x-size*.8,y],[x-size*.45,y-size*.7],
+    [x+size*.25,y-size],[x+size*.8,y]],b.rock);
 
- poly(c,[[-25,-13],[17,-13],[17+doors*20,-13+doors*15],
-  [-25-doors*20,-13+doors*15]],"#8298aa",dark);
+   line(x-size*.45,y-size*.7,
+    x+size*.25,y-size,b.accent,1.8);
+  }
+ }
 
- rect(c,-59,-13,9,14,dark);
- rect(c,48,-13,9,14,dark);
+ for(const crater of s.craters){
+  ellipse(crater.x,crater.y,crater.r,crater.r*.48,"#221d2688");
+  ellipse(crater.x,crater.y,crater.r*.65,crater.r*.3,"#14182077");
+ }
 
- const flame=8+Math.sin(time*23)*4;
+ const side=n.owner==="red"?"red":"blue";
 
- poly(c,[[-68,-13],[-56,-13],[-62,flame]],accent);
- poly(c,[[56,-13],[68,-13],[62,flame]],accent);
-
- c.restore();
-}
-
-function groundScene(c,n,time,event){
- terrainBackground(c,n,time);
-
- const friendly=n.owner==="blue";
- const side=n.owner==="neutral"?"blue":n.owner;
-
- const structures=[...n.buildings];
-
- if(n.kind==="fort"&&!structures.includes("fort"))structures.push("fort");
- if(n.kind==="base"&&!structures.length)structures.push("barracks");
-
- structures.forEach((key,i)=>{
-  buildingModel(c,83+i*115,183,key,side,time);
+ n.buildings.forEach((key,i)=>{
+  const x=135+i*145;
+  building(x,235,key,side,time);
  });
 
  if(n.job&&n.owner==="blue"){
   const j=n.job;
-  const progress=1-j.remaining/j.total+.25;
-  buildingModel(c,510,194,j.kind==="building"?j.key:"yard",
-   side,time,progress);
+  const p=clamp(1-j.remaining/j.total+.3,.2,1);
+
+  building(745,245,j.kind==="build"?j.key:"yard",side,time,p);
 
   for(let i=0;i<4;i++){
-   soldier(c,460+i*28,215,side,.93,"build",time+i);
-   const p=(time*2+i*.2)%1;
-   circle(c,472+i*28+Math.sin(p*8)*8,
-    194-p*18+p*p*25,2,GOLD);
-  }
- }
+   const x=677+i*32;
+   soldier(x,265,side,.85,"build",time+i*.5);
 
- const battle=event?.kind==="ground";
- const units=at(n.id);
-
- if(!battle){
-  const soldiers=units.filter(u=>!u.fleet);
-  const count=Math.min(20,soldiers.length*5);
-
-  for(let i=0;i<count;i++){
-   const u=soldiers[i%soldiers.length];
-   const x=65+(i*73)%660+Math.sin(time*.5+i)*25;
-   const y=228+(i%4)*23;
-
-   const action=u.fort>0&&i%3===0?"build":
-    i%2===0?"walk":"idle";
-
-   soldier(c,x,y,u.side,.9+(i%3)*.12,action,time+i,
-    Math.cos(time*.5+i)>0?1:-1);
-  }
-
-  const fleet=units.filter(u=>u.fleet);
-
-  fleet.slice(0,4).forEach((u,i)=>{
-   const x=150+i*155+Math.sin(time*.3+i)*40;
-   ship(c,x,55+i%2*35+Math.sin(time+i)*5,
-    u.side,.65,u.side==="blue"?0:Math.PI,u.type,time);
-  });
-
-  if(soldiers.length){
-   landingCraft(c,675,220,side,.85,.8,time);
-  }
-
-  if(units.some(u=>u.type==="carrier")){
-   for(let i=0;i<3;i++){
-    const x=(time*100+i*180)%950-75;
-    ship(c,x,100+i*17,side,.45,0,"fighter",time);
+   for(let k=0;k<4;k++){
+    const q=(time*2+i*.2+k*.25)%1;
+    circle(x+12+Math.sin(q*8)*8,242-q*15+q*q*20,1.6,GOLD);
    }
-  }
- }
-
- if(battle){
-  const p=animation?.p||0;
-
-  buildingModel(c,92,212,"fort","blue",time);
-  buildingModel(c,620,212,"fort","red",time);
-
-  for(let i=0;i<12;i++){
-   const x=42+i*23+p*56;
-   const y=218+(i%4)*24;
-
-   soldier(c,x,y,"blue",.92+(i%3)*.1,
-    i%4===0?"walk":"shoot",time+i*.4);
-
-   soldier(c,800-x,y+3,"red",.92+(i%3)*.1,
-    i%4===1?"walk":"shoot",time+i*.5);
-  }
-
-  for(let i=0;i<22;i++){
-   const q=(time*1.65+i*.138)%1;
-   const red=i%2===0;
-   const x=63+(i%9)*24+p*40;
-   const y=198+(i%4)*24;
-   const endX=red?95+visualRand(i)*180:530+visualRand(i)*180;
-   const endY=185+visualRand(i+22)*109;
-
-   shot(c,red?800-x:x,y,endX,endY,q,
-    red?"red":"blue",.85);
-
-   if(q>.83)explosion(c,endX,endY,(q-.83)/.17,.22,i);
-  }
-
-  for(let i=0;i<3;i++){
-   const q=(time*.54+i*.37)%1;
-   const start=i%2?800:0;
-   const end=i%2?207:590;
-   const x=lerp(start,end,q);
-   const y=lerp(176,240,q)-Math.sin(q*Math.PI)*135;
-
-   const prev=Math.max(0,q-.04);
-   line(c,lerp(start,end,prev),
-    lerp(176,240,prev)-Math.sin(prev*Math.PI)*135,
-    x,y,"#f6bc60",4);
-   circle(c,x,y,4,"#ffedb2");
-
-   if(q>.83)explosion(c,end,236,(q-.83)/.17,.9,i+21);
-  }
-
-  if(event.air){
-   for(let i=0;i<3;i++){
-    const x=(time*185+i*230)%1000-100;
-    ship(c,x,75+i*24,"blue",.56,.07,"fighter",time);
-   }
-  }
-
-  if(event.support){
-   const q=(time*.7)%1;
-   const x=590+Math.sin(time*2)*40;
-
-   line(c,120,-20,x,230,"#7ee8ff44",12);
-   shot(c,120,-20,x,230,q,"blue",2);
-   if(q>.72)explosion(c,x,230,(q-.72)/.28,1.2,46);
   }
  }
 
  if(has(n,"shield")){
   c.save();
-  c.globalAlpha=.25+.07*Math.sin(time*3);
-  c.beginPath();
-  c.arc(375,202,190,Math.PI,TAU);
-  c.fillStyle=BLUE;
-  c.fill();
-  c.strokeStyle="#9cf0ff";
-  c.lineWidth=3;
-  c.stroke();
-  c.restore();
- }
-
- if(blockaded(n)&&!battle){
-  text(c,"ОРБИТАЛЬНАЯ БЛОКАДА",400,28,RED,15);
- }
-}
-
-function loadScene(c,n,time,p,landing,side){
- terrainBackground(c,n,time);
-
- const altitude=landing?
-  (1-smooth(clamp(p*2.4,0,1)))*140:
-  smooth(clamp((p-.72)/.28,0,1))*140;
-
- const doors=landing?
-  smooth(clamp((p-.28)/.2,0,1)):
-  1-smooth(clamp((p-.6)/.16,0,1));
-
- landingCraft(c,405,216-altitude,side,1.5,doors,time);
-
- for(let i=0;i<14;i++){
-  const q=landing?
-   clamp((p-.34-i*.023)/.33,0,1):
-   clamp((p-i*.024)/.33,0,1);
-
-  if(landing&&q<=0||!landing&&q>=1)continue;
-
-  const t=landing?q:1-q;
-  const x=lerp(405,100+i%7*35,t);
-  const y=lerp(214,247+Math.floor(i/7)*34,t);
-
-  soldier(c,x,y,side,.98,"walk",time+i*.3,landing?-1:1);
- }
-
- for(let i=0;i<14;i++){
-  const q=(time*.8+i*.12)%1;
-  c.save();
-  c.globalAlpha=(1-q)*.18;
-  circle(c,405+(i%2?-1:1)*(75+q*135),
-   216-q*10,8+q*19,"#d0c9b6");
+  c.globalAlpha=.12+.04*Math.sin(time*2);
+  c.beginPath();c.arc(470,245,205,Math.PI,TAU);
+  c.fillStyle=BLUE;c.fill();
+  c.strokeStyle="#a3eeff";c.lineWidth=4;c.stroke();
   c.restore();
  }
 }
 
-function spaceScene(c,time,p,battle){
- stars(c,800,330,time,120);
+/* Солдаты с индивидуальными координатами и событиями попадания */
 
- circle(c,675,75,69,"#183755","#4279a0",2);
- circle(c,656,63,39,"#285278");
+function makeVisualBattle(n,blue,red,blueLoss,redLoss,arriving,extra){
+ const fighters=[];
+ const shots=[];
+ const seed=n.surface.seed+S.turn*101;
+ const blueCount=Math.min(42,blue.length*10);
+ const redCount=Math.min(42,red.length*10);
 
- if(!battle){
-  const x=lerp(150,610,p);
-  ship(c,x,170,"blue",2.1,0,"transport",time);
-  ship(c,x-70,80,"blue",1.25,0,"frigate",time);
-  ship(c,x-85,260,"blue",1.2,0,"cruiser",time);
+ const blueHP=blue.reduce((sum,p)=>sum+p.startHP,0);
+ const redHP=red.reduce((sum,p)=>sum+p.startHP,0);
 
-  for(let i=0;i<4;i++){
-   ship(c,x+80+i%2*38,105+i*38+Math.sin(time*3+i)*8,
-    "blue",.65,0,"fighter",time);
+ const blueDeaths=clamp(Math.round(blueCount*blueLoss/
+  Math.max(1,blueHP)),0,blueCount);
+
+ const redDeaths=clamp(Math.round(redCount*redLoss/
+  Math.max(1,redHP)),0,redCount);
+
+ function create(side,count){
+  const left=side==="blue";
+
+  for(let i=0;i<count;i++){
+   const j=fighters.length;
+
+   const x=left?
+    185+(i%7)*35+visual(seed+j)*13:
+    815-(i%7)*35-visual(seed+j)*13;
+
+   const y=302+Math.floor(i/7)*43+visual(seed+j*7)*20;
+
+   fighters.push({
+    id:j,side,x,y,
+    size:.86+visual(seed+j*11)*.2,
+    phase:visual(seed+j*9)*6,
+    arrival:arriving[side],
+    delay:(i/count)*.48,
+    death:null
+   });
   }
+ }
+
+ create("blue",blueCount);
+ create("red",redCount);
+
+ const blueSoldiers=fighters.filter(f=>f.side==="blue");
+ const redSoldiers=fighters.filter(f=>f.side==="red");
+
+ // Порядок обезличенных визуальных потерь.
+ // Один и тот же боец никогда не падает дважды.
+ const bTargets=[...blueSoldiers].sort((a,b)=>
+  visual(seed+a.id*43)-visual(seed+b.id*43)
+ ).slice(0,blueDeaths);
+
+ const rTargets=[...redSoldiers].sort((a,b)=>
+  visual(seed+a.id*53)-visual(seed+b.id*53)
+ ).slice(0,redDeaths);
+
+ const victims=[...bTargets,...rTargets].sort((a,b)=>
+  visual(seed+a.id*71)-visual(seed+b.id*71)
+ );
+
+ victims.forEach((f,i)=>{
+  f.death=.14+.79*(i+1)/(victims.length+1);
+ });
+
+ // Каждый результативный снаряд привязан к конкретной цели.
+ for(const target of victims){
+  const list=target.side==="blue"?redSoldiers:blueSoldiers;
+  const start=Math.max(.01,target.death-.075);
+
+  const possible=list.filter(f=>f.death===null||f.death>start);
+
+  if(possible.length){
+   const source=possible[Math.floor(
+    visual(seed+target.id*17)*possible.length
+   )];
+
+   shots.push({
+    source:source.id,target:target.id,
+    start,end:target.death,hit:true
+   });
+  }else{
+   // Последний выстрел мог быть выпущен до падения стрелка.
+   const source=list.slice().sort((a,b)=>
+    (b.death||1)-(a.death||1)
+   )[0];
+
+   if(source){
+    shots.push({
+     source:source.id,target:target.id,
+     start:Math.max(0,Math.min(start,(source.death||1)-.015)),
+     end:target.death,hit:true
+    });
+   }
+  }
+ }
+
+ // Дополнительные выстрелы проходят мимо целей.
+ const misses=Math.min(130,fighters.length*3);
+
+ for(let i=0;i<misses;i++){
+  const source=fighters[Math.floor(visual(seed+i*47)*fighters.length)];
+  if(!source)continue;
+
+  const start=.03+visual(seed+700+i)*.89;
+  const end=start+.045+visual(seed+i*6)*.04;
+
+  if(source.death!==null&&source.death<=start)continue;
+
+  const list=source.side==="blue"?redSoldiers:blueSoldiers;
+  const available=list.filter(f=>f.death===null||f.death>end);
+
+  if(!available.length)continue;
+
+  const target=available[Math.floor(
+   visual(seed+i*27)*available.length
+  )];
+
+  shots.push({
+   source:source.id,target:target.id,
+   start,end,hit:false,
+   missX:(visual(seed+i*31)-.5)*48,
+   missY:-(35+visual(seed+i*37)*22)
+  });
+ }
+
+ return {
+  pos:n.id,turn:S.turn,seed,
+  fighters,shots,blueCount,redCount,
+  blueDeaths,redDeaths,blueLoss,redLoss,
+  arriving,extra
+ };
+}
+
+function fighterPosition(f,p){
+ const direction=f.side==="blue"?1:-1;
+
+ return {
+  x:f.x+Math.min(p,.7)*direction*30,
+  y:f.y+Math.sin(f.phase+p*4)*3
+ };
+}
+
+function battleSurface(b,time,p){
+ const fighters=b.fighters;
+ const flashing=new Set();
+
+ for(const s of b.shots){
+  if(p>=s.start&&p<s.start+.019)flashing.add(s.source);
+ }
+
+ for(const side of ["blue","red"]){
+  const x=side==="blue"?85:915;
+  transport(x,292,side,.76,.9,time);
+ }
+
+ building(177,365,"fort","blue",time);
+ building(724,365,"fort","red",time);
+
+ const ordered=[...fighters].sort((a,b)=>a.y-b.y);
+
+ for(const f of ordered){
+  const dead=f.death!==null&&p>=f.death;
+  const position=fighterPosition(f,dead?f.death:p);
+
+  const fall=dead?clamp((p-f.death)/.047,0,1):0;
+  const action=dead?"idle":p<.3&&f.id%4===0?"walk":"shoot";
+
+  soldier(position.x,position.y,f.side,f.size,
+   action,time+f.phase,fall,null,flashing.has(f.id));
+
+  if(dead&&p-f.death<.04){
+   burst(position.x,position.y-17,
+    (p-f.death)/.04,.24,f.id);
+  }
+ }
+
+ for(const s of b.shots){
+  if(p<s.start||p>s.end)continue;
+
+  const source=fighters[s.source];
+  const target=fighters[s.target];
+
+  const a=fighterPosition(source,s.start);
+  const z=fighterPosition(target,s.end);
+
+  const dir=source.side==="blue"?1:-1;
+
+  laser(
+   a.x+dir*22,a.y-18,
+   z.x+(s.missX||0),z.y-18+(s.missY||0),
+   (p-s.start)/(s.end-s.start||.001),
+   source.side,.83
+  );
+ }
+
+ // Дальние взрывы и трассеры
+ for(let i=0;i<4;i++){
+  const q=(p*3.8+i*.29)%1;
+  const x=310+visual(b.seed+i*13)*380;
+  const y=305+visual(b.seed+i*18)*190;
+
+  if(q>.72)burst(x,y,(q-.72)/.28,.61,i);
+ }
+
+ if(b.extra.air){
+  for(let i=0;i<3;i++){
+   const x=(p*1650+i*240)%1200-100;
+   ship(x,85+i*28,"blue",.68,.07,"fighter",time);
+  }
+ }
+
+ if(b.extra.support){
+  const q=(p*3)%1;
+  laser(130,-30,710,405,q,"blue",2.3);
+
+  if(q>.75)burst(710,405,(q-.75)/.25,1.1,62);
+ }
+}
+
+function landingSurface(b,time,p){
+ for(const side of ["blue","red"]){
+  if(!b.arriving[side])continue;
+
+  const x=side==="blue"?105:895;
+  const q=clamp(p/.28,0,1);
+  const altitude=(1-smooth(q))*175;
+  const door=smooth(clamp((p-.23)/.14,0,1));
+
+  transport(x,300,side,1.02,door,time,altitude);
+ }
+
+ for(const f of b.fighters){
+  const left=f.side==="blue";
+  const x=left?105:895;
+  const delay=.35+f.delay*.75;
+
+  if(f.arrival){
+   const q=clamp((p-delay)/.265,0,1);
+   if(q<=0)continue;
+
+   const z=smooth(q);
+   const px=lerp(x,f.x,z);
+   const py=lerp(301,f.y,z);
+
+   soldier(px,py,f.side,f.size,
+    q<1?"walk":"idle",time+f.phase,0,left?1:-1);
+  }else{
+   soldier(f.x,f.y,f.side,f.size,"idle",time+f.phase);
+  }
+ }
+}
+
+function idleSurface(n,time){
+ const units=at(n.id);
+ const armies=units.filter(u=>!u.fleet);
+ const fleet=units.filter(u=>u.fleet);
+
+ for(let i=0;i<Math.min(4,fleet.length);i++){
+  const f=fleet[i];
+  const x=175+i*205+Math.sin(time*.4+i)*35;
+  ship(x,65+(i%2)*49+Math.sin(time+i)*5,
+   f.side,.85,f.side==="blue"?0:Math.PI,f.type,time);
+ }
+
+ for(const side of ["blue","red"]){
+  const group=armies.filter(u=>u.side===side);
+  if(!group.length)continue;
+
+  const left=side==="blue";
+  const x=left?113:887;
+  const count=Math.min(35,group.length*8);
+
+  const cycle=(time*.065+n.id*.13)%1;
+  const door=clamp(Math.sin(cycle*Math.PI)*2,0,1);
+
+  transport(x,302,side,1.03,door,time);
+
+  for(let i=0;i<count;i++){
+   const xx=left?
+    180+i%7*77:820-i%7*77;
+
+   const yy=340+Math.floor(i/7)*49;
+
+   const phase=time*.58+i*1.7;
+
+   let px=xx+Math.sin(phase)*22;
+   let py=yy+Math.cos(phase*.7)*8;
+
+   let state=i%3===0?"walk":"idle";
+   let dir=Math.cos(phase)>0?1:-1;
+
+   if(i<5){
+    const t=(cycle-i*.038+1)%1;
+    const q=t<.5?clamp((t-.05)/.28,0,1):
+     1-clamp((t-.58)/.28,0,1);
+
+    if(q===0)continue;
+
+    px=lerp(x,xx,smooth(q));
+    py=lerp(303,yy,smooth(q));
+
+    state="walk";
+    dir=(left?1:-1)*(t<.5?1:-1);
+   }
+
+   soldier(px,py,side,.95,state,time+i,0,dir);
+  }
+
+  if(group.some(u=>u.fort>0)){
+   building(395,395,"fort",side,time);
+
+   for(let i=0;i<3;i++){
+    soldier(412+i*30,382,side,.95,"build",time+i);
+   }
+  }
+ }
+
+ if(fleet.some(f=>f.type==="carrier")){
+  for(let i=0;i<3;i++){
+   const x=(time*105+i*280)%1250-110;
+   ship(x,120+i*20,fleet[0].side,.55,0,"fighter",time);
+  }
+ }
+}
+
+function drawSurface(time){
+ const n=N(planet);
+ const b=cinematic?.battles?.find(b=>b.pos===planet);
+
+ const visible=sight("blue").has(planet)||
+  n.owner==="blue"||!!b||replaying;
+
+ rect(0,0,W,H,"#030913");
+
+ if(!visible){
+  stars(time);
+  text("НЕТ АКТУАЛЬНЫХ ДАННЫХ",W/2,H/2,WHITE,16);
+  text("Проведите разведку",W/2,H/2+30,GOLD,13);
   return;
  }
 
- const bx=128+Math.sin(p*Math.PI)*80;
- const rx=672-Math.sin(p*Math.PI)*80;
- const by=150+Math.sin(time*2)*15;
- const ry=150+Math.sin(time*2+2)*15;
-
- ship(c,bx,by,"blue",1.8,-.04,"cruiser",time);
- ship(c,rx,ry,"red",1.8,Math.PI+.04,"cruiser",time);
- ship(c,bx-45,by+95,"blue",1.1,0,"transport",time);
- ship(c,rx+45,ry-80,"red",1.1,Math.PI,"transport",time);
-
- for(let i=0;i<5;i++){
-  const a=time*2+i*1.5;
-  ship(c,bx+60+Math.sin(a)*70,
-   47+i*56+Math.cos(a)*18,"blue",.7,
-   Math.sin(a)*.3,"fighter",time);
-
-  ship(c,rx-60-Math.sin(a)*70,
-   52+i*55-Math.cos(a)*18,"red",.7,
-   Math.PI+Math.sin(a)*.3,"fighter",time);
- }
-
- for(let i=0;i<18;i++){
-  const q=(time*1.35+i*.18)%1;
-  const red=i%2===0;
-  const x1=red?rx-40:bx+40;
-  const x2=red?bx:rx;
-  const y1=(red?ry:by)+(i%5-2)*10;
-  const y2=(red?by:ry)+(i%4-2)*16;
-
-  shot(c,x1,y1,x2,y2,q,red?"red":"blue",1.15);
-
-  if(q>.77){
-   explosion(c,x2+(visualRand(i)-.5)*30,
-    y2,(q-.77)/.23,.5+i%3*.14,i*13);
-  }
- }
-
- for(let i=0;i<13;i++){
-  const q=(time*.38+i*.12)%1;
-  const x=400+(visualRand(i)-.5)*q*510;
-  const y=160+(visualRand(i+13)-.5)*q*340;
-  c.save();
-  c.translate(x,y);
-  c.rotate(time*3+i);
-  c.globalAlpha=1-q;
-  rect(c,-4,-2,8,4,"#a1acb6");
-  c.restore();
- }
-}
-
-function drawCamera(time){
- if(!S||cameraNode===null)return;
-
- const c=view,w=viewSize.w,h=viewSize.h;
- if(!w||!h)return;
-
- const n=N(cameraNode);
- const seen=sight("blue").has(n.id)||n.owner==="blue";
- const z=Math.min(w/800,h/330);
-
- rect(c,0,0,w,h,"#030911");
+ const z=base()*cam.z;
 
  c.save();
- c.translate((w-800*z)/2,(h-330*z)/2);
+ c.translate(W/2,H/2);
  c.scale(z,z);
+ c.translate(-cam.x,-cam.y);
 
- const a=animation;
- const scene=currentScene;
+ c.beginPath();c.rect(0,0,1000,650);c.clip();
 
- if(busy&&a&&autoCamera){
-  if(a.phase==="load"){
-   loadScene(c,n,time,a.p,false,"blue");
-  }else if(a.phase==="flight"||a.phase==="return"){
-   spaceScene(c,time,a.phase==="return"?1-a.p:a.p,false);
-  }else if(a.phase==="space"){
-   spaceScene(c,time,a.p,true);
-  }else if(a.phase==="land"){
-   loadScene(c,n,time,a.p,true,"blue");
-  }else if(a.phase==="ground"&&scene){
-   groundScene(c,n,time,scene);
-  }else if(seen){
-   groundScene(c,n,time,null);
-  }else{
-   stars(c,800,330,time);
-  }
- }else if(seen||scene?.kind==="ground"){
-  groundScene(c,n,time,
-   busy&&a?.phase==="ground"?scene:null);
+ terrain(n,time);
+
+ if(b&&cinematic.phase==="landing"){
+  landingSurface(b,time,cinematic.p);
+ }else if(b&&cinematic.phase==="ground"){
+  battleSurface(b,time,cinematic.p);
  }else{
-  stars(c,800,330,time);
-  circle(c,400,155,73,"#162c42","#355c79",2);
-  text(c,"НЕТ АКТУАЛЬНЫХ ДАННЫХ",400,155,"#8baac4",20);
-  text(c,"ПРОВЕДИТЕ РАЗВЕДКУ",400,190,"#63839b",13);
+  idleSurface(n,time);
  }
 
  c.restore();
+
+ rect(12,12,Math.min(320,W-75),52,"#061322cf");
+
+ text(n.name,23,28,WHITE,15,"left");
+ text(biomes[n.biome].name+" планета",23,48,
+  "#aac5de",11,"left");
+
+ if(b&&cinematic.phase==="ground"){
+  const p=cinematic.p;
+
+  const blue=b.fighters.filter(f=>f.side==="blue"&&
+   (f.death===null||f.death>p)).length;
+
+  const red=b.fighters.filter(f=>f.side==="red"&&
+   (f.death===null||f.death>p)).length;
+
+  const y=H-33;
+  rect(12,y-15,W-24,32,"#061322de");
+
+  text(`РЕСПУБЛИКА ${blue}/${b.blueCount}`,
+   23,y,BLUE,W<450?10:13,"left");
+
+  text(`АВТОМАТОНЫ ${red}/${b.redCount}`,
+   W-23,y,RED,W<450?10:13,"right");
+ }
 }
 
-/* Боевой расчёт */
+/* Космические перехваты */
 
-function makePaths(){
+function pathsForTurn(){
  const orders={...S.enemyOrders,...S.orders};
 
  return alive().map(u=>{
   const o=orders[u.id]||{kind:"hold",to:u.pos};
 
   return {
-   id:u.id,side:u.side,type:u.type,
-   fleet:u.fleet,from:u.pos,
-   to:(o.kind==="move"||o.kind==="evac")&&connected(u.pos,o.to)?
+   id:u.id,side:u.side,type:u.type,fleet:u.fleet,
+   from:u.pos,startHP:u.hp,
+   to:(o.kind==="move"||o.kind==="evac")&&linked(u.pos,o.to)?
     o.to:u.pos,
    order:o
   };
  });
 }
 
-function intersection(a,b){
+function intersect(a,b){
  const a1=N(a.from),a2=N(a.to),b1=N(b.from),b2=N(b.to);
+
  const dx=a1.x-b1.x,dy=a1.y-b1.y;
- const vx=(a2.x-a1.x)-(b2.x-b1.x);
- const vy=(a2.y-a1.y)-(b2.y-b1.y);
+ const vx=a2.x-a1.x-b2.x+b1.x;
+ const vy=a2.y-a1.y-b2.y+b1.y;
  const den=vx*vx+vy*vy;
 
- if(den<.0001)return null;
- const t=-(dx*vx+dy*vy)/den;
+ if(den<.001)return null;
 
+ const t=-(dx*vx+dy*vy)/den;
  if(t<=.08||t>=.92)return null;
 
  const ax=lerp(a1.x,a2.x,t),ay=lerp(a1.y,a2.y,t);
@@ -3308,34 +3004,33 @@ function intersection(a,b){
 
  if(Math.hypot(ax-bx,ay-by)>13)return null;
 
- return {t,x:(ax+bx)/2,y:(ay+by)/2};
+ return {x:(ax+bx)/2,y:(ay+by)/2,t};
 }
 
-function detectBattles(paths){
+function detect(paths){
  const moving=paths.filter(p=>p.from!==p.to);
  const contacts=[];
 
  for(let i=0;i<moving.length;i++){
   for(let j=i+1;j<moving.length;j++){
    const a=moving[i],b=moving[j];
+
    if(a.side===b.side)continue;
-   const hit=intersection(a,b);
+
+   const hit=intersect(a,b);
    if(hit)contacts.push({...hit,a,b});
   }
  }
 
  contacts.sort((a,b)=>a.t-b.t);
 
- const assigned=new Map();
- const battles=[];
+ const assigned=new Map(),battles=[];
 
  for(const h of contacts){
-  const left=assigned.get(h.a.id);
-  const right=assigned.get(h.b.id);
+  const l=assigned.get(h.a.id),r=assigned.get(h.b.id);
+  if(l&&r)continue;
 
-  if(left&&right)continue;
-
-  let battle=left||right;
+  let battle=l||r;
 
   if(battle){
    if(Math.hypot(battle.x-h.x,battle.y-h.y)>17||
@@ -3347,83 +3042,153 @@ function detectBattles(paths){
 
   for(const p of [h.a,h.b]){
    if(!assigned.has(p.id)){
-    battle.ids.push(p.id);
     assigned.set(p.id,battle);
+    battle.ids.push(p.id);
    }
   }
  }
+
  return battles;
 }
 
+function drawFlights(time,points){
+ const a=cinematic;
+ if(!a)return;
+
+ if(a.phase==="flight"||a.phase==="space"||a.phase==="return"){
+  for(const p of a.paths){
+   if(p.from===p.to)continue;
+
+   const start=points[p.from],end=points[p.to];
+   const hit=a.intercepts[p.id];
+
+   let q=a.phase==="flight"?a.p:1;
+
+   if(hit){
+    if(a.phase==="flight")q=Math.min(a.p,hit.t);
+    if(a.phase==="space")q=hit.t;
+    if(a.phase==="return")q=hit.t*(1-a.p);
+   }
+
+   if(p.side==="red"){
+    const from=a.seen.includes(p.from);
+    const to=a.seen.includes(p.to);
+    const contact=hit&&Math.abs(q-hit.t)<.12;
+
+    if(!from&&!to&&!contact)continue;
+    if(!from&&q<.65&&!contact)continue;
+    if(!to&&q>.35&&!contact)continue;
+   }
+
+   const x=lerp(start.x,end.x,q),y=lerp(start.y,end.y,q);
+
+   const angle=Math.atan2(end.y-start.y,end.x-start.x)+
+    (a.phase==="return"&&hit?Math.PI:0);
+
+   ship(x,y,p.side,p.fleet?.45:.35,angle,
+    p.fleet?p.type:"transport",time);
+
+   if(!p.fleet){
+    ship(x-Math.sin(angle)*11,y+Math.cos(angle)*11,
+     p.side,.19,angle,"fighter",time);
+   }
+  }
+
+  for(const b of a.space){
+   if(a.phase==="return")continue;
+   if(a.phase==="flight"&&a.p<b.t)continue;
+
+   const p=screen(b.x,b.y);
+
+   circle(p.x,p.y,26,"#ff8d3118",GOLD,1.5);
+
+   for(let i=0;i<8;i++){
+    laser(p.x-23,p.y-10+i*3,p.x+23,p.y+8-i*3,
+     (time*2+i*.17)%1,i%2?"red":"blue",.6);
+   }
+   burst(p.x,p.y,(time*1.75)%1,.5,7);
+  }
+ }
+
+ if(a.phase==="ground"){
+  for(const b of a.battles){
+   const p=points[b.pos];
+
+   circle(p.x,p.y,30,"#ff9b4022",GOLD,2);
+
+   for(let i=0;i<7;i++){
+    laser(p.x-25,p.y-9+i*3,p.x+25,p.y+9-i*3,
+     (time*2+i*.22)%1,i%2?"red":"blue",.55);
+   }
+
+   burst(p.x+Math.sin(time*4)*10,p.y,(time*2)%1,.48,b.pos);
+  }
+ }
+}
+
+/* Расчёт боя */
+
 function damage(u,amount){
  const lost=Math.min(u.hp,Math.max(0,Math.round(amount)));
+
  u.hp-=lost;
 
  if(!u.fleet)S.losses[u.side]+=lost*100;
- if(u.hp<=0&&u.fleet)S.shipsLost[u.side]++;
+ else if(u.hp===0&&lost>0)S.shipLoss[u.side]++;
 
  return lost;
 }
 
-function unitPower(u,defending,order,n){
+function power(u,p,n){
+ const defending=p.from===p.to;
  const t=types[u.type];
- let value=(defending?t.d:t.a)*(u.hp/100)*(.58+.42*u.morale/100);
+
+ let value=(defending?t.d:t.a)*u.hp/100*
+  (.6+.4*u.morale/100);
 
  if(defending){
-  const bonus={fort:1.24,base:1.15,hq:1.35,
-   factory:1.12,rocks:1.12,radar:1.08};
-
-  value*=bonus[n.kind]||1;
+  if(n.kind==="hq")value*=1.25;
   if(has(n,"fort"))value*=1.25;
-  if(has(n,"shield"))value*=1.18;
+  if(has(n,"shield"))value*=1.15;
+  if(p.order.kind==="defend")value*=1.23;
   value*=1+u.fort;
-  if(order.kind==="defend")value*=1.25;
+ }
+
+ if(u.side==="red"){
+  value*=[.84,.97,1.06][S.difficulty];
  }
 
  return value;
 }
 
-function chooseRetreat(u,battle,origin,owners,occupied){
- const options=N(battle).links.filter(id=>
-  owners[id]===u.side&&(!occupied[id]||occupied[id]===u.side)
- );
-
- if(options.includes(origin))return origin;
-
- const hq=u.side==="blue"?S.hq:S.enemyHQ;
- options.sort((a,b)=>distance(a,hq)-distance(b,hq));
- return options[0]??null;
-}
-
-function resolveTurn(plan){
+function resolve(plan){
  const paths=plan.paths.map(p=>({...p,order:{...p.order}}));
- const fought=new Set();
- const stopped=new Set();
- const events=[];
+ const fought=new Set(),stopped=new Set();
+ const battles=[],orbits=[];
  const oldSeen=new Set(plan.seen);
 
- /* Перехваты между планетами */
-
- for(const b of plan.battles){
-  const group=b.ids.map(U).filter(u=>u&&u.hp>0);
+ // Одновременные космические столкновения
+ for(const b of plan.space){
+  const group=b.ids.map(U).filter(u=>u?.hp>0);
 
   const strength=side=>group.filter(u=>u.side===side)
-   .reduce((sum,u)=>sum+types[u.type].space*u.hp/100,0);
+   .reduce((sum,u)=>sum+types[u.type].s*u.hp/100,0);
 
   const blue=strength("blue"),red=strength("red");
   const total=blue+red||1;
 
   for(const u of group){
-   const opponent=u.side==="blue"?red:blue;
-   const amount=6+opponent/total*28+rand()*5;
-   damage(u,amount);
-   u.morale=clamp(u.morale-6,15,100);
+   const opposing=u.side==="blue"?red:blue;
+
+   damage(u,4+opposing/total*22+rand()*4);
+   u.morale=clamp(u.morale-5,15,100);
    u.fort=0;
-   fought.add(u.id);
+
    stopped.add(u.id);
+   fought.add(u.id);
   }
 
-  log(`Космический перехват: ${group.length} соединений. Перелёт прерван.`,"gold");
+  report(`Космический перехват: ${group.length} соединений.`,"gold");
  }
 
  for(const p of paths){
@@ -3434,70 +3199,58 @@ function resolveTurn(plan){
 
  for(const p of paths){
   const u=U(p.id);
+  p.startHP=u.hp;
   if(u.hp>0)groups[p.to].push(p);
  }
 
  const owners=S.nodes.map(n=>n.owner);
  const occupied=S.nodes.map(()=>null);
  const retreats=[];
- const movedFleets=new Set();
+ const fleetRetreats=[];
 
- /* Орбитальные сражения */
-
+ // Орбитальные столкновения
  for(const n of S.nodes){
-  const fleets=groups[n.id].filter(p=>U(p.id).fleet&&U(p.id).hp>0);
-  const b=fleets.filter(p=>p.side==="blue");
-  const r=fleets.filter(p=>p.side==="red");
+  const fleet=groups[n.id].filter(p=>p.fleet&&U(p.id).hp>0);
 
-  if(b.length&&r.length){
-   const strength=arr=>arr.reduce((sum,p)=>{
+  const blue=fleet.filter(p=>p.side==="blue");
+  const red=fleet.filter(p=>p.side==="red");
+
+  if(blue.length&&red.length){
+   const score=list=>list.reduce((sum,p)=>{
     const u=U(p.id);
-    return sum+types[u.type].space*u.hp/100;
-   },0)*(.9+rand()*.2);
+    return sum+types[u.type].s*u.hp/100;
+   },0)*(.93+rand()*.14);
 
-   const bs=strength(b),rs=strength(r);
-   const winner=bs>=rs?"blue":"red";
+   const winner=score(blue)>=score(red)?"blue":"red";
 
-   for(const p of fleets){
+   for(const p of fleet){
     const u=U(p.id);
     const lost=u.side!==winner;
-    damage(u,11+(lost?19:4)+rand()*9);
+
+    damage(u,9+(lost?19:3)+rand()*7);
     fought.add(u.id);
 
     if(u.hp<=0)continue;
 
     if(lost){
-     const retreat=p.from!==n.id?p.from:
-      n.links.find(id=>N(id).owner===u.side);
-
-     if(retreat===undefined){
-      damage(u,u.hp);
-     }else{
-      u.pos=retreat;
-      movedFleets.add(u.id);
-     }
+     fleetRetreats.push({u,origin:p.from,battle:n.id});
     }else{
      u.pos=n.id;
     }
    }
 
-   events.push({
-    kind:"orbital",pos:n.id,winner,
-    label:`Орбитальный бой: ${n.name}`
-   });
-
-   log(`Орбитальный бой у ${n.name}: ${
+   orbits.push(n.id);
+   report(`Орбитальная битва за ${n.name}: ${
     winner==="blue"?"победа":"поражение"
    }.`,winner==="blue"?"green":"red");
   }else{
-   for(const p of fleets){
-    U(p.id).pos=n.id;
-   }
+   for(const p of fleet)U(p.id).pos=n.id;
   }
  }
 
- /* Наземные бои и захват позиций */
+ const retreatingFleet=new Set(fleetRetreats.map(r=>r.u.id));
 
+ // Наземные сражения
  for(const n of S.nodes){
   const group=groups[n.id].filter(p=>!p.fleet&&U(p.id).hp>0);
 
@@ -3508,78 +3261,78 @@ function resolveTurn(plan){
 
   if(!blue.length||!red.length){
    const side=group[0].side;
-
    owners[n.id]=side;
    occupied[n.id]=side;
 
    for(const p of group){
     const u=U(p.id);
     u.pos=n.id;
+
     if(p.from!==p.to)u.fort=0;
-    else if(p.order.kind==="defend")u.fort=Math.min(.3,u.fort+.1);
+    else if(p.order.kind==="defend")u.fort=Math.min(.35,u.fort+.12);
    }
 
    if(n.owner!==side){
-    if(side==="blue")log(`Занята позиция ${n.name}.`,"blue");
-    else if(n.owner==="blue")log(`Потеряна позиция ${n.name}.`,"red");
-    else if(oldSeen.has(n.id))log(`Враг занял ${n.name}.`,"red");
+    if(side==="blue")report(`Занята позиция ${n.name}.`,"blue");
+    else if(n.owner==="blue")report(`Потеряна позиция ${n.name}.`,"red");
+    else if(oldSeen.has(n.id))report(`Враг занял ${n.name}.`,"red");
    }
 
    continue;
   }
 
-  const support=(side)=>{
-   let value=0;
+  const support=side=>{
+   let total=0;
 
    for(const f of alive(side).filter(u=>u.fleet)){
-    if(movedFleets.has(f.id))continue;
-    const order=side==="blue"?S.orders[f.id]:S.enemyOrders[f.id];
+    if(retreatingFleet.has(f.id))continue;
 
-    if(order?.kind==="support"&&order.to===n.id){
-     value+=types[f.type].a*1.55*f.hp/100;
+    const o=side==="blue"?S.orders[f.id]:S.enemyOrders[f.id];
+
+    if(o?.kind==="support"&&o.to===n.id){
+     total+=types[f.type].a*1.5*f.hp/100;
     }else if(f.pos===n.id){
-     value+=types[f.type].a*.75*f.hp/100;
+     total+=types[f.type].a*.75*f.hp/100;
     }
    }
 
-   return value;
+   return total;
   };
 
   const bsupport=support("blue"),rsupport=support("red");
 
   const score=(list,extra)=>(
-   list.reduce((sum,p)=>{
-    const u=U(p.id);
-    return sum+unitPower(u,p.from===p.to,p.order,n);
-   },0)+extra
-  )*(.92+rand()*.16);
+   list.reduce((sum,p)=>sum+power(U(p.id),p,n),0)+extra
+  )*(.93+rand()*.14);
 
   const bs=score(blue,bsupport);
   const rs=score(red,rsupport);
+
   const winner=bs>=rs?"blue":"red";
   const total=bs+rs||1;
 
-  let bLoss=0,rLoss=0;
+  let blueLoss=0,redLoss=0;
 
   for(const p of group){
-   const u=U(p.id);
-   const lost=u.side!==winner;
+   const u=U(p.id),lost=u.side!==winner;
    const ratio=(u.side==="blue"?rs:bs)/total;
-   let amount=8+ratio*29+(lost?12:0)+rand()*6;
 
-   if(p.from===p.to&&has(n,"shield"))amount*=.74;
-   if(p.order.kind==="evac")amount*=.85;
+   let amount=6+ratio*27+(lost?10:0)+rand()*5;
+
+   if(p.from===p.to&&has(n,"shield"))amount*=.72;
+   if(p.order.kind==="evac")amount*=.8;
+   if(u.side==="blue"&&S.difficulty===0)amount*=.8;
 
    const casualties=damage(u,amount);
 
-   if(u.side==="blue")bLoss+=casualties;
-   else rLoss+=casualties;
+   if(u.side==="blue")blueLoss+=casualties;
+   else redLoss+=casualties;
 
    fought.add(u.id);
-   u.morale=clamp(u.morale+(lost?-14:3),15,100);
+   u.morale=clamp(u.morale+(lost?-11:4),15,100);
 
    if(u.hp<=0){
-    log(`${u.number}-я дивизия уничтожена.`,
+    report(`${u.number}-я дивизия уничтожена.`,
      u.side==="blue"?"red":"green");
     continue;
    }
@@ -3593,56 +3346,92 @@ function resolveTurn(plan){
    }
   }
 
-  const survivors=group.filter(p=>p.side===winner&&U(p.id).hp>0);
-
-  if(survivors.length){
+  if(group.some(p=>p.side===winner&&U(p.id).hp>0)){
    owners[n.id]=winner;
    occupied[n.id]=winner;
   }
 
-  n.scars=Math.min(8,n.scars+1);
+  const battle=makeVisualBattle(
+   n,blue,red,blueLoss,redLoss,
+   {
+    blue:blue.some(p=>p.from!==p.to),
+    red:red.some(p=>p.from!==p.to)
+   },
+   {
+    support:bsupport>0,
+    air:alive("blue").some(u=>u.type==="carrier"&&
+     (u.pos===n.id||S.orders[u.id]?.to===n.id))
+   }
+  );
 
-  events.push({
-   kind:"ground",pos:n.id,winner,
-   support:bsupport>0,
-   air:alive("blue").some(u=>u.type==="carrier"&&
-    (u.pos===n.id||S.orders[u.id]?.to===n.id)),
-   label:`Битва за ${n.name} · ${blue.length} против ${red.length}`,
-   bLoss,rLoss
-  });
+  battle.winner=winner;
+  battles.push(battle);
+  n.surface.lastBattle=battle;
 
-  log(`Битва за ${n.name}: ${
+  for(let i=0;i<3;i++){
+   n.surface.craters.push({
+    x:220+visual(n.surface.seed+S.turn*7+i)*560,
+    y:300+visual(n.surface.seed+S.turn*13+i)*220,
+    r:10+visual(n.surface.seed+i)*19
+   });
+  }
+
+  n.surface.craters=n.surface.craters.slice(-16);
+
+  report(`Битва за ${n.name}: ${
    winner==="blue"?"ПОБЕДА":"ПОРАЖЕНИЕ"
-  }. Наши потери: ${fmt(bLoss*100)}. Враг: ${fmt(rLoss*100)}.`,
-  winner==="blue"?"green":"red");
+  }. Наши потери: ${fmt(blueLoss*100)}. Противник: ${
+   fmt(redLoss*100)
+  }.`,winner==="blue"?"green":"red");
  }
 
  for(const n of S.nodes){
   if(n.owner!==owners[n.id]){
-   n.job=null;
-   n.owner=owners[n.id];
+   n.job=null;n.owner=owners[n.id];
   }
  }
 
+ // Отступления после завершения всех боёв
  for(const r of retreats){
-  const p=chooseRetreat(r.u,r.battle,r.origin,owners,occupied);
+  const options=N(r.battle).links.filter(id=>
+   owners[id]===r.u.side&&
+   (!occupied[id]||occupied[id]===r.u.side)
+  );
 
-  if(p===null){
+  const root=r.u.side==="blue"?S.hq:S.enemyHQ;
+
+  options.sort((a,b)=>distance(a,root)-distance(b,root));
+
+  const pos=options.includes(r.origin)?r.origin:options[0];
+
+  if(pos===undefined){
    damage(r.u,r.u.hp);
-   log(`${r.u.number}-я дивизия капитулировала в окружении.`,
+   report(`${r.u.number}-я дивизия капитулировала в окружении.`,
     r.u.side==="blue"?"red":"green");
   }else{
-   r.u.pos=p;
-   occupied[p]=r.u.side;
+   r.u.pos=pos;
+   occupied[pos]=r.u.side;
 
    if(r.u.side==="blue"){
-    log(`${r.u.number}-я дивизия отступила к ${N(p).name}.`,"gold");
+    report(`${r.u.number}-я дивизия отступила к ${N(pos).name}.`,"gold");
    }
   }
  }
 
- const blueSupply=supply("blue");
- const redSupply=supply("red");
+ for(const r of fleetRetreats){
+  const options=N(r.battle).links.filter(id=>
+   N(id).owner===r.u.side&&
+   !at(id).some(f=>f.fleet&&f.side!==r.u.side&&
+    !retreatingFleet.has(f.id))
+  );
+
+  const p=options.includes(r.origin)?r.origin:options[0];
+
+  if(p===undefined)damage(r.u,r.u.hp);
+  else r.u.pos=p;
+ }
+
+ const blueSupply=supply("blue"),redSupply=supply("red");
 
  for(const u of alive()){
   const supplied=u.side==="blue"?blueSupply:redSupply;
@@ -3650,29 +3439,31 @@ function resolveTurn(plan){
 
   if(u.fleet){
    if(!fought.has(u.id)&&n.owner===u.side&&has(n,"yard")){
-    u.hp=Math.min(100,u.hp+10);
+    u.hp=Math.min(100,u.hp+13);
    }
    continue;
   }
 
   if(supplied.has(u.pos)){
    if(!fought.has(u.id)){
-    const heal=2+(has(n,"barracks")?8:0)+(n.kind==="hq"?3:0);
+    const heal=3+(has(n,"barracks")?10:0)+
+     (n.kind==="hq"?4:0);
+
     u.hp=Math.min(100,u.hp+heal);
-    u.morale=Math.min(100,u.morale+5);
+    u.morale=Math.min(100,u.morale+6);
    }
   }else{
-   damage(u,4);
-   u.morale=Math.max(15,u.morale-7);
+   damage(u,2);
+   u.morale=Math.max(15,u.morale-4);
 
    if(u.side==="blue"){
-    log(`${u.number}-я дивизия отрезана от снабжения.`,"gold");
+    report(`${u.number}-я дивизия лишена снабжения.`,"gold");
    }
   }
  }
 
- processEconomy();
- updateIntel();
+ economy();
+ intel();
 
  for(const u of S.units){
   if(u.hp<=0&&fought.has(u.id)){
@@ -3681,13 +3472,7 @@ function resolveTurn(plan){
   }
  }
 
- S.history.push({
-  turn:S.turn,
-  blue:JSON.parse(JSON.stringify(S.orders)),
-  red:JSON.parse(JSON.stringify(S.enemyOrders))
- });
-
- return events;
+ return {battles,orbits};
 }
 
 /* Победа и поражение */
@@ -3696,11 +3481,11 @@ function checkResult(){
  const count=S.targets.filter(id=>N(id).owner==="blue").length;
 
  if(N(S.hq).owner!=="blue"){
-  return {win:false,text:"Штаб Республики захвачен."};
+  return {win:false,text:"Штаб захвачен противником."};
  }
 
  if(!alive("blue").some(u=>!u.fleet)){
-  return {win:false,text:"Все наземные соединения потеряны."};
+  return {win:false,text:"Все ваши наземные соединения потеряны."};
  }
 
  if(S.mission===3&&S.trapped.filter(id=>U(id)?.hp>0).length<2){
@@ -3708,13 +3493,13 @@ function checkResult(){
  }
 
  if(!alive("red").some(u=>!u.fleet)){
-  return {win:true,text:"Вражеская наземная армия разгромлена."};
+  return {win:true,text:"Наземные силы противника разгромлены."};
  }
 
- if(S.mission===0&&S.turn>=mission().turns){
+ if(S.mission===0&&S.turn>=M().turns){
   return count>=2?
-   {win:true,text:"Рубеж удержан. Подкрепления прибыли."}:
-   {win:false,text:"Противник прорвал оборонительный рубеж."};
+   {win:true,text:"Оборонительный рубеж удержан. Подкрепления прибыли."}:
+   {win:false,text:"Удержать необходимое число крепостей не удалось."};
  }
 
  if(S.mission===1){
@@ -3723,19 +3508,21 @@ function checkResult(){
  }
 
  if(S.mission===2&&count===2){
-  return {win:true,text:"Обе станции связи под нашим контролем."};
+  return {win:true,text:"Обе станции связи захвачены."};
  }
 
  if(S.mission===3){
   const supplied=supply("blue");
+
   const rescued=S.trapped.filter(id=>{
    const u=U(id);
    return u?.hp>0&&supplied.has(u.pos);
   }).length;
 
-  S.progress=supplied.has(S.targets[0])&&rescued>=2?S.progress+1:0;
+  S.progress=supplied.has(S.targets[0])&&rescued>=2?
+   S.progress+1:0;
 
-  if(S.progress>=2)return {win:true,text:"Гарнизон деблокирован."};
+  if(S.progress>=2)return {win:true,text:"Кольцо окружения прорвано."};
  }
 
  if(S.mission===4&&S.turn>=8){
@@ -3743,8 +3530,8 @@ function checkResult(){
   if(control>=.6)return {win:true,text:"Сектор освобождён."};
  }
 
- if(S.turn>=mission().turns){
-  return {win:false,text:"Срок выполнения операции истёк."};
+ if(S.turn>=M().turns){
+  return {win:false,text:"Время операции истекло."};
  }
 
  return null;
@@ -3752,7 +3539,6 @@ function checkResult(){
 
 function finish(result){
  S.finished=true;
- S.win=result.win;
  S.orders={};
 
  if(result.win){
@@ -3761,284 +3547,311 @@ function finish(result){
   write(WINS,wins);
  }
 
- log(result.text,result.win?"green":"red");
+ report(result.text,result.win?"green":"red");
  hint(result.text);
- renderUI();
- save();
+ ui();save();
 
- const actions=[
+ const buttons=[
   {text:"Меню",action:goMenu},
-  {text:"Повторить",action:()=>start(S.mission)}
+  {text:"Повторить",action:()=>start(S.mission,S.difficulty)}
  ];
 
  if(result.win&&S.mission<missions.length-1){
-  actions.push({
+  buttons.push({
    text:"Далее",cls:"primary",
    action:()=>briefing(S.mission+1)
   });
  }
 
- dialog(result.win?"ПОБЕДА":"ПОРАЖЕНИЕ",
-  `<p style="color:${result.win?GREEN:RED};font-size:17px">
-   ${result.text}</p>
-   <p>Операция: ${mission().name}<br>Ходов: ${S.turn}</p>
-   <p>Потери Республики: ${fmt(S.losses.blue)}<br>
-   Потери автоматонов: ${fmt(S.losses.red)}<br>
-   Потеряно наших кораблей: ${S.shipsLost.blue}<br>
-   Уничтожено кораблей противника: ${S.shipsLost.red}</p>`,
-  actions);
+ dialog(result.win?"ПОБЕДА":"ПОРАЖЕНИЕ",`
+  <p style="color:${result.win?GREEN:RED};font-size:18px">${result.text}</p>
+  <p>Операция: ${M().name}<br>Ходов: ${S.turn}</p>
+  <p>Потери Республики: ${fmt(S.losses.blue)}<br>
+  Потери автоматонов: ${fmt(S.losses.red)}<br>
+  Потеряно наших кораблей: ${S.shipLoss.blue}<br>
+  Потеряно кораблей противника: ${S.shipLoss.red}</p>`,buttons);
 }
 
-/* Одновременное исполнение приказов */
+/* Исполнение приказов и повтор сражений */
 
-const reducedMotion=window.matchMedia(
+function changeSpeed(){
+ speed=speed===1?2:speed===2?4:1;
+ $("speedBtn").textContent="×"+speed;
+}
+
+function toggleAuto(){
+ auto=!auto;
+ $("autoBtn").textContent=auto?"Авто":"Ручная";
+}
+
+const reduced=window.matchMedia(
  "(prefers-reduced-motion: reduce)"
 ).matches;
 
-function animateStage(phase,title,duration,start,end){
+let lastSound=0;
+
+function stage(phase,label,duration,start,end){
  return new Promise(resolve=>{
-  if(skipAnimation||reducedMotion){
-   animation.phase=phase;
-   animation.p=1;
-   resolve();
-   return;
+  cinematic.phase=phase;
+  cinematic.p=0;
+  $("battleText").textContent=label;
+  hint(label);
+
+  if(skip||reduced){
+   cinematic.p=1;resolve();return;
   }
 
-  animation.phase=phase;
-  animation.p=0;
-  $("battleStatus").textContent=title;
-  $("cameraInfo").textContent=title;
+  let elapsed=0,last=performance.now();
 
-  let elapsed=0;
-  let last=performance.now();
-
-  function step(now){
-   const delta=Math.min(100,now-last);
+  function frame(now){
+   elapsed+=Math.min(100,now-last)*speed;
    last=now;
 
-   elapsed+=delta*speed;
-   const p=skipAnimation?1:Math.min(1,elapsed/duration);
+   const p=skip?1:Math.min(1,elapsed/duration);
+   cinematic.p=p;
 
-   animation.p=p;
    $("progressFill").style.width=lerp(start,end,p)+"%";
 
-   if(sound&&now-lastEffect>230){
+   if(sound&&now-lastSound>200){
     if(phase==="space"||phase==="ground"){
-     soundEffect(Math.sin(elapsed*.02)>.5?"shot":"boom");
-     lastEffect=now;
-    }else if(phase==="flight"&&now-lastEffect>550){
-     soundEffect("engine");
-     lastEffect=now;
+     soundFx(Math.sin(elapsed*.023)>.6?"boom":"shot");
+     lastSound=now;
+    }else if((phase==="flight"||phase==="landing")&&now-lastSound>600){
+     soundFx("engine");
+     lastSound=now;
     }
    }
 
    if(p>=1)resolve();
-   else requestAnimationFrame(step);
+   else requestAnimationFrame(frame);
   }
 
-  requestAnimationFrame(step);
+  requestAnimationFrame(frame);
  });
 }
 
-async function endTurn(){
+function confirmTurn(){
  if(!S||busy||S.finished)return;
 
- if(audio&&sound)audio.resume();
+ const missing=alive("blue").filter(u=>!S.orders[u.id]).length;
 
- const backup=JSON.stringify(S);
-
- busy=true;
- selected=null;
- mode="";
- gesture=null;
- skipAnimation=false;
- autoCamera=true;
- currentScene=null;
-
- const paths=makePaths();
- const battles=detectBattles(paths);
- const intercepts={};
-
- for(const b of battles){
-  for(const id of b.ids)intercepts[id]=b;
- }
-
- animation={
-  paths,battles,intercepts,
-  seen:[...sight("blue")],
-  phase:"load",p:0,events:[]
- };
-
- $("battleControls").classList.remove("hidden");
- $("autoBtn").textContent="Авто";
- $("progressFill").style.width="0%";
-
- hint("Выполняются зафиксированные приказы обеих сторон.");
- renderUI();
-
- try{
-  const ownMoves=paths.filter(p=>
-   p.side==="blue"&&p.from!==p.to
-  );
-
-  const troops=ownMoves.filter(p=>!p.fleet);
-
-  if(troops.length){
-   cameraNode=troops[0].from;
-   await animateStage("load","Погрузка подразделений",1600,0,12);
-  }
-
-  if(ownMoves.length||paths.some(p=>
-   p.from!==p.to&&animation.seen.includes(p.from)
-  )){
-   await animateStage("flight","Перемещение космического флота",2400,12,35);
-  }
-
-  if(battles.length){
-   const first=battles[0];
-
-   if(autoCamera){
-    cam.x=first.x;
-    cam.y=first.y;
-   }
-
-   await animateStage("space",
-    `Космические перехваты: ${battles.length}`,2700,35,48);
-
-   await animateStage("return",
-    "Отход перехваченных соединений",1000,48,55);
-  }
-
-  const arrivals=troops.filter(p=>!intercepts[p.id]);
-
-  if(arrivals.length){
-   cameraNode=arrivals[0].to;
-   await animateStage("land","Десантирование",1700,55,65);
-  }
-
-  /* Результаты рассчитываются один раз.
-     Частота кадров и скорость анимации не влияют на случайность. */
-
-  const events=resolveTurn(animation);
-  animation.events=events;
-
-  if(events.length){
-   for(let i=0;i<events.length;i++){
-    if(skipAnimation)break;
-
-    const event=events[i];
-
-    if(autoCamera){
-     cameraNode=event.pos;
-     cam.x=N(event.pos).x;
-     cam.y=N(event.pos).y;
-     currentScene=event;
-    }else{
-     currentScene=events.find(e=>e.pos===cameraNode)||null;
-    }
-
-    updateCameraLabel();
-
-    const phase=event.kind==="orbital"?"space":"ground";
-    const duration=events.length>3?1550:2600;
-
-    await animateStage(
-     phase,event.label,duration,
-     65+30*i/events.length,
-     65+30*(i+1)/events.length
-    );
-   }
-  }
-
-  currentScene=null;
-
-  if(S.nodes.some(n=>n.owner==="blue"&&n.job)&&!skipAnimation){
-   const n=S.nodes.find(n=>n.owner==="blue"&&n.job);
-   if(autoCamera)cameraNode=n.id;
-
-   await animateStage("build","Инженерные работы",1200,95,100);
-  }
-
-  const result=checkResult();
-
-  if(result){
-   busy=false;
-   animation=null;
-   $("battleControls").classList.add("hidden");
-   $("progressFill").style.width="100%";
-   finish(result);
-   return;
-  }
-
-  S.turn++;
-  S.orders={};
-  S.scouts=[];
-
-  if(S.turn%3===0){
-   S.scans=Math.min(4,S.scans+1);
-   log("Восстановлен заряд орбитальной разведки.","gold");
-  }
-
-  updateIntel();
-
-  // ИИ завершает планирование до разблокировки интерфейса.
-  lockEnemyOrders();
-
-  log("Приказы противника зафиксированы.","green");
-
-  busy=false;
-  animation=null;
-  currentScene=null;
-
-  $("battleControls").classList.add("hidden");
-  $("progressFill").style.width="0%";
-
-  hint(`Ход ${S.turn}. Оцените новую обстановку.`);
-  renderUI();
-  save();
-
- }catch(error){
-  console.error(error);
-
-  S=JSON.parse(backup);
-  busy=false;
-  animation=null;
-  currentScene=null;
-  $("battleControls").classList.add("hidden");
-  $("progressFill").style.width="0%";
-
-  renderUI();
-  hint("Ошибка исполнения хода. Состояние до хода восстановлено.");
+ if(missing){
+  dialog("Завершить планирование?",`
+   <p>Соединений без специальных приказов: <b class="gold">${missing}</b>.</p>
+   <p>Они останутся на текущих позициях и будут обороняться при нападении.</p>
+   <p>Вражеские приказы уже зафиксированы.</p>`,
+   [
+    {text:"Вернуться"},
+    {text:"Выполнить ход",cls:"primary",action:endTurn}
+   ]);
+ }else{
+  endTurn();
  }
 }
 
-/* Главный цикл отрисовки */
+function startCinema(){
+ busy=true;skip=false;auto=true;mode="";
+ selected=null;
+ $("battleBar").classList.remove("hidden");
+ $("autoBtn").textContent="Авто";
+ $("progressFill").style.width="0%";
+ ui();
+}
 
-let previousFrame=0;
+function stopCinema(){
+ busy=false;cinematic=null;replaying=false;
+ $("battleBar").classList.add("hidden");
+ $("progressFill").style.width="0%";
+}
+
+async function endTurn(){
+ if(busy||S.finished)return;
+
+ const backup=JSON.stringify(S);
+ const previousPlanet=planet;
+ const paths=pathsForTurn();
+ const space=detect(paths);
+ const intercepts={};
+
+ for(const b of space){
+  for(const id of b.ids)intercepts[id]=b;
+ }
+
+ cinematic={
+  paths,space,intercepts,seen:[...sight("blue")],
+  battles:[],phase:"flight",p:0
+ };
+
+ startCinema();
+ view="sector";resetCam();ui();
+
+ try{
+  if(paths.some(p=>p.from!==p.to)){
+   await stage("flight","Перемещение космического флота",2300,0,24);
+  }
+
+  if(space.length){
+   await stage("space",`Космические перехваты: ${space.length}`,
+    2400,24,37);
+
+   await stage("return","Перехваченные соединения возвращаются",
+    1000,37,43);
+  }
+
+  const result=resolve(cinematic);
+  cinematic.battles=result.battles;
+
+  for(const id of result.orbits){
+   if(skip)break;
+
+   if(auto){
+    view="sector";resetCam();
+    cam.x=N(id).x;cam.y=N(id).y;cam.z=1.65;
+   }
+
+   const prior=cinematic.space;
+   cinematic.space=[{x:N(id).x,y:N(id).y,t:0}];
+
+   await stage("space","Орбитальная битва: "+N(id).name,
+    1450,43,48);
+
+   cinematic.space=prior;
+  }
+
+  const battles=result.battles;
+
+  for(let i=0;i<battles.length;i++){
+   if(skip)break;
+
+   const b=battles[i],n=N(b.pos);
+
+   if(auto){
+    planet=b.pos;view="surface";resetCam();ui();
+   }
+
+   const start=48+50*i/battles.length;
+   const end=48+50*(i+1)/battles.length;
+
+   if(b.arriving.blue||b.arriving.red){
+    await stage("landing",
+     "Десантирование · "+n.name,
+     3200,start,lerp(start,end,.34));
+   }
+
+   await stage("ground",
+    `Сражение ${i+1}/${battles.length} · ${n.name}`,
+    6200,lerp(start,end,.34),end);
+
+   if(!skip){
+    $("battleText").textContent=
+     `${n.name}: ${b.winner==="blue"?"ПОБЕДА":"ПОРАЖЕНИЕ"}`;
+
+    await new Promise(r=>setTimeout(r,650/speed));
+   }
+  }
+
+  const outcome=checkResult();
+
+  stopCinema();
+  view="sector";resetCam();
+  planet=previousPlanet;
+
+  if(outcome){
+   finish(outcome);return;
+  }
+
+  S.turn++;
+  S.orders={};S.scanned=[];
+
+  if(S.turn%2===0){
+   S.scans=Math.min(S.difficulty===0?6:5,S.scans+1);
+   report("Восстановлен заряд разведки.","gold");
+  }
+
+  intel();
+
+  // Игрок получает управление только после планирования ИИ.
+  planEnemy();
+
+  report("Новый ход. Вражеские приказы зафиксированы.","green");
+
+  ui();save();
+
+  hint(`Ход ${S.turn}. Сражений на планетах: ${battles.length}.`);
+
+ }catch(error){
+  console.error(error);
+  S=JSON.parse(backup);
+  stopCinema();
+  view="sector";planet=S.hq;resetCam();ui();
+  hint("Ошибка исполнения. Восстановлено состояние до начала хода.");
+ }
+}
+
+async function replay(){
+ if(busy||planet===null)return;
+
+ const id=planet;
+ const b=N(id).surface.lastBattle;
+ if(!b)return;
+
+ cinematic={
+  paths:[],space:[],intercepts:{},seen:[],
+  battles:[b],phase:"landing",p:0
+ };
+
+ replaying=true;
+ startCinema();
+
+ view="surface";resetCam();ui();
+
+ try{
+  if(b.arriving.blue||b.arriving.red){
+   await stage("landing",
+    `ПОВТОР · Высадка · Ход ${b.turn}`,3200,0,35);
+  }
+
+  await stage("ground",
+   `ПОВТОР · Битва за ${N(id).name}`,6200,35,100);
+
+ }finally{
+  stopCinema();
+  planet=id;
+  ui();
+
+  hint(`Повтор завершён. Результат боя: ${
+   b.winner==="blue"?"победа":"поражение"
+  }. Игровое состояние не изменено.`);
+ }
+}
+
+/* Цикл рендеринга */
+
+let lastFrame=0;
 
 function loop(now){
- if(S&&!$("game").classList.contains("hidden")&&!document.hidden){
+ if(S&&!document.hidden&&!$("game").classList.contains("hidden")){
   const interval=busy?33:45;
 
-  if(now-previousFrame>=interval){
-   previousFrame=now;
+  if(now-lastFrame>=interval){
+   lastFrame=now;
+
    const time=now/1000;
 
-   drawMap(time);
-   drawCamera(time);
+   c.lineCap="butt";
+   c.setLineDash([]);
+
+   if(view==="sector")drawSector(time);
+   else drawSurface(time);
   }
  }
 
  requestAnimationFrame(loop);
 }
 
-document.addEventListener("visibilitychange",()=>{
- if(!document.hidden)resize();
-});
-
-makeMenu();
+menu();
 requestAnimationFrame(loop);
-</script>
 
+</script>
 </body>
 </html>
