@@ -11899,6 +11899,601 @@ updateSoundButtons();
 menu();
 requestAnimationFrame(loop);
 
+ /* =========================================================
+   ШТАБ КАМПАНИИ — ЧАСТЬ 1
+   ========================================================= */
+
+const HQ_SAVE = "frontline_campaign_hq_v1";
+
+const researchCatalog = {
+ armor: {
+  name: "Усиленная броня",
+  description:
+   "Улучшение защиты республиканской пехоты.",
+  max: 3,
+  cost: level => ({
+   credits: 250 + level * 150,
+   metal: 120 + level * 80,
+   data: 40 + level * 30
+  })
+ },
+
+ blasters: {
+  name: "Улучшенные бластеры",
+  description:
+   "Повышение огневой мощи наземных войск.",
+  max: 3,
+  cost: level => ({
+   credits: 280 + level * 160,
+   metal: 100 + level * 70,
+   data: 60 + level * 35
+  })
+ },
+
+ fleet: {
+  name: "Модернизация флота",
+  description:
+   "Улучшение корабельных систем и вооружения.",
+  max: 3,
+  cost: level => ({
+   credits: 350 + level * 180,
+   metal: 180 + level * 100,
+   data: 70 + level * 40
+  })
+ },
+
+ intelligence: {
+  name: "Военная разведка",
+  description:
+   "Новые сенсоры и средства наблюдения.",
+  max: 2,
+  cost: level => ({
+   credits: 220 + level * 150,
+   metal: 60 + level * 40,
+   data: 120 + level * 80
+  })
+ }
+};
+
+function defaultHQ() {
+ return {
+  version: 1,
+
+  resources: {
+   credits: 700,
+   metal: 350,
+   data: 150
+  },
+
+  research: {
+   armor: 0,
+   blasters: 0,
+   fleet: 0,
+   intelligence: 0
+  },
+
+  blueprints: {
+   deathStar: false
+  },
+
+  projects: {
+   deathStarBuilt: false
+  },
+
+  /*
+   Награда за конкретную миссию выдаётся один раз.
+   Это не мешает переигрывать операцию.
+  */
+  rewardedMissions: [],
+
+  history: [
+   "Штаб кампании создан. Ресурсы подготовлены."
+  ]
+ };
+}
+
+function loadHQ() {
+ const saved = read(HQ_SAVE, null);
+ const defaults = defaultHQ();
+
+ if (!saved || saved.version !== 1) {
+  return defaults;
+ }
+
+ /*
+  Заполняем отсутствующие поля значениями по умолчанию.
+ */
+ return {
+  ...defaults,
+  ...saved,
+
+  resources: {
+   ...defaults.resources,
+   ...saved.resources
+  },
+
+  research: {
+   ...defaults.research,
+   ...saved.research
+  },
+
+  blueprints: {
+   ...defaults.blueprints,
+   ...saved.blueprints
+  },
+
+  projects: {
+   ...defaults.projects,
+   ...saved.projects
+  },
+
+  rewardedMissions:
+   Array.isArray(saved.rewardedMissions)
+    ? saved.rewardedMissions
+    : [],
+
+  history:
+   Array.isArray(saved.history)
+    ? saved.history
+    : defaults.history
+ };
+}
+
+let HQ = loadHQ();
+
+function saveHQ() {
+ if (!write(HQ_SAVE, HQ)) {
+  alert(
+   "Не удалось сохранить данные штаба. " +
+   "Проверь разрешения браузера и свободное место."
+  );
+
+  return false;
+ }
+
+ return true;
+}
+
+function hqReport(message) {
+ HQ.history.unshift(message);
+ HQ.history = HQ.history.slice(0, 30);
+}
+
+function hqCanPay(cost) {
+ return (
+  HQ.resources.credits >= (cost.credits || 0) &&
+  HQ.resources.metal >= (cost.metal || 0) &&
+  HQ.resources.data >= (cost.data || 0)
+ );
+}
+
+function hqPay(cost) {
+ if (!hqCanPay(cost)) return false;
+
+ HQ.resources.credits -= cost.credits || 0;
+ HQ.resources.metal -= cost.metal || 0;
+ HQ.resources.data -= cost.data || 0;
+
+ return true;
+}
+
+function hqCostText(cost) {
+ return [
+  `${fmt(cost.credits || 0)} кредитов`,
+  `${fmt(cost.metal || 0)} металла`,
+  `${fmt(cost.data || 0)} данных`
+ ].join(" · ");
+}
+
+function hqResearch(key) {
+ const item = researchCatalog[key];
+ if (!item) return;
+
+ const level = HQ.research[key] || 0;
+
+ if (level >= item.max) return;
+
+ const cost = item.cost(level);
+
+ if (!hqPay(cost)) {
+  openHQ(
+   "Недостаточно ресурсов для исследования."
+  );
+  return;
+ }
+
+ HQ.research[key] = level + 1;
+
+ hqReport(
+  `Исследование «${item.name}»: ` +
+  `достигнут уровень ${level + 1}.`
+ );
+
+ saveHQ();
+
+ openHQ(
+  `Исследование «${item.name}» завершено.`
+ );
+}
+
+function openHQ(message = "") {
+ if (busy) return;
+
+ const resources = HQ.resources;
+
+ let researchHTML = "";
+
+ for (const [key, item] of Object.entries(researchCatalog)) {
+  const level = HQ.research[key] || 0;
+  const maximum = level >= item.max;
+
+  const cost = maximum
+   ? null
+   : item.cost(level);
+
+  researchHTML += `
+   <div class="hqCard">
+    <div class="hqCardTop">
+     <strong>${escapeHTML(item.name)}</strong>
+
+     <span class="gold">
+      ${level}/${item.max}
+     </span>
+    </div>
+
+    <p>${escapeHTML(item.description)}</p>
+
+    ${
+     maximum
+      ? `<span class="green">Исследовано полностью</span>`
+      : `
+       <div class="hqCost">
+        ${escapeHTML(hqCostText(cost))}
+       </div>
+
+       <button
+        class="small"
+        ${hqCanPay(cost) ? "" : "disabled"}
+        onclick="hqResearch('${key}')">
+        Исследовать уровень ${level + 1}
+       </button>
+      `
+    }
+   </div>
+  `;
+ }
+
+ const deathStarStatus = HQ.blueprints.deathStar
+  ? (
+     HQ.projects.deathStarBuilt
+      ? `<span class="green">Построена</span>`
+      : `<span class="gold">
+        Чертежи захвачены. Проект ожидает разработки.
+       </span>`
+    )
+  : `<span class="muted">
+    Неизвестный проект. Данные засекречены.
+   </span>`;
+
+ const historyHTML = HQ.history
+  .slice(0, 6)
+  .map(item => `<li>${escapeHTML(item)}</li>`)
+  .join("");
+
+ dialog(
+  "Штаб кампании",
+
+  `
+   ${
+    message
+     ? `<div class="hqNotice">${escapeHTML(message)}</div>`
+     : ""
+   }
+
+   <p>
+    Ресурсы штаба сохраняются между операциями.
+    Они отделены от бюджета отдельной миссии.
+   </p>
+
+   <div class="hqResources">
+    <div>
+     <small>КРЕДИТЫ</small>
+     <strong class="gold">${fmt(resources.credits)}</strong>
+    </div>
+
+    <div>
+     <small>МЕТАЛЛ</small>
+     <strong class="blue">${fmt(resources.metal)}</strong>
+    </div>
+
+    <div>
+     <small>ДАННЫЕ</small>
+     <strong class="green">${fmt(resources.data)}</strong>
+    </div>
+   </div>
+
+   <h3 class="hqHeading">ИССЛЕДОВАНИЯ</h3>
+
+   <div class="hqGrid">
+    ${researchHTML}
+   </div>
+
+   <h3 class="hqHeading">ЧЕРТЕЖИ И ПРОТОТИПЫ</h3>
+
+   <div class="hqCard hqSecret">
+    <div class="hqCardTop">
+     <strong>
+      ${
+       HQ.blueprints.deathStar
+        ? "Звезда Смерти"
+        : "Секретный проект"
+      }
+     </strong>
+
+     <span>◉</span>
+    </div>
+
+    <p>
+     ${
+      HQ.blueprints.deathStar
+       ? "Захваченная документация описывает " +
+         "орбитальную боевую станцию огромной мощности."
+       : "Разведка сообщает о разработке противником " +
+         "неизвестной орбитальной станции."
+     }
+    </p>
+
+    ${deathStarStatus}
+   </div>
+
+   <h3 class="hqHeading">ЖУРНАЛ ШТАБА</h3>
+
+   <ul class="hqHistory">
+    ${historyHTML}
+   </ul>
+
+   <p class="muted" style="margin-top:14px">
+    Влияние исследований и строительство станции
+    будут подключены в следующих частях обновления.
+   </p>
+  `,
+
+  [
+   {
+    text: "Закрыть",
+    cls: "primary"
+   }
+  ]
+ );
+}
+
+/* Оформление штаба. */
+
+const hqStyle = document.createElement("style");
+
+hqStyle.textContent = `
+ #modal:has(.hqResources) .dialog {
+  width: min(100%, 850px);
+ }
+
+ .hqResources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 15px 0;
+ }
+
+ .hqResources > div {
+  padding: 12px;
+  border: 1px solid #294d68;
+  border-radius: 8px;
+  background: #071522;
+ }
+
+ .hqResources small,
+ .hqResources strong {
+  display: block;
+ }
+
+ .hqResources small {
+  margin-bottom: 5px;
+  color: #8ca8bf;
+  font-size: 10px;
+  letter-spacing: 1px;
+ }
+
+ .hqResources strong {
+  font-size: 19px;
+ }
+
+ .hqHeading {
+  margin: 20px 0 10px;
+  color: #84a6bf;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+ }
+
+ .hqGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+ }
+
+ .hqCard {
+  padding: 13px;
+  border: 1px solid #294a63;
+  border-radius: 8px;
+  background: #10283b;
+ }
+
+ .hqCardTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+ }
+
+ .hqCard p {
+  min-height: 38px;
+  margin-bottom: 10px;
+  font-size: 12px;
+ }
+
+ .hqCost {
+  margin-bottom: 8px;
+  color: #ffd078;
+  font-size: 11px;
+  line-height: 1.5;
+ }
+
+ .hqSecret {
+  border-color: #786637;
+  background:
+   radial-gradient(circle at 90% 10%, #5c522d55, transparent 45%),
+   #171f29;
+ }
+
+ .hqNotice {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-left: 3px solid #59e4b0;
+  background: #123829;
+  color: #a8f5d3;
+  font-size: 13px;
+ }
+
+ .hqHistory {
+  padding-left: 20px;
+  color: #9ebacf;
+  font-size: 12px;
+  line-height: 1.7;
+ }
+
+ @media (max-width: 600px) {
+  .hqGrid {
+   grid-template-columns: 1fr;
+  }
+
+  .hqResources {
+   gap: 5px;
+  }
+
+  .hqResources > div {
+   padding: 8px;
+  }
+
+  .hqResources strong {
+   font-size: 15px;
+  }
+
+  .hqResources small {
+   font-size: 9px;
+  }
+ }
+`;
+
+document.head.appendChild(hqStyle);
+
+/* Кнопка штаба в главном меню. */
+
+const headquartersButton = document.createElement("button");
+
+headquartersButton.id = "headquartersBtn";
+headquartersButton.textContent = "🏛 Штаб кампании";
+headquartersButton.addEventListener("click", () => openHQ());
+
+$("menuSound").insertAdjacentElement(
+ "beforebegin",
+ headquartersButton
+);
+
+/* =========================================================
+   НАГРАДЫ ЗА МИССИИ
+   ========================================================= */
+
+function awardCampaignVictory() {
+ const missionIndex = S.mission;
+
+ if (HQ.rewardedMissions.includes(missionIndex)) {
+  return;
+ }
+
+ const mission = M();
+
+ /*
+  Награда зависит от числа подконтрольных планет и заводов
+  на момент победы. Она начисляется только один раз.
+ */
+ const controlled = S.nodes.filter(
+  node => node.owner === "blue"
+ ).length;
+
+ const factories = S.nodes.filter(
+  node =>
+   node.owner === "blue" &&
+   has(node, "factory")
+ ).length;
+
+ const reward = {
+  credits: 250 + controlled * 20 + factories * 75,
+  metal: 100 + controlled * 8 + factories * 55,
+  data: 60 + factories * 25
+ };
+
+ HQ.resources.credits += reward.credits;
+ HQ.resources.metal += reward.metal;
+ HQ.resources.data += reward.data;
+
+ HQ.rewardedMissions.push(missionIndex);
+
+ hqReport(
+  `Победа в операции «${mission.name}»: ` +
+  `+${reward.credits} кредитов, ` +
+  `+${reward.metal} металла, ` +
+  `+${reward.data} данных.`
+ );
+
+ /*
+  Последняя миссия первого эпизода имеет индекс 4.
+ */
+ if (missionIndex === 4 && !HQ.blueprints.deathStar) {
+  HQ.blueprints.deathStar = true;
+
+  hqReport(
+   "Захвачены чертежи станции «Звезда Смерти»."
+  );
+ }
+
+ saveHQ();
+
+ report(
+  `Штаб получил: ${reward.credits} кредитов, ` +
+  `${reward.metal} металла и ${reward.data} данных.`,
+  "gold"
+ );
+
+ if (missionIndex === 4) {
+  report(
+   "Среди трофеев обнаружены чертежи Звезды Смерти.",
+   "gold"
+  );
+ }
+}
+
+/*
+ Оборачиваем существующее завершение операции:
+ сначала начисляем награду, затем показываем обычный итог.
+*/
+const finishBeforeHQ = finish;
+
+finish = function(result) {
+ if (result.win) {
+  awardCampaignVictory();
+ }
+
+ return finishBeforeHQ(result);
+};
+ 
 </script>
 </body>
 </html>
